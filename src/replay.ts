@@ -8,7 +8,7 @@ import { hush, speak } from './narration';
 import { evKey, evSpeech } from './speech';
 import { SND } from './audio';
 import { zoomFit, zoomK, paintMap, hidePop } from './map';
-import { fogTop, playScene, endScene, sceneFrame, hasScene, fxOn, capH, voiceAt, stepScene, pauseScene, resumeScene, scenePaused, sceneSteppable, closeAt, beforeClose } from './scene';
+import { fogTop, playScene, endScene, sceneFrame, hasScene, fxOn, capH, voiceAt, stepScene, pauseScene, resumeScene, scenePaused, closeAt, beforeClose } from './scene';
 import { renderMain, renderLegend, renderCard } from './view';
 import { resumeTour, holdTour } from './tour';
 import { openEvent } from './screens/event';
@@ -76,7 +76,7 @@ export function replayEvent(id: string): void {
   let said = false;
   const say = () => { if (said || t !== tok || scenePaused() || beforeClose(v.id) || !document.getElementById('replb')) return; said = true; speak(evSpeech(v), undefined, false, evKey(v)); };
   sayNow = say;
-  playScene(v, Infinity, () => { if (t === tok) { closeReplay(false); queueMicrotask(holdTour); } }, undefined, undefined, () => { const b = document.getElementById('replb'); if (b && t === tok) pzState(b); say(); }); // cắt ngang: tour chờ ▶
+  playScene(v, Infinity, () => { if (t === tok) { closeReplay(false); queueMicrotask(holdTour); } }, undefined, undefined, say); // cắt ngang: tour chờ ▶
   pzState(bar); // sau khi cảnh mới chạy (cảnh cũ đang giữ thì nút không còn ở ▶)
   setTimeout(say, closeAt(v) ? voiceAt(v) + 4000 : voiceAt(v)); // trận có sơ đồ: cảnh tự gọi say khi khép; đây là bảo hiểm
 }
@@ -88,8 +88,6 @@ function pzState(bar: HTMLElement): void {
   b.innerHTML = icon(p ? 'play' : 'pause');
   b.setAttribute('aria-pressed', String(p));
   b.setAttribute('aria-label', p ? 'Chạy tiếp cảnh' : 'Giữ cảnh');
-  // trận đã khép (không còn nhịp nào): nút "›" không còn việc để làm thì mờ đi
-  bar.querySelector<HTMLButtonElement>('[data-t=rnext]')?.toggleAttribute('disabled', !sceneSteppable() && !p);
 }
 
 /** Đóng phần xem lại; `resume`: tour trò chơi đang tạm dừng thì đi tiếp (chỉ khi người chơi bấm Đóng / Back). */

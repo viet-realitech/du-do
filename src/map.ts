@@ -680,7 +680,7 @@ export function fxHost(): { g: SVGGElement; defs: SVGDefsElement; proj: (l: [num
   // k: chia cho k để nét / chữ giữ cỡ cố định; ppu: px màn hình cho một đơn vị chiếu ở mức zoom hiện tại
   return { g: G.fx.node()!, defs: G.fxdefs.node()!, proj: l => proj(l) as [number, number], k: () => (G.k || 1) / G.f, ppu: () => (G.k || 1) * (G.px || 1),
     // phần bản đồ đang thấy trong khung, theo đơn vị chiếu (trái, trên, phải, dưới)
-    view: () => { const n = G.svg.node()!, vb = n.viewBox.baseVal, t = d3.zoomTransform(n); return [-t.x / t.k, -t.y / t.k, ((vb.width || W) - t.x) / t.k, ((vb.height || H) - t.y) / t.k]; } };
+    view: () => { const n = G.svg.node()!, vb = n.viewBox.baseVal, t = d3.zoomTransform(n); return [(vb.x - t.x) / t.k, (vb.y - t.y) / t.k, (vb.x + (vb.width || W) - t.x) / t.k, (vb.y + (vb.height || H) - t.y) / t.k]; } };
 }
 
 /** Zoom level that frames the province (or Laos/Cambodia) containing the event. */
