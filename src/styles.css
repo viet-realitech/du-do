@@ -70,6 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus { outline: none }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px }
 .sheet:focus-visible { outline: none }
+.end-title:focus-visible { outline: none } /* tiêu điểm đặt bằng mã cho trình đọc màn hình: tít không phải nút, không vẽ khung */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden }
 /* biểu tượng nét (ui/icons.ts): canh giữa nút bằng lưới, không theo dòng chữ */
 .i { display: block; flex: none; overflow: visible }
@@ -531,7 +532,7 @@ button.chip::after { content: ''; position: absolute; inset: -5px -2px } /* vùn
 .bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px }
 /* huy hiệu = ấn triện son: khung đôi vuông, nghiêng nhẹ, khắc một hai chữ; chưa đạt thì chỉ là khung đứt nét */
 .bdg { padding: 4px 2px; text-align: center; font-size: calc(13px * var(--ts)); line-height: 1.2 }
-.bdg .bi { width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 3px; display: grid; place-items: center; padding: 3px; font: 700 11px/1.05 var(--serif); letter-spacing: .04em; text-transform: uppercase; color: var(--red); border: 1.5px solid var(--red); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red); transform: rotate(-4deg) }
+.bdg .bi { width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 3px; display: grid; place-items: center; padding: 3px; font: 700 10px/1.05 var(--serif); letter-spacing: .02em; text-transform: uppercase; color: var(--red); border: 1.5px solid var(--red); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red); transform: rotate(-4deg) }
 .bdg .d { font-size: calc(12px * var(--ts)); margin-top: 2px }
 .bdg.off { opacity: .6 }
 .bdg.off .bi { color: var(--ink3); border: 1.5px dashed var(--ink3); box-shadow: none; transform: none }
