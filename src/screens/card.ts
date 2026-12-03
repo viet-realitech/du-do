@@ -138,7 +138,7 @@ const lowNow = (before: Record<string, number>) => RES.filter(([k]) => before[k]
 function finish(d: HTMLElement, v: HistEvent, inTour: boolean): void {
   // kết cục vừa chọn làm mô tả cho nút tiếp tục, và tiêu điểm chuyển tới nút đó (không rơi về <body> khi lựa chọn bị khoá)
   const outs = [...d.querySelectorAll<HTMLElement>('.opt.sel .out')].map((p, i) => { p.id ||= `cout-${v.id}-${i}`; return p.id; });
-  d.querySelector('.sheet')!.insertAdjacentHTML('beforeend', `<div style="height:14px"></div><button class="btn" data-a="close-card"${outs.length ? ` aria-describedby="${outs.join(' ')}"` : ''}>${inTour || rt.flowTo ? 'Tiếp tục ▶' : 'Tiếp tục'}</button>`);
+  d.querySelector('.sheet')!.insertAdjacentHTML('beforeend', `<div style="height:14px"></div><button class="btn" data-a="close-card"${outs.length ? ` aria-describedby="${outs.join(' ')}"` : ''}>${inTour || rt.flowTo ? `Tiếp tục ${icon('next', 16)}` : 'Tiếp tục'}</button>`);
   const nx = d.querySelector<HTMLElement>('.btn[data-a="close-card"]');
   nx?.focus({ preventScroll: true });
   reveal(nx); // điện thoại: nút nằm dưới mép bảng
@@ -165,7 +165,7 @@ function mountSpecial(d: HTMLElement, v: HistEvent, sp: SpecialCard, inTour: boo
   // việc đã quyết mà biến cố nhắc lại
   const w = sp.when, pk = w.picks ? ERAS.flatMap(e => e.opts).find(o => w.picks!.includes(o.id) && Object.values(S.picks).includes(o.id)) : undefined;
   const cause = w.after ? causeOf(sp, v) : undefined;
-  const why = cause ? `Hệ quả việc năm ${cause.y}` : `Biến cố ${w.surnames ? `riêng của ${familyName()}` : pk ? `của gia đình · vì đã theo ${pk.label}` : w.camps ? 'của gia đình · vì phe đang theo' : w.homes ? `của gia đình · ở ${home()[1]}` : w.abroad ? 'của gia đình · ở xứ người' : 'của gia đình'}`;
+  const why = cause ? `Hệ quả việc năm ${cause.y}` : `Biến cố ${w.surnames ? `riêng của ${familyName()}` : pk ? `của gia đình · vì đời trước chọn “${pk.label}”` : w.camps ? 'của gia đình · vì phe đang theo' : w.homes ? `của gia đình · ở ${home()[1]}` : w.abroad ? 'của gia đình · ở xứ người' : 'của gia đình'}`;
   // bước đang quyết trên dòng "1 · Thẻ sự kiện · 2 · …": một biến cố thì như trước (lớp `two`), hai biến cố thì dời gạch dưới
   const steps = sh.querySelector('.steps');
   if (n < 2) steps?.classList.add('two');

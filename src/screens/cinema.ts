@@ -286,8 +286,15 @@ export function montage(): void {
       Cảnh luôn đứng ít nhất `wait` (bản thu hỏng / mất mạng thì vẫn đủ thời gian đọc chữ). */
   const narrate = (j: number, parts: [string, string][], wait: number) => {
     const me = seq, t0 = performance.now(), rec = S.narr ? parts.filter(([, k]) => recording(k)) : [];
+    if (!rec.length) {
+      // không có lời đọc (tắt giọng, chưa có bản thu): cảnh đứng theo lượng chữ trên màn, không lướt qua 80 chữ trong 5 giây
+      const words = (stage.querySelector('.scene-s:not(.gone)')?.textContent || '').trim().split(/\s+/).length;
+      const ms = Math.min(wait * 4, Math.max(wait, 2500 + 280 * words));
+      fill(j, ms);
+      timer = window.setTimeout(() => void show(j + 1), ms);
+      return;
+    }
     fill(j, wait);
-    if (!rec.length) { timer = window.setTimeout(() => void show(j + 1), wait); return; }
     const live = () => !closed && me === seq;
     // biết độ dài thật của bản thu thì chỉnh thanh cho khớp; không đọc được thì chạy chậm tới 90 %, chờ bản thu đọc xong
     void Promise.all(rec.map(([, k]) => clipMs(recording(k)!))).then(ls => {

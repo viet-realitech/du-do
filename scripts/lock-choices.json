@@ -48,6 +48,14 @@
     "x:x-mac95"
    ],
    "note": "x-mac95 (1995, họ Mạc): lựa chọn 1 'Góp tiền về quê tổ' thành 'Góp tiền về Cổ Trai' (không gán nhà Mạc làm quê tổ của dòng họ người chơi); lựa chọn 2 'Thận trọng, chưa nhận' thành 'Nói thật: cùng họ, chưa chắc cùng dòng' (cùng nghĩa: không nhận chung tổ, cùng hiệu ứng). Thứ tự giữ nguyên; bản lưu đã quyết đọc chỉ số như cũ, chỉ lời đổi."
+  },
+  {
+   "date": "2026-12-03",
+   "ids": [
+    "bb79",
+    "ct78"
+   ],
+   "note": "bb79 bộ gốc: lựa chọn 1 đổi chữ cho đúng nhà ở đồng bằng (cùng hệ quả, cùng chỉ số); ct78: thêm bộ T2,NW cùng thứ tự, cùng giá với bộ gốc (bản lưu cũ giữ bộ gốc qua S.cardv/cvk)"
   }
  ],
  "cards": {
@@ -61,7 +69,7 @@
   ],
   "bb79": [
    "Đi dân quân biên giới",
-   "Sơ tán về xuôi"
+   "Đón bà con biên giới sơ tán về"
   ],
   "bb79 @0 regions=T2,NE,NW after=cp79=0": [
    "Khai tên con theo lệnh tổng động viên",
@@ -140,6 +148,11 @@
   ],
   "ct78": [
    "Bị kiểm kê, mất cửa hàng",
+   "Giao nộp sớm, xin việc nhà nước",
+   "Giấu vàng, chuẩn bị đi"
+  ],
+  "ct78 @0 regions=T2,NW": [
+   "Bị kiểm kê, mất sạp hàng",
    "Giao nộp sớm, xin việc nhà nước",
    "Giấu vàng, chuẩn bị đi"
   ],

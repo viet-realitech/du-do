@@ -345,7 +345,7 @@ test('play mode: turning point 5 moves the family — a Huế family that picks 
   await expect(live(page, '.scrim .opt h3').first()).toHaveText('Về nông trường khai hoang');
   await live(page, '.scrim .opt').first().click();
   await page.locator('#cgo').click();
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   // the 1954 migration card asks whether the whole household goes (not "where to live" again, not a southern host's card)
   await expect(live(page, '.scrim h2')).toHaveText('Cuộc di cư 1954', { timeout: 8000 });
   await expect(live(page, '.scrim .opt h3')).toHaveText(['Cả nhà cùng ra Bắc', 'Người đi, vợ con ở lại giữ đất']);
@@ -430,7 +430,7 @@ test('play mode: a family that evacuated in April 1975 lives abroad — gate 6 a
   await expect(page.locator('#layer > .scrim .opt h3')).toHaveText(['Ở lại với hội thánh bảo trợ', 'Theo họ hàng sang Pháp', 'Dọn về California']);
   await page.locator('#layer > .scrim .opt').first().click();
   await page.locator('#cgo').click();
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   await expect(page.locator('#layer > .scrim h2')).toHaveText('Làn sóng thuyền nhân', { timeout: 8000 });
   await expect(page.locator('#layer > .scrim .opt h3').first()).toHaveText('Bảo lãnh người thân theo diện đoàn tụ');
   expect(errors).toEqual([]);
@@ -486,7 +486,7 @@ test('play mode: a household that crossed by boat in 1980 lives abroad after —
   await page.locator('#layer > .scrim .opt').first().click();
   await page.locator('#cgo').click();
   await expect(page.locator('#layer > .scrim .opt.sel .out')).toContainText('cả nhà được nhận đi định cư');
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   // 1986 from abroad: the family is not the state employee nor the first motorbike in the village
   await expect(page.locator('#layer > .scrim h2')).toHaveText('Đổi Mới', { timeout: 15000 });
   await expect(page.locator('#layer > .scrim .kick')).toContainText('Huế → xứ người');
@@ -523,7 +523,7 @@ test('play mode: a Lý household that left on the 1979 paid route is abroad in 1
   await page.locator('#xgo').click();
   // the camp, not yet Canada: the 1980 card tells what came next
   await expect(page.locator('.xopts .opt.sel .out')).toContainText('cả nhà vào trại, chờ phái đoàn các nước gọi tên');
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   await expect(page.locator('#layer > .scrim h2')).toHaveText('Làn sóng thuyền nhân', { timeout: 15000 });
   await expect(page.locator('#layer > .scrim .kick')).toContainText('Cần Thơ → xứ người');
   await expect(page.locator('#layer > .scrim .opt h3')).toHaveText(['Bảo lãnh người thân còn ở quê', 'Đi làm trong lúc chờ ở trại', 'Gửi thư, gửi quà về cho họ hàng']);
@@ -602,6 +602,19 @@ test('play mode: a Cần Thơ household that chose Ra đi is warned before sendi
   await expect(gp).not.toContainText('vượt biển, qua trại tị nạn');
   await expect(gp).toContainText('Làm đơn đi diện đoàn tụ.');
   expect(done).toEqual([]);
+});
+
+test('play mode: a family that chose Ra đi lives abroad from 1980 on — the boat-people card speaks from the far shore, not "Cả nhà vượt biên" again', async ({ page }) => {
+  const st = { name: 'Họ Lê', surname: 'le', home: 'sg', picks: { e1: 'chien', e2: 'duytan', e3: 'qdd', e4: 'qg', e5: 'nam', e6: 'radi' } };
+  const q5 = { e1: [true, true], e2: [true, true], e3: [true, true], e4: [true, true], e5: [true, true] }, hv = ['e1', 'e2', 'e3', 'e4', 'e5'], res = { g: 60, d: 45, b: 60, u: 40 };
+  const errors = await bootPlay(page, { ...st, year: 1980, xFrom: 1980, cards: { sg75: 1 }, quiz: q5, harvests: hv, res }, 'tn80');
+  await expect(page.locator('#tourb')).toBeVisible({ timeout: 8000 });
+  await page.locator('#tourb [data-t=skip]').click();
+  await expect(live(page, '.scrim h2')).toHaveText('Làn sóng thuyền nhân', { timeout: 8000 });
+  const opts = live(page, '.scrim .sheet > [role=radiogroup] .opt');
+  await expect(opts.locator('h3')).toHaveText(['Bảo lãnh người thân theo diện đoàn tụ', 'Gửi tiền đón em ở trại tị nạn', 'Gửi thùng quà về cho người ở lại']);
+  await expect(live(page, '.scrim .sheet')).toContainText('xứ người');
+  expect(errors).toEqual([]);
 });
 
 test('play mode: a Nam Định family that left by boat via Hồng Kông in 1980 — its 1995 diary page does not land at Tân Sơn Nhất "twenty years on"', async ({ page }) => {
@@ -693,7 +706,7 @@ test('play mode: the last harvest of a Hà Nội household abroad since 1980 pay
   await expect(live(page, '.scrim h2')).toHaveText('Sắp xếp 63 tỉnh thành còn 34', { timeout: 8000 });
   await live(page, '.scrim .opt').first().click();
   await page.locator('#cgo').click();
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   const hv = live(page, '.scrim', ).filter({ hasText: 'Gia sản sau một đời người' });
   await expect(hv).toBeVisible({ timeout: 20000 });
   await expect(hv.locator('.hv-top')).toContainText('1980 · Cả nhà vượt biên');
@@ -717,7 +730,7 @@ test('play mode: a household that followed its 1978 branch through ODP lives abr
   await expect(page.locator('#layer > .scrim .opt h3')).toHaveText(['Cả nhà theo đường người đi trước', 'Ở lại, chờ thư', 'Cả nhà làm đơn đi diện đoàn tụ']);
   await page.locator('#layer > .scrim .opt').nth(2).click();
   await page.locator('#cgo').click();
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   await expect(page.locator('#layer > .scrim h2')).toHaveText('Đổi Mới', { timeout: 15000 });
   await expect(page.locator('#layer > .scrim .kick')).toContainText('→ xứ người');
   await expect(page.locator('#layer > .scrim .opt h3').first()).toHaveText('Hùn vốn cho người nhà mở tiệm');
@@ -1104,8 +1117,8 @@ test('game flow: one continuous loop — choice → tour auto-starts → card pa
   await page.locator('#cgo').click();
   await expect(live(page, '.scrim .opt').first()).toBeDisabled();
   await expect(live(page, '.scrim .opt').first()).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByRole('button', { name: 'Tiếp tục ▶' })).toBeFocused(); // focus moves on, not to <body>
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await expect(page.getByRole('button', { name: 'Tiếp tục', exact: true })).toBeFocused(); // focus moves on, not to <body>
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   // the tour goes on by itself: progress advances past 1/n, no Play press needed
   await expect(page.locator('#tourb')).toBeVisible();
   await expect(page.locator('#tourb')).not.toContainText('chờ quyết định');
@@ -1287,7 +1300,7 @@ test('play mode: "Điểm rẽ ›" still flies to each decision the family owes
   await expect(page.locator('#tourb [data-t=skip]')).toHaveCount(0);
   await live(page, '.scrim .opt:not([disabled])').first().click();
   await page.locator('#cgo').click();
-  await page.getByRole('button', { name: 'Tiếp tục ▶' }).click();
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   // the next owed card comes after a flight to its place, not stacked on the last one
   await expect(page.locator('.scrim')).toHaveCount(0, { timeout: 1500 });
   await expect(page.getByText('Dòng họ phải quyết định')).toBeVisible({ timeout: 8000 });

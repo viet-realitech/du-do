@@ -85,7 +85,7 @@ Cần để ý: Khoảng số nạn nhân và nguồn của mỗi mức; ai ch�
 | `scene:mt68:2` | B | Cảnh trận "Tổng tấn công Tết Mậu Thân" · mũi tên 3 (Quân Giải phóng) | Quân Giải phóng đánh sân bay Tân Sơn Nhứt |
 | `scene:mt68:3` | B | Cảnh trận "Tổng tấn công Tết Mậu Thân" · mũi tên 4 (Quân Giải phóng) | Tiến vào Chợ Lớn, trường đua Phú Thọ |
 | `card:mt68{regions=B+T1}:0` | C | Trò chơi · thẻ "Tổng tấn công Tết Mậu Thân" khi nhà đang ở vùng B, T1 · lựa chọn 1 | Nghe tin Tết Mậu Thân qua đài: Đài Tiếng nói Việt Nam đọc tin chiến sự suốt những ngày Tết. → Cả xóm tụ quanh chiếc loa. Tin vui, tin dữ đến cùng một lúc. |
-| `x:x-ho89` | A | Trò chơi · biến cố riêng "Người lính năm Mậu Thân" (gắn vào "Việt Nam rút quân khỏi Campuchia") | Người lính năm Mậu Thân. Tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi. |
+| `x:x-ho89` | A | Trò chơi · biến cố riêng "Người lính năm Mậu Thân" (gắn vào "Việt Nam rút quân khỏi Campuchia") | Người lính năm Mậu Thân. Mấy tháng sau, tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi. |
 
 ## Thảm sát, giết hại thường dân · 16 câu
 
@@ -126,7 +126,7 @@ Cần để ý: Quy mô (số người, số năm), cách gọi; không giảm n
 | `card:sg75:1` | C | Trò chơi · thẻ "Sài Gòn — 30 tháng Tư" · lựa chọn 2 | Ở lại, trình diện: Người làm việc cho chế độ cũ đi học tập cải tạo. → Ba năm, năm năm, có người mười năm. Nhà thuộc diện "nguỵ quân nguỵ quyền". |
 | `x:x-ngo63:0` | C | Trò chơi · biến cố riêng "Họ Ngô sau ngày 1 tháng 11" · lựa chọn 1 | Giữ họ, lên trình diện trả lời: Không có gì phải giấu; chịu xét hỏi vài lần. → Hai người bị gọi lên Tổng nha Cảnh sát, hỏi về Cần Lao và Phủ Cam. Không tìm ra gì, nhưng hồ sơ đã mở thì theo mãi đến hết thời Đệ nhị Cộng hoà. |
 | `x:x-lylich78:0` | C | Trò chơi · biến cố riêng "Tờ khai lý lịch" · lựa chọn 1 | Khai đầy đủ, đúng sự thật: Không giấu gì; chấp nhận bị xếp diện. → Hồ sơ ghi 'gia đình có người đi cải tạo'. Đứa cháu thi đủ điểm vẫn không được gọi nhập học; phải nhiều năm sau mới có đứa thứ hai vào đại học. |
-| `x:x-ho89` | A | Trò chơi · biến cố riêng "Người lính năm Mậu Thân" (gắn vào "Việt Nam rút quân khỏi Campuchia") | Người lính năm Mậu Thân. Tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi. |
+| `x:x-ho89` | A | Trò chơi · biến cố riêng "Người lính năm Mậu Thân" (gắn vào "Việt Nam rút quân khỏi Campuchia") | Người lính năm Mậu Thân. Mấy tháng sau, tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi. |
 
 ## Nhân Văn – Giai Phẩm · 7 câu
 

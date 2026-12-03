@@ -60,6 +60,10 @@ export function ctxFor(e: Era, pp: string): string | null {
       ? 'Cha bạn từng ra Hà Nội dạy ở Đông Kinh Nghĩa Thục; trường bị đóng, ông về Nam Kỳ góp vốn vào một hội buôn của phong trào Minh Tân. Nhà còn cả tủ sách mới.'
       : 'Cha bạn từng dạy ở Đông Kinh Nghĩa Thục; trường bị đóng, ông về quê mở lớp dạy chữ Quốc ngữ theo phong trào Duy Tân ở Trung Kỳ. Nhà còn cả tủ sách mới.';
   }
+  // Làm việc cho Pháp, nhà phía nam vĩ tuyến 17: người cha làm ở toà sứ, công sở gần quê, không phải ở Hà Nội
+  if (e.id === 'e4' && pp === 'laphien' && !north) {
+    t = reg === 'T2' ? 'Cha bạn làm thông phán ở Huế, quen cả quan Pháp lẫn quan Nam triều.' : 'Cha bạn làm thông phán ở Sài Gòn, quen cả quan Pháp lẫn giới điền chủ.';
+  }
   if (e.id === 'e6' && pp === 'bac') {
     t = !north ? (hasFlag(['nguoiDi54']) ? `Cha bạn về ${q} sau hai mươi mốt năm tập kết; mẹ bạn vẫn chờ ở quê, tóc đã bạc.` : `Cha bạn đưa cả nhà về lại ${q} sau hai mươi mốt năm tập kết; ruộng cũ đã qua tay người khác.`)
       : regionAt(1975) !== reg ? (hasFlag(['ditan']) ? 'Cả nhà đã vào Nam từ năm 1955, trước khi đội cải cách về làng; tháng Tư năm 1975, cha bạn lại đưa cả nhà lên tàu ra biển. Bạn lớn lên ở trại tị nạn, rồi ở một thành phố xa lạ.' : 'Cả nhà đã vào Nam từ năm 1955, trước khi đội cải cách về làng; hai mươi năm sau, chuyện cũ vẫn chỉ kể trong nhà.')
@@ -267,9 +271,12 @@ function outcome(e: Era, o: Option, got: Fx = {}): void {
   // speak() gọi callback ngay (đồng bộ) khi không có giọng: khi đó dùng bộ đếm thay vì kết thúc lời đọc.
   let sync = true;
   // bản thu của đúng câu đang hiện: câu chung, câu theo quê, câu nói từ xứ người (voiced.ts); câu chưa có bản thu thì giọng máy
-  const spoke = speak(outSpeech(out), () => { if (!sync && armed) setTimeout(go, 700); }, false, outVoiceKey(o.id, out));
+  const t0 = performance.now();
+  let ms = 0; // thanh đếm chạy hết rồi mới sang chương, kể cả khi lời đọc xong sớm
+  const spoke = speak(outSpeech(out), () => { if (!sync && armed) setTimeout(go, Math.max(700, ms - (performance.now() - t0))); }, false, outVoiceKey(o.id, out));
   sync = false;
-  const ms = spoke ? Math.max(6000, out.length * 95) : Math.max(7000, 4500 + out.length * 80); // tự đọc: đủ chậm
+  const len = out.length + bridge.replace(/<[^>]+>/g, '').length; // câu nối về quê cũng phải đọc kịp
+  ms = spoke ? Math.max(6000, len * 95) : Math.max(7000, 4500 + len * 80); // tự đọc: đủ chậm
   bar.style.setProperty('animation-duration', ms + 'ms', 'important'); // giảm chuyển động vẫn thấy thanh đếm (không phải hiệu ứng bay)
   setTimeout(go, ms + (spoke ? 4000 : 0)); // bảo hiểm khi lời đọc bị cắt giữa chừng
   // Người chơi đang đọc hay chạm vào bảng (nhân vật, cuộn): dừng đếm, để họ tự bấm. Chạm nút ▶ thì đếm cũng vô hiệu.

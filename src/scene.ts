@@ -350,6 +350,7 @@ export function pauseScene(): boolean {
   WAR.close(); // tiếng đã hẹn trên đồng hồ âm thanh: cắt; chạy tiếp thì phát lại phần nền còn lại
   if (r.dip) WAR.dip(false); // giữ cảnh để chỉ bản đồ: không còn tiếng trận, nhạc lên lại
   r.reel?.querySelector('video')?.pause();
+  r.lt?.classList.remove('step'); // đang giữ: chạm phụ đề không bước, nên không mời "›"
   return true;
 }
 /** Chạy tiếp cảnh đã giữ: dời mọi mốc theo thời gian đã dừng. */
@@ -367,6 +368,7 @@ export function resumeScene(): boolean {
   void r.reel?.querySelector('video')?.play().catch(() => { /* bị chặn tự phát: để khung đứng */ });
   arm(r);
   if (r.parts.length && !r.raf) r.raf = requestAnimationFrame(t => frame(r, t));
+  r.lt?.classList.toggle('step', sceneSteppable());
   return true;
 }
 export const scenePaused = (): boolean => !!cur?.alive && !!cur.paused;
@@ -564,6 +566,7 @@ function labelSpot(placed: Box[], p: [number, number], k: number, sy: number, t:
   placed.push(rect(pick));
   return { dx: pick[0], dy: pick[1], anchor: pick[2] };
 }
+const wrapTilt = () => !!document.getElementById('mapwrap')?.classList.contains('tilt');
 function battle(r: Run, v: HistEvent, sc: Scene | undefined): void {
   const h = fxHost();
   if (!h || !r.root) return;
@@ -610,6 +613,12 @@ function battle(r: Run, v: HistEvent, sc: Scene | undefined): void {
       const a = c.at(0), b = c.at(1), n = Math.max(4, Math.min(40, Math.round((Math.hypot(b[0] - a[0], (b[1] - a[1]) / sy) * k) / 12)));
       return Array.from({ length: n - 1 }, (_, j) => { const q = c.at((j + 1) / n); return box(q[0] * k, (q[1] * k) / sy, 4, 4); });
     }));
+  // mép khung bản đồ: nhãn nơi chốn không được đặt vắt qua mép trái, phải, trên (bị cắt còn "iên", "Lạng Sơ"); bản đồ
+  // nghiêng thì phần gần phình ra quá mép nên chừa rộng hơn
+  {
+    const [vx0, vy0, vx1] = h.view(), mx = (vx1 - vx0) * k * (wrapTilt() ? 0.07 : 0.02), B = 1e7;
+    placed.push([-B, -B, vx0 * k + mx, B], [vx1 * k - mx, -B, B, B], [-B, -B, B, (vy0 * k) / sy + 14]);
+  }
   root.dataset.contacts = '0';
   arrows.forEach((arw, i) => {
     const [from, to, side, note] = arw;

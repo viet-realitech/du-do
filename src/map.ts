@@ -11,7 +11,7 @@ import { SND, buzz } from './audio';
 import { checkBadges } from './badges';
 import { isTouring, pauseTour, tourEra } from './tour';
 import { openEvent } from './screens/event';
-import { endScene } from './scene';
+import { endScene, scenePaused } from './scene';
 
 /* Map of Vietnam in 1858–2026 frames. SVG user space is 390 × H; the projection
    is fixed so markers, labels and zoom targets share one coordinate system. */
@@ -169,7 +169,7 @@ export async function initMap(): Promise<void> {
 
   G.labels = Z.append('g').style('font-family', 'var(--serif)').style('fill', 'var(--ink2)').attr('text-anchor', 'middle').style('pointer-events', 'none');
   ([
-    ['TRUNG QUỐC', 108.6, 23.0, 11, 3], ['L À O', 103.6, 19.4, 11, 3], ['THÁI LAN', 102.3, 15.3, 11, 3], ['CAMPUCHIA', 104.9, 12.9, 11, 2],
+    ['TRUNG QUỐC', 108.6, 23.0, 11, 3], ['L À O', 102.7, 19.6, 11, 3], ['THÁI LAN', 102.3, 15.3, 11, 3], ['CAMPUCHIA', 104.9, 12.9, 11, 2],
     ['Biển Đông', 112.3, 13.6, 15, 1, 1], ['Vịnh Bắc Bộ', 107.9, 19.9, 11, 0, 1], ['Vịnh Thái Lan', 102.2, 10.4, 11, 0, 1],
     ['Q.đ. Hoàng Sa', 112.2, 17.4, 11, 0, 1, 1], ['Q.đ. Trường Sa', 114.1, 11.1, 11, 0, 1, 1],
   ] as [string, number, number, number, number, number?, number?][]).forEach(([t, x, y, s, ls, it, dk]) => {
@@ -215,7 +215,7 @@ export async function initMap(): Promise<void> {
   // Bảo hiểm: d3 có thể không báo 'end' (phần tử dưới ngón tay bị gỡ giữa cử chỉ): hiện lại sau 300 ms yên.
   {
     let t = 0;
-    const still = () => { clearTimeout(t); if (moving) { moving = false; deco(); labelsSoon(); } };
+    const still = () => { clearTimeout(t); if (moving) { moving = false; deco(); labelsSoon(); hatch(); } };
     G.zoom.on('zoom.lite', () => { if (!moving) { moving = true; deco(); } clearTimeout(t); t = window.setTimeout(still, 300); })
       .on('end.lite', still);
   }
@@ -223,7 +223,8 @@ export async function initMap(): Promise<void> {
   // nút zoom, chạm bản đồ nghiêng là thao tác của người dùng như vuốt / chụm: tạm dừng (Chơi) hay dừng tour, kết thúc cảnh động
   const byUser = () => { userMoves++; if (isTouring()) pauseTour('map'); };
   // chạm / cuộn trên bản đồ đang nghiêng: làm phẳng ngay trước khi d3 tính điểm neo (tránh bản đồ trượt dưới ngón tay)
-  const flat = () => { if (document.getElementById('mapwrap')?.classList.contains('tilt')) { endScene(true); byUser(); } }; // cảnh bị cắt: tour không đứng chờ trên bản đồ trống
+  // cảnh đang giữ bằng ❚❚ (để chỉ vào bản đồ): một cú chạm không xoá cả cảnh; lăn chuột / chụm để xem chỗ khác thì vẫn cắt
+  const flat = (ev: Event) => { if (ev.type !== 'wheel' && scenePaused()) return; if (document.getElementById('mapwrap')?.classList.contains('tilt')) { endScene(true); byUser(); } }; // cảnh bị cắt: tour không đứng chờ trên bản đồ trống
   for (const t of ['pointerdown', 'touchstart', 'wheel']) svg.node()!.addEventListener(t, flat, { capture: true, passive: true });
   document.getElementById('zin')!.onclick = () => { byUser(); svg.transition().duration(300).call(G.zoom.scaleBy, 1.6); };
   document.getElementById('zout')!.onclick = () => { byUser(); svg.transition().duration(300).call(G.zoom.scaleBy, 1 / 1.6); };
@@ -277,7 +278,7 @@ function buildPatterns(): void {
   G.defs.selectAll('pattern').remove();
   const pat = (id: string, w: number, h: number, rot: number, draw: (p: Sel<SVGPatternElement>) => void) => {
     const p = G.defs.append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', w).attr('height', h);
-    if (rot) p.attr('patternTransform', `rotate(${rot})`);
+    p.attr('data-rot', rot);
     draw(p);
   };
   pat('p-bh', 6, 6, 45, p => { p.append('rect').attr('width', 6).attr('height', 6).attr('fill', c.bh1); p.append('rect').attr('width', 2).attr('height', 6).attr('fill', c.bh2); });
@@ -287,6 +288,19 @@ function buildPatterns(): void {
   pat('p-cmlt', 20, 24, 0, p => { p.append('rect').attr('width', 20).attr('height', 12).attr('fill', c.red); p.append('rect').attr('y', 12).attr('width', 20).attr('height', 12).attr('fill', c.blue); });
   pat('p-jp', 14, 14, 0, p => { p.append('circle').attr('cx', 7).attr('cy', 7).attr('r', 2).attr('fill', c.jp).attr('opacity', 0.8); });
   pat('p-sea', 6, 6, 30, p => { p.append('rect').attr('width', 6).attr('height', 6).attr('fill', seaC()); p.append('circle').attr('cx', 3).attr('cy', 3).attr('r', 1.05).attr('fill', '#16130f').attr('opacity', 0.32); });
+  hatchK = 0; hatch();
+}
+/** Nét gạch của vùng tranh chấp tính theo đơn vị bản đồ nên phóng theo bản đồ: cảnh trận phóng gần thì nét thành những
+    dải to bằng ngón tay. Giữ nét tối đa gấp đôi cỡ gốc trên màn hình; chỉ đặt lại khi bản đồ đã yên (không vẽ lại mỗi khung). */
+let hatchK = 0;
+function hatch(): void {
+  const s = +(1 / Math.max(1, (G.k || 1) / G.f / 2)).toFixed(3);
+  if (s === hatchK || !G.defs) return;
+  hatchK = s;
+  G.defs.selectAll<SVGPatternElement, unknown>('pattern').each(function () {
+    const rot = +(this.dataset.rot || 0), t = `${rot ? `rotate(${rot})` : ''}${s < 1 ? ` scale(${s})` : ''}`.trim();
+    if (t) this.setAttribute('patternTransform', t); else this.removeAttribute('patternTransform');
+  });
 }
 
 /** Apply the look (theme, palette, map style, overlays) without rebuilding the map. */
@@ -661,10 +675,12 @@ let zgen = 0;
 export const zoomGen = (): number => zgen;
 
 /** Lớp hiệu ứng cho cảnh động (scene.ts): nhóm SVG trong lớp zoom, phép chiếu, hệ số zoom hiện tại, defs. */
-export function fxHost(): { g: SVGGElement; defs: SVGDefsElement; proj: (l: [number, number]) => [number, number]; k: () => number; ppu: () => number } | null {
+export function fxHost(): { g: SVGGElement; defs: SVGDefsElement; proj: (l: [number, number]) => [number, number]; k: () => number; ppu: () => number; view: () => [number, number, number, number] } | null {
   if (!ready) return null;
   // k: chia cho k để nét / chữ giữ cỡ cố định; ppu: px màn hình cho một đơn vị chiếu ở mức zoom hiện tại
-  return { g: G.fx.node()!, defs: G.fxdefs.node()!, proj: l => proj(l) as [number, number], k: () => (G.k || 1) / G.f, ppu: () => (G.k || 1) * (G.px || 1) };
+  return { g: G.fx.node()!, defs: G.fxdefs.node()!, proj: l => proj(l) as [number, number], k: () => (G.k || 1) / G.f, ppu: () => (G.k || 1) * (G.px || 1),
+    // phần bản đồ đang thấy trong khung, theo đơn vị chiếu (trái, trên, phải, dưới)
+    view: () => { const n = G.svg.node()!, vb = n.viewBox.baseVal, t = d3.zoomTransform(n); return [-t.x / t.k, -t.y / t.k, ((vb.width || W) - t.x) / t.k, ((vb.height || H) - t.y) / t.k]; } };
 }
 
 /** Zoom level that frames the province (or Laos/Cambodia) containing the event. */

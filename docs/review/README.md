@@ -29,7 +29,7 @@ Góc nhìn là lời tóm lược, không phải trích dẫn: chỉ cần xét 
 ## Các tệp
 
 - `bang-a-rui-ro-cao.csv`: 245 dòng rủi ro cao.
-- `bang-day-du.csv`: mọi câu có nội dung lịch sử, 1628 dòng: hạng A 245, hạng B 806 (phần lịch sử còn lại: sự kiện, điểm rẽ, nhân vật, câu đố, hồ sơ nguồn, cảnh trận, dữ kiện về các họ), hạng C 577 (phần hư cấu của Trò chơi).
+- `bang-day-du.csv`: mọi câu có nội dung lịch sử, 1638 dòng: hạng A 245, hạng B 806 (phần lịch sử còn lại: sự kiện, điểm rẽ, nhân vật, câu đố, hồ sơ nguồn, cảnh trận, dữ kiện về các họ), hạng C 587 (phần hư cấu của Trò chơi).
 - `nhay-cam.md`: các câu chạm đề tài nhạy cảm, xếp theo đề tài, nguyên văn; dành cả cho người rà soát lẫn luật sư.
 
 Mở bằng Google Sheets (Tệp → Nhập → Tải lên) hay Excel (mở thẳng tệp: có BOM UTF-8 nên dấu tiếng Việt hiện đúng). Cột "Có giọng đọc" cho người làm ứng dụng biết câu nào phải thu lại giọng khi sửa; cột cuối "Vị trí trong mã" cũng chỉ dành cho người làm ứng dụng.

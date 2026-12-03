@@ -1,6 +1,6 @@
 # Dư Đồ · Kịch bản thu giọng thuyết minh
 
-278 đoạn, tổng khoảng 53 phút đọc. Người thật đã thu: 0/278; giọng máy VieNeu: 4.
+284 đoạn, tổng khoảng 54 phút đọc. Người thật đã thu: 0/284; giọng máy VieNeu: 9.
 
 ## Hướng dẫn thu
 
@@ -287,11 +287,11 @@
 
 > Nhật ký dòng họ, năm 1906. Tàu rời Hải Phòng. Bạn trốn dưới hầm tàu buôn, cầm thư giới thiệu của một nhà nho Nghệ An.
 
-### `d-dongdu1`
+### `d-dongdu1` · giọng máy
 
 *Nhật ký dòng họ, nếu chọn "Đông Du" · 1909 · ~10 giây*
 
-> Nhật ký dòng họ, năm 1909. Lệnh trục xuất. Nhật Bản thoả thuận với Pháp. Bạn bị trục xuất,, mang theo một rương sách tiếng Nhật.
+> Nhật ký dòng họ, năm 1909. Lệnh trục xuất. Nhật Bản thoả thuận với Pháp. Bạn bị trục xuất, mang theo một rương sách tiếng Nhật.
 
 ### `d-duytan0`
 
@@ -386,11 +386,11 @@
 
 > Năm 1944. Đội VN Tuyên truyền Giải phóng quân. 34 chiến sĩ, do Võ Nguyên Giáp chỉ huy, thành lập và đánh hai đồn Phai Khắt, Nà Ngần. Là tiền thân của Quân đội Nhân dân Việt Nam.
 
-### `d-cs0`
+### `d-cs0` · giọng máy
 
-*Nhật ký dòng họ, nếu chọn "Cộng sản" · 1931 · ~9 giây*
+*Nhật ký dòng họ, nếu chọn "Cộng sản" · 1931 · ~11 giây*
 
-> Nhật ký dòng họ, năm 1931. Xô viết làng. Làng bạn chia lại ruộng công, bỏ thuế thân. Vài tháng sau, máy bay Pháp ném bom.
+> Nhật ký dòng họ, năm 1931. Xô viết làng. Ở Nghệ Tĩnh, làng bạn về hoạt động chia lại ruộng công, bỏ thuế thân. Vài tháng sau, máy bay Pháp ném bom.
 
 ### `d-cs1`
 
@@ -404,11 +404,11 @@
 
 > Nhật ký dòng họ, năm 1930. Sau tiếng súng Yên Bái. Đồng chí bị bắt gần hết. Bạn đốt sổ sách, đổi tên, đi về phía biên giới.
 
-### `d-qdd1`
+### `d-qdd1` · giọng máy
 
-*Nhật ký dòng họ, nếu chọn "Quốc dân đảng" · 1940 · ~10 giây*
+*Nhật ký dòng họ, nếu chọn "Quốc dân đảng" · 1940 · ~11 giây*
 
-> Nhật ký dòng họ, năm 1940. Qua biên giới. Bạn sang Quảng Tây, gia nhập một tổ chức người Việt lưu vong do Trung Hoa Dân Quốc hậu thuẫn.
+> Nhật ký dòng họ, năm 1940. Qua biên giới. Từ Vân Nam, bạn sang Quảng Tây, gia nhập một tổ chức người Việt lưu vong do Trung Hoa Dân Quốc hậu thuẫn.
 
 ### `d-laphien0`
 
@@ -448,6 +448,24 @@
 *Điểm rẽ 4 · kết cục của hướng "Đứng ngoài" (màn Con đường của bạn) · ~8 giây*
 
 > Con đường của bạn. Bạn ở lại vùng xôi đậu, ban ngày một chính quyền, ban đêm một chính quyền khác.
+
+### `out-vm-t` · giọng máy
+
+*Điểm rẽ 4 · kết cục của hướng "Theo Việt Minh" cho nhà ở miền Trung · ~10 giây*
+
+> Con đường của bạn. Bạn theo Việt Minh lên chiến khu vùng núi phía tây. Chín năm kháng chiến, từ du kích đến những trận đánh lớn.
+
+### `out-vm-sg` · giọng máy
+
+*Điểm rẽ 4 · kết cục của hướng "Theo Việt Minh" cho nhà ở Sài Gòn – Gia Định · ~9 giây*
+
+> Con đường của bạn. Bạn vào chiến khu Đ theo Việt Minh. Chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.
+
+### `out-vm-ct` · giọng máy
+
+*Điểm rẽ 4 · kết cục của hướng "Theo Việt Minh" cho nhà ở Cần Thơ · ~9 giây*
+
+> Con đường của bạn. Bạn vào rừng U Minh theo Việt Minh. Chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.
 
 ### `ng45`
 
@@ -1091,7 +1109,7 @@
 
 > Nhật ký dòng họ, năm 1979. Đêm ra khơi. Ba mươi người trên chiếc ghe dài mười hai mét. Bạn giữ la bàn và nắm gạo rang.
 
-### `d-radi1` · giọng máy
+### `d-radi1`
 
 *Nhật ký dòng họ, nếu chọn "Ra đi" · 1995 · ~12 giây*
 
@@ -1214,7 +1232,7 @@ Thế hệ 6 ở lại trong hợp tác xã và biên chế, xếp hàng mua g�
 
 Thế hệ 6 mở một xưởng nhỏ sau năm 1986, làm ăn qua Khoán 10, rồi ASEAN, rồi WTO.
 
-### `chr-radi` · giọng máy
+### `chr-radi`
 
 *Phim hành trình · dòng gia phả của hướng "radi" · ~5 giây*
 
@@ -1310,6 +1328,24 @@ Thế hệ 5 sống ở miền Nam, qua hai nền cộng hoà và một cuộc c
 
 Thế hệ 5 di cư vào Nam năm 1954, rồi xuống đường đòi hoà bình cùng thành phần thứ ba ở Sài Gòn; cả hai phía đều nghi ngờ.
 
+### `chr-vm-t` · giọng máy
+
+*Phim hành trình · dòng gia phả của hướng "Theo Việt Minh", quê Huế · ~9 giây*
+
+Thế hệ 4 theo Việt Minh lên chiến khu vùng núi phía tây; chín năm kháng chiến, từ du kích đến những trận đánh lớn.
+
+### `chr-vm-ne` · giọng máy
+
+*Phim hành trình · dòng gia phả của hướng "Theo Việt Minh", quê Sài Gòn – Gia Định · ~8 giây*
+
+Thế hệ 4 theo Việt Minh vào chiến khu Đ; chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.
+
+### `chr-vm-nw` · giọng máy
+
+*Phim hành trình · dòng gia phả của hướng "Theo Việt Minh", quê Cần Thơ · ~8 giây*
+
+Thế hệ 4 theo Việt Minh vào rừng U Minh; chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.
+
 ### `chr-duytan-t`
 
 *Phim hành trình · dòng gia phả của hướng "Duy Tân", quê Huế · ~13 giây*
@@ -1334,7 +1370,7 @@ Thế hệ 6 lớn lên ở xứ người; lương làm hai ca thành những th
 
 Thế hệ 6 lớn lên ở xứ người; sau khi Mỹ bỏ cấm vận năm 1994, về nước mở xưởng, nối đường làm ăn giữa hai bờ đại dương.
 
-### `chr-xradi` · giọng máy
+### `chr-xradi`
 
 *Phim hành trình · dòng gia phả của hướng "Ra đi", nhà đã di tản · ~7 giây*
 
@@ -1430,7 +1466,7 @@ Thế hệ 6 chọn ra đi: đầu thập niên 1980, cả nhà theo diện đo�
 
 Thế hệ 6 chọn ra đi: đầu thập niên 1980, cả nhà theo diện đoàn tụ của Chương trình Ra đi có trật tự, bay sang với nhánh đã xuống ghe năm 1978.
 
-### `chr-radi-front` · giọng máy
+### `chr-radi-front`
 
 *Phim hành trình · dòng gia phả của hướng "Ra đi", người con còn ở mặt trận Campuchia nên cả nhà đi sau năm 1989 · ~10 giây*
 

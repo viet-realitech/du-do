@@ -198,6 +198,8 @@ function renderIndex(): void {
   if (b) idxT = window.setTimeout(() => b.isConnected && b.scrollIntoView({ block: 'nearest' }), 160);
 }
 side.addEventListener('change', () => { idxKey = ''; idxOn = ''; renderIndex(); });
+// cột bên chật (Trò chơi: gia sản, thẻ, quan hệ chiếm gần hết): mục lục chỉ còn một dải cắt ngang chữ thì ẩn hẳn
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([r]) => r.target.classList.toggle('tiny', r.contentRect.height < 110)).observe($('#idx')!);
 
 /** Tới một sự kiện (mục lục): như ‹ / ›, kể cả dừng ở điểm rẽ / thẻ còn nợ trong Trò chơi. */
 function goEv(id: string): void {

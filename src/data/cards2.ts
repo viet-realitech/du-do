@@ -422,7 +422,7 @@ export const SPECIAL: SpecialCard[] = [
   {
     id: "x-ho89", ev: "kh89", when: {"after": ["cuuLinh68"], "abroad": false}, also: true, minor: true,
     title: "Người lính năm Mậu Thân",
-    s: "Tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi.",
+    s: "Mấy tháng sau, tháng Giêng năm 1990, một người đàn ông chống nạng gõ cửa: năm Mậu Thân, ông là người lính bị thương được nhà bạn băng bó. Ông đã qua những năm học tập cải tạo, sắp cùng vợ con sang Mỹ theo diện H.O., và muốn ghé tạ ơn trước khi đi.",
     choices: [
       ["Giữ ông lại ăn cơm, ôn chuyện cũ", "Làm mâm cơm, mời cả nhà ra ngồi.", {"g": -2, "u": 2, "lg": 2}, "Ông ngồi đến khuya, kể về những năm trong trại và những người cùng đơn vị. Lúc về, ông xin tấm ảnh chụp cả nhà để mang theo."],
       ["Đưa địa chỉ, hẹn có thư", "Giữ liên lạc với người sắp đi xa.", {"u": 1, "lg": 1, "my": 3}, "Năm sau có thư từ Mỹ, kèm tấm ảnh cả nhà ông trước căn nhà thuê. Thư đi thư lại nhiều năm."],

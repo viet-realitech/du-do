@@ -715,8 +715,9 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
 .resrow i { font-style: normal; margin-right: 3px }
 .resrow b { color: var(--ink); font-weight: 600 }
 .hl { padding: 8px 0; border-top: 1px solid var(--rule); font-size: calc(15px * var(--ts)); gap: 10px }
-.hl .fxs { justify-content: flex-end; flex: none; max-width: 62%; gap: 0 12px }
-.hl > span:first-child { min-width: 0 }
+.hl { flex-wrap: wrap }
+.hl .fxs { justify-content: flex-end; flex: 0 1 auto; margin-left: auto; gap: 0 12px } /* nhãn cần chỗ thì các số xuống dòng riêng, canh phải */
+.hl > span:first-child { min-width: 0; flex: 1 1 9em }
 /* mùa màng: việc lớn nhất thế hệ vừa quyết, mở đầu bảng (mỗi đời một khác) */
 .hv-top { padding: 0 0 10px; font-size: calc(15px * var(--ts)); font-style: italic }
 .hv-top .mono { font-style: normal; display: block; margin-bottom: 2px }
@@ -754,7 +755,7 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
 .ov.intro > *, .ov.splash > * { flex-shrink: 0 }
 /* Màn chào: tờ bìa hồ sơ. Tên, rồi một tấm bản đồ in (đường bờ một nét, lưới độ, Hoàng Sa, Trường Sa) với con dấu, thước
    sáu điểm rẽ bên dưới như thước tỉ lệ; máy tính bảng ngang: chữ bên trái, tấm bản đồ bên phải */
-.sp-t { font-size: 68px; line-height: .9; color: var(--acc); margin-top: 4px }
+.sp-t { font-size: 68px; line-height: .9; color: var(--acc); margin-top: .22em } /* dấu huyền của “Đồ” không chọc qua nét kẻ đôi */
 .sp-sub { font: italic 400 calc(21px * var(--ts))/1.25 var(--serif); margin-top: 10px; color: var(--ink2) } /* nghiêng thật của Garamond, không xiên chữ tít */
 .sp-plate { flex: 1 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px }
 .sp-sheet { position: relative; line-height: 0 }
@@ -984,6 +985,7 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
   .idx button em { font: 500 calc(10.5px * var(--ts)) var(--serif); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--ink3); white-space: nowrap }
   .idx button.seen span { color: var(--ink2) } /* đã đọc: lùi một bậc mực */
   .idx button.on b { color: var(--red) }
+  .idx.tiny { visibility: hidden } /* view.ts: không đủ chỗ cho ba dòng */
   .idx button.on span { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 3px }
   .idx button:hover span { color: var(--ink) }
   @media (min-height: 760px) {
@@ -998,6 +1000,8 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
   /* tờ ở cột bên / trang sự kiện cao trọn màn (ui/dom.ts đặt data-side): thanh tab canh giữa phần còn thấy bên trái */
   #main[data-side=panel] .tabs { padding-right: calc(var(--side) + 16px) }
   #main[data-side=page] .tabs { padding-right: min(560px, 46vw) }
+  /* trang sự kiện đang mở: thanh thẻ và dòng thời gian phía sau không nhận chạm (ui/dom.ts inert), nên mờ đi cho đúng */
+  #main[data-side=page] .tabs, #main[data-side=page] #scrub { opacity: .45; transition: opacity .2s }
 
   /* Bảng = tờ hồ sơ đặt đúng chỗ cột bên, cao trọn màn hình: bản đồ (nơi chốn, đường biên năm ấy) và thanh tour vẫn
      hiện, chỉ mờ nhẹ; không còn tờ 640 px phủ giữa cả bản đồ lẫn cột bên với nút chốt nằm dưới mép màn hình */

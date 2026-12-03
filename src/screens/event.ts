@@ -68,7 +68,7 @@ export function openEvent(id: string, tab: Tab = 'x', retIn?: string): void {
 
   const vs = [...v.v].sort((a, b) => Number(b[0] === mine) - Number(a[0] === mine));
   layer.innerHTML = `<div class="ov evp">
-  <div class="evtop">${closeBtn}<span class="mono muted">Chương ${e.n} · ${esc(e.title)}</span>${ownCard(v) ? `<button class="chip${decided(v.id) ? '' : ' on'}" data-a="card" data-id="${v.id}">${decided(v.id) ? '✓ Đã quyết' : `${icon('seal', 12)}Dòng họ làm gì?`}</button>` : ''}<button class="chip nbtn" data-a="listen" data-id="${v.id}">${LISTEN}</button></div>
+  <div class="evtop">${closeBtn}<span class="mono muted">Chương ${e.n} · ${esc(e.title)}</span>${ownCard(v) && (!isPlay() || decided(v.id) || v.y <= S.year) ? `<button class="chip${decided(v.id) ? '' : ' on'}" data-a="card" data-id="${v.id}">${decided(v.id) ? '✓ Đã quyết' : `${icon('seal', 12)}Dòng họ làm gì?`}</button>` : ''}<button class="chip nbtn" data-a="listen" data-id="${v.id}">${LISTEN}</button></div>
   <figure class="hfig"><div class="hero"><image-slot id="ev-${v.id}" shape="rect" busy placeholder="Đang tìm ảnh tư liệu…"></image-slot><button class="hzoom" id="hzoom" hidden aria-label="Xem ảnh lớn">${icon('zoom', 16)}</button>${canReplay(v) ? `<button class="hplay" data-a="replay" data-id="${v.id}">${icon('play', 14)}Xem diễn biến</button>` : ''}</div><figcaption class="hcap" id="hcap-${v.id}" hidden></figcaption></figure>
   <div class="evk mono"><span>${v.k}</span> · ${v.d}</div>
   <h1 class="evh">${esc(v.t)}</h1>

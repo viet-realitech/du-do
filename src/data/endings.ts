@@ -305,6 +305,9 @@ export function chronLine(id: string, f: Facts, chron: Record<string, string>): 
   if (reg && id === 'nam') return nth
     ? 'Thế hệ 5 di cư vào Nam năm 1954, sống qua hai nền cộng hoà và một cuộc chiến ngày càng lớn.'
     : 'Thế hệ 5 sống ở miền Nam, qua hai nền cộng hoà và một cuộc chiến ngày càng lớn.';
+  if (reg && id === 'vm' && !nth) return reg === 'NW' ? 'Thế hệ 4 theo Việt Minh vào rừng U Minh; chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.'
+    : reg === 'NE' ? 'Thế hệ 4 theo Việt Minh vào chiến khu Đ; chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.'
+    : 'Thế hệ 4 theo Việt Minh lên chiến khu vùng núi phía tây; chín năm kháng chiến, từ du kích đến những trận đánh lớn.';
   if (reg && id === 'thuba' && nth) return 'Thế hệ 5 di cư vào Nam năm 1954, rồi xuống đường đòi hoà bình cùng thành phần thứ ba ở Sài Gòn; cả hai phía đều nghi ngờ.';
   // Duy Tân của nhà phía nam: Đông Kinh Nghĩa Thục ở Hà Nội; ở quê là phong trào Duy Tân Trung Kỳ, Minh Tân Nam Kỳ
   if (reg && id === 'duytan' && !nth) return reg === 'NE' || reg === 'NW'
@@ -357,11 +360,11 @@ export function epilogue(id: string, f: Facts): string {
       const lows = r ? RN.filter(([k]) => r[k] <= 25).sort((a, b) => r[a[0]] - r[b[0]]) : [];
       const shown = (lows.length ? lows : r ? [...RN].sort((a, b) => r[a[0]] - r[b[0]]).slice(0, 2) : []).slice(0, 3);
       const nums = list(shown.map(([k, n]) => `${n} ${r![k]}`));
-      const low = r ? (lows.length ? `gia sản của ${ho} chỉ còn ${nums}` : `gia sản của ${ho} sa sút, thấp nhất là ${nums}`) : `${ho} còn lại rất ít`;
+      const low = r ? (lows.length ? `trong gia sản của ${ho}, ${nums} là phần cạn nhất` : `gia sản của ${ho} sa sút, thấp nhất là ${nums}`) : `${ho} còn lại rất ít`;
       // nhà đã di cư năm 1954 hay cả nhà đã ra nước ngoài: nói đường dòng họ đã đi, không ghim cả sáu đời vào quê gốc
       const mv = north(f) && (f.picks[4] === 'nam' || f.picks[4] === 'thuba' || f.flags.has('dicu')), out = f.picks[5] === 'radi' || GONE.some(x => f.flags.has(x));
       const where = que && (mv || out) ? `, từ ${que}${mv ? ' vào Nam' : ''}${out ? `${mv ? ' rồi' : ''} ra xứ người` : ''},` : oQue;
-      return `Sáu đời ${ho}${where} đi qua giặc giã, đói kém và những lần phải chọn phe.${gd ? ` ${cap(genName(gd.worst))}, những người ${doi(f, gd.worst)}, mất mát nhiều nhất.` : ''} Đến năm 2026, ${low}. Gia phả không đứt: ${!r || r.d < 25 ? 'người còn lại' : r.d >= 40 ? 'nhà nghèo đi nhưng con cháu vẫn đông; họ' : 'con cháu'} giữ cái tên và thắp hương cho cả những người không về.`;
+      return `Sáu đời ${ho}${where} đi qua giặc giã, đói kém và những lần phải chọn phe.${gd ? ` ${cap(genName(gd.worst))}, những người ${doi(f, gd.worst)}, mất mát nhiều nhất.` : ''} Đến năm 2026, ${low}. Gia phả không đứt: ${!r || r.d < 25 ? 'người còn lại' : r.d >= 40 ? 'của cải mỏng nhưng con cháu vẫn đông; họ' : 'con cháu'} giữ cái tên và thắp hương cho cả những người không về.`;
     }
     case 'xanam':
       return `${cap(atHo(4))}; ${exitClause(f)}, rồi dựng lại đời sống ở xứ người. ${f.flags.has('kieuhoi') ? `Từ cuối thập niên 1980, tiền và thùng đồ gửi về sửa lại nhà, xây lại mộ tổ${oQue}.` : 'Nhiều năm liền, những lá thư là sợi dây duy nhất nối hai bờ.'} Năm 2026, ${ho} có hai bàn thờ, một ở ${que || 'quê nhà'}${goneOf(f) ? ' do họ hàng ở lại trông nom' : ''} và một ở bên kia đại dương; con cháu đời thứ bảy nói tiếng Việt với ông bà và một thứ tiếng khác ở trường.`;
@@ -386,7 +389,7 @@ export function epilogue(id: string, f: Facts): string {
       if (f.renames.length > 1 && bare(last.to) === bare(n.from)) {
         const ms = [...new Set(f.renames.slice(0, -1).map(r => bare(r.to)))].filter(m => m !== bare(n.from)), mid = list(ms);
         const back = last.why === BACK_ORIGIN ? 'dòng họ làm giấy tờ nhận lại họ cũ' : `qua biến cố “${last.why}”, dòng họ lại mang họ ${bare(n.from)}`;
-        return `Năm ${n.y}, qua biến cố “${n.why}”, ${n.from} đổi thành ${n.to}. Năm ${last.y}, ${back}. Năm 2026, con cháu khai họ ${bare(n.from)} như tổ tiên, nhưng gia phả${oQue} vẫn chép những năm dòng họ mang họ ${mid}; ngày giỗ tổ, cả ${ms.length > 1 ? NUMW[ms.length + 1].toLowerCase() : 'hai'} cái tên cùng được đọc lên.`;
+        return `Năm ${n.y}, qua biến cố “${n.why}”, ${n.from} đổi thành ${n.to}.${f.renames.slice(1, -1).map(r => ` Năm ${r.y}, qua biến cố “${r.why}”, dòng họ đổi thêm thành ${r.to}.`).join('')} Năm ${last.y}, ${back}. Năm 2026, con cháu khai họ ${bare(n.from)} như tổ tiên, nhưng gia phả${oQue} vẫn chép những năm dòng họ mang họ ${mid}; ngày giỗ tổ, cả ${ms.length > 1 ? NUMW[ms.length + 1].toLowerCase() : 'hai'} cái tên cùng được đọc lên.`;
       }
       return `Năm ${n.y}, qua biến cố “${n.why}”, ${n.from} đổi thành ${n.to}.${f.renames.length > 1 ? ` Năm ${last.y}, dòng họ đổi thêm một lần nữa, thành ${last.to}.` : ''} Năm 2026, con cháu khai họ ${bare(last.to)} trên căn cước, nhưng bài vị ở từ đường${oQue} vẫn chép họ ${bare(n.from)}; ngày giỗ tổ, cả hai cái tên cùng được đọc lên.`;
     }

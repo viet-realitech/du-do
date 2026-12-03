@@ -103,7 +103,7 @@ function variantIx(v: HistEvent): number | undefined {
   const picked = Object.values(S.picks), g = regionAt(chYear(v)), g0 = home()[3];
   return VARIANT[v.id].findIndex(x => (!x.regions || x.regions.includes(g)) && (!x.from || x.from.includes(g0)) && (!x.homes || x.homes.includes(S.home)) &&
     (!x.picks || x.picks.some(p => picked.includes(p))) && !x.notPicks?.some(p => picked.includes(p)) &&
-    (!x.after || x.after.some(a => { const [k, i] = a.split('='); return S.cards[k] === +i; })) && (!x.flags || hasFlag(x.flags, v.y)) &&
+    (!x.after || x.after.some(a => { const [k, i] = a.split('='); return S.cards[k] === +i; })) && (!x.flags || hasFlag(x.flags, v.y) || (S.cardv[v.id] !== 'pre' && x.flags.some(f => GONE.includes(f)) && abroad(v.y))) &&
     (!x.special || specialsFor(v).some(c => c.id === x.special)));
 }
 /** Sự kiện và biến cố riêng có thể mang mỗi cờ (bộ gốc và mọi bộ thay thế): hasFlag chỉ xét chúng, không dựng lại cả
@@ -132,11 +132,16 @@ export function alKey(v: HistEvent, i: number): string {
   const k = variantIx(v);
   return k !== undefined && k >= 0 ? `${v.id}@${k}:${i}` : `${v.id}:${i}`;
 }
+/** Điểm rẽ cuối (năm 1976): hướng Ra đi. */
+const GATE6_ID = ERAS[ERAS.length - 1].id;
 /** Cả nhà đã ra nước ngoài trước năm y (cờ rời nước endings.ts GONE: di tản tháng 4.1975, "bán chính thức" 1979, vượt
     biển hay đi diện đoàn tụ ODP 1980; hasFlag xét năm của thẻ mang cờ): dòng họ sống ở xứ người từ sau năm ấy, nên thẻ
     theo vùng và biến cố trong nước không còn là việc của họ; thẻ cả nước có bộ lựa chọn nói từ xứ người (VARIANT, cờ
-    GONE). Điểm rẽ 6 (1976) nói từ xứ người chỉ với nhà đã đi trước năm ấy (abroadOpt, ABROAD6). */
-export const abroad = (y = 9999): boolean => isPlay() && y > 1975 && hasFlag(GONE, y);
+    GONE). Điểm rẽ 6 (1976) nói từ xứ người chỉ với nhà đã đi trước năm ấy (abroadOpt, ABROAD6). Nhà chọn Ra đi ở điểm rẽ 6
+    mà không qua thẻ rời nước nào cũng đã đi: đêm ra khơi năm 1979, hay sau năm 1989 nếu người con còn ở mặt trận
+    Campuchia (x-radi89). Xét y > 1979 trước atFront: atFront hỏi mustDecide(cp79), mustDecide lại hỏi abroad. */
+export const abroad = (y = 9999): boolean =>
+  isPlay() && y > 1975 && (hasFlag(GONE, y) || (S.picks[GATE6_ID] === 'radi' && y > 1979 && (y > 1989 || !atFront())));
 /** Bộ lựa chọn VARIANT nói từ xứ người (mang cờ rời nước). */
 const abroadSet = (k: number, id: string) => k >= 0 && !!VARIANT[id][k].flags?.some(f => GONE.includes(f));
 /** Bắt buộc quyết định: cả nước, hoặc sự kiện chạm tới nơi dòng họ đang sống (quê, hay nơi ở mới sau 1954). */
@@ -149,8 +154,6 @@ export function mustDecide(v: HistEvent): boolean {
   return c[1].split(',').some(r => r === g || (g === 'QT' && (r === 'T1' || r === 'T2')));
 }
 export const decided = (id: string) => id in S.cards;
-/** Điểm rẽ cuối (năm 1976): hướng Ra đi. */
-const GATE6_ID = ERAS[ERAS.length - 1].id;
 /** Thẻ dành cho dòng họ này: thẻ bắt buộc (cả nước / chạm quê) hay thẻ tuỳ chọn chung (phạm vi ''); thẻ tuỳ chọn của
     vùng khác (vd. giữ thành Hà Nội 1882 với nhà ở Nghệ An) không mời. Nhà đã ra nước ngoài: thẻ tuỳ chọn viết cho người
     trong nước (góp tiền qua báo Tuổi Trẻ, nhận ruộng tái định cư…) không mời, trừ thẻ có bộ lựa chọn nói từ xứ người. */
@@ -258,7 +261,7 @@ export function decide(v: HistEvent, i: number): Fx {
 /* ---------- biến cố riêng của dòng họ (cards2.ts) ---------- */
 /** Cả nhà sống ở xứ người năm y: đã ra nước ngoài trên thẻ (abroad), hay chọn Ra đi ở điểm rẽ 6 và đã đi (đêm ra khơi năm
     1979; người con còn ở mặt trận Campuchia thì cả nhà đi sau năm 1989, biến cố x-radi89). */
-export const livesAbroad = (y: number): boolean => abroad(y) || (isPlay() && S.picks[GATE6_ID] === 'radi' && y > (atFront() ? 1989 : 1979));
+export const livesAbroad = (y: number): boolean => abroad(y);
 function matches(w: SpecialCard['when'], y: number, v: HistEvent): boolean {
   if (w.abroad !== undefined) { if (livesAbroad(y) !== w.abroad) return false; }
   // nhà đã ra nước ngoài: biến cố trong nước (khai lý lịch, rà soát người Hoa) không đến; biến cố của người ra đi (kiều hối) vẫn đến
@@ -489,7 +492,7 @@ export function rank(): [string, string] {
   if (s >= t[3]) return ['Vọng tộc', `Giàu có, đông đúc và được kính trọng ${k}: nhóm 8% khá nhất cùng quê trong mô phỏng.`];
   if (s >= t[2]) return ['Gia đình khá giả', 'Giữ được ruộng, giữ được người, có tiếng trong vùng.'];
   if (s >= t[1]) return ['Thường dân', 'Qua được mọi cơn bão, không giàu, không mất gốc.'];
-  if (s > t[0]) return ['Nhà sa sút', 'Chiến tranh và lựa chọn lấy đi nhiều; nhà còn người, còn ruộng, nhưng kém xưa.'];
+  if (s > t[0]) return ['Nhà sa sút', 'Chiến tranh và lựa chọn lấy đi nhiều; nhà còn người, còn ruộng, nhưng kém phần đông các dòng họ cùng quê.'];
   // nói đúng số trên sổ: họ còn đông người thì cái thiếu là lúa gạo, bạc, uy tín (phần cạn nhất), không phải người
   const RN: [number, string][] = [[g, 'lúa gạo'], [b, 'bạc'], [u, 'uy tín']], dry = RN.filter(x => x[0] <= 25);
   const low = (dry.length ? dry : RN.sort((x, y) => x[0] - y[0]).slice(0, 2)).map(x => x[1]);

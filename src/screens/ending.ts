@@ -23,7 +23,7 @@ import { Y0 } from '../state';
 import { goneOf, GONE_AT } from '../data/endings';
 import { plate, type Mark } from '../ui/plate';
 import { openQuiz, openHarvest, quizFor } from './gate';
-import { splash } from './onboarding';
+import { splash, gameIntro } from './onboarding';
 import { setTab } from '../tabs';
 import { montage, preloadEra } from './cinema';
 import { nextTry, arcDate, backToLedger } from './ledger';
@@ -127,8 +127,8 @@ function homePlate(f: Facts): string {
   }
   const n = rows.length - 1;
   return `<section class="end-sec end-plate" aria-labelledby="mph">${sh('Bản đồ dòng họ', n ? 'Quê nhà và những lần dời nhà' : 'Quê nhà', 'mph')}
-   <div class="mp">${plate([], '', 'plate-svg mpl', { marks, moves })}<ol class="mp-l">${rows.map(([y, t]) => `<li><span class="y">${y}</span><span>${t}</span></li>`).join('')}${n ? '' : '<li class="none"><span class="y"></span><span>Không lần dời nhà nào trong sáu đời.</span></li>'}</ol></div>
-   <p class="mp-n">Chỉ ghi quê bạn chọn và những lần cả nhà dời nơi ở trong ván này. Nét đứt nói nơi đi, nơi đến, không phải đường đi.</p></section>`;
+   <div class="mp">${plate([], '', 'plate-svg mpl', { marks, moves })}<ol class="mp-l">${rows.map(([y, t]) => `<li><span class="y">${y}</span><span>${t}</span></li>`).join('')}${n ? '' : '<li class="none"><span class="y"></span><span>Không lần nào cả nhà dời sang miền khác hay ra nước ngoài.</span></li>'}</ol></div>
+   <p class="mp-n">Chỉ ghi quê bạn chọn và những lần cả nhà đổi miền hay ra nước ngoài trong ván này; những lần dời làng trên thẻ nằm trong gia phả. Nét đứt nói nơi đi, nơi đến, không phải đường đi.</p></section>`;
 }
 
 /** Con đường của bạn và lịch sử: mỗi điểm rẽ một dòng sổ (năm, tên; hướng bạn chọn cạnh hướng chiếm ưu thế; lịch sử
@@ -190,9 +190,9 @@ export function openEnd(ro?: ArcRun): void {
   <div class="row sb"><button class="back" data-a="close" aria-label="${ro ? 'Về Hồ sơ' : 'Đóng'}">‹</button><span class="row end-tr"><span class="mono muted">${ro ? 'Sổ kết cục · chỉ xem' : 'Kết luận · 1858 – 2026'}</span>${end ? `<button class="chip nbtn" data-a="listen-end" title="Nghe tên kết cục">${LISTEN}</button>` : ''}</span></div>
   ${ro ? roNote(ro) : ''}${head}
   <div class="end-body">
-   <div class="end-main">${giaPha(f)}</div>
-   <div class="end-side">${reg}${end ? cfCard(f) : ''}${play ? wealth(f) + homePlate(f) : ''}
+   <div class="end-main">${giaPha(f)}
     <section class="end-sec end-cmp" aria-labelledby="vlh">${sh('Theo các hướng đã chọn', 'La bàn giá trị', 'vlh')}${compass()}</section></div>
+   <div class="end-side">${reg}${end ? cfCard(f) : ''}${play ? wealth(f) + homePlate(f) : ''}</div>
   </div>
   ${pathTable(first?.i)}
   <section class="end-close"><h2>Mọi con đường đều dẫn về hôm nay</h2>
@@ -368,7 +368,7 @@ export function resetAll(): void {
   setTab('map');
   clearLayer();
   renderMain();
-  splash();
+  if (S.mode === 'play') gameIntro(); else splash(); // ván chơi xoá xong: về bước chọn quê, chọn họ như hộp thoại đã hứa
 }
 
 on('tab', el => setTab(el.dataset.t as 'map' | 'fig' | 'src' | 'me'));

@@ -70,7 +70,7 @@ export function ledger(): string {
   const a = archive(), n = tally(a), met = ENDINGS.filter(e => n[e.id]).length, mine = liveRun(a)?.id;
   const cells = ENDINGS.map((e, i) => {
     const k = n[e.id] || 0;
-    return `<li><button class="seal${k ? '' : ' off'}" data-a="arc-seal" data-id="${e.id}" aria-label="Dấu số ${i + 1}, ${esc(e.title)}: ${k ? `đã gặp ${k} lần` : 'chưa gặp'}"><span class="no">${i + 1}</span>${stamp(e.seal, !k)}<b>${esc(e.title)}</b><span class="n">${k ? (k > 1 ? `Gặp ${k} lần` : 'Đã gặp') : 'Chưa gặp'}</span></button></li>`;
+    return `<li><button class="seal${k ? '' : ' off'}" data-a="arc-seal" data-id="${e.id}" aria-label="Dấu số ${i + 1}, ${esc(e.title)}: ${k ? `đã gặp ${k} lần` : 'chưa gặp'}"><span class="no">${i + 1}</span><span class="slw">${stamp(e.seal, !k)}</span><b>${esc(e.title)}</b><span class="n">${k ? (k > 1 ? `Gặp ${k} lần` : 'Đã gặp') : 'Chưa gặp'}</span></button></li>`;
   }).join('');
   const runs = a.runs.slice().reverse();
   return `<section class="ledg" aria-labelledby="ledh"><h3 id="ledh">Sổ kết cục · ${met}/${ENDINGS.length}</h3>

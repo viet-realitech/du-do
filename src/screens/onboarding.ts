@@ -71,6 +71,7 @@ export const homeChips = () => `<div class="hpick"><div class="hp-map">${homeMap
 /** Màn vào của Trò chơi: luật, rồi những gì làm nên dòng họ (quê, họ), rồi phong cách. */
 export function gameIntro(): void {
   S.step = 'intro';
+  if (!S.surname && !S.name) S.surname = 'le'; // họ mặc định của trò chơi hiện ngay trên bảng chọn, không âm thầm gán lúc Bắt đầu
   save();
   layer.innerHTML = `<div class="ov intro game">
   <section class="in-how"><div class="mono">Trò chơi dòng họ</div><h2>Giữ gia sản một dòng họ qua 168 năm.</h2>${howList(GAME_HOW)}

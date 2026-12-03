@@ -3,6 +3,10 @@ import { ERAS, EV, FIG, FIGERA, type Era, type HistEvent, type Option, type Valu
 import { VARIANT } from './data/cards';
 import { boot } from './boot';
 
+/** Dấu trong S.cvk: bản lưu đã biết luật "nhà chọn Ra đi sống ở xứ người từ sau 1979" (xem chỗ nạp bản lưu). */
+const RADI_V = '~radi';
+const CVK = (): string[] => [...Object.keys(VARIANT), RADI_V];
+
 export type Theme = 'archive' | 'night' | 'poster';
 export type Res = { g: number; d: number; b: number; u: number };
 export type Rel = { tr: number; ph: number; nh: number; vm: number; qg: number; my: number; nn: number; lg: number };
@@ -80,7 +84,7 @@ export interface State {
       (play.ts endingNow, rank). Chưa có khoá: chưa đọc kết cục nào. */
   endFix?: { id?: string; t?: number[] };
   /** Thẻ đã quyết bằng bộ lựa chọn gốc trước khi có lựa chọn theo vùng (VARIANT): chỉ số lưu trong `cards` hiểu theo bộ gốc. */
-  cardv: Record<string, 'base'>;
+  cardv: Record<string, 'base' | 'pre'>;
   /** Các thẻ có bộ lựa chọn thay thế (VARIANT) mà bản lưu này đã biết: thẻ có bộ mới thêm sau, đã quyết, giữ bộ gốc. */
   cvk: string[];
   /** Đọc sử: bước tour đang / vừa kể (chương, sự kiện); xoá khi xem xong hay bỏ qua chương. */
@@ -126,7 +130,7 @@ export const SAVE_V = MIGRATE.length;
 
 const def: State = {
   v: SAVE_V, step: 'splash', name: '', mode: 'read', home: 'hn', res: { ...RES0 }, rel: { ...REL0 }, cards: {}, harvests: [], snap: {}, surname: '', names: [], xs: {}, xFrom: 0, movedFrom: 0, year: Y0, picks: {}, seen: [], shown: [], srcSeen: [], pvSeen: [], figSeen: [], quiz: {}, badges: [],
-  filt: 'Tất cả', sound: true, music: true, theme: 'archive', pal: 'flag', mstyle: 'co', grain: true, modern: false, grat: true, haptic: true, fx: true, narr: true, rate: 0.95, zoomed: false, mapTapped: false, shared: false, ended: false, endSaid: false, cardv: {}, cvk: Object.keys(VARIANT), tourAt: null,
+  filt: 'Tất cả', sound: true, music: true, theme: 'archive', pal: 'flag', mstyle: 'co', grain: true, modern: false, grat: true, haptic: true, fx: true, narr: true, rate: 0.95, zoomed: false, mapTapped: false, shared: false, ended: false, endSaid: false, cardv: {}, cvk: CVK(), tourAt: null,
 };
 
 
@@ -180,7 +184,7 @@ function sanitize(raw: Raw, fixed: string[]): State {
   for (const k of LISTS) {
     if (!has(k)) { s[k] = D[k]; continue; }
     const a = raw[k];
-    if (!Array.isArray(a)) { fix(k); s[k] = k === 'cvk' ? Object.keys(VARIANT) : []; continue; } // cvk hỏng: coi như đã biết mọi bộ, không đọc lại thẻ nào
+    if (!Array.isArray(a)) { fix(k); s[k] = k === 'cvk' ? CVK() : []; continue; } // cvk hỏng: coi như đã biết mọi bộ, không đọc lại thẻ nào
     const b = a.filter(isStr);
     if (b.length !== a.length) fix(k);
     s[k] = b;
@@ -189,7 +193,7 @@ function sanitize(raw: Raw, fixed: string[]): State {
   rec('picks', isStr);
   rec('xs', isStr);
   rec('cards', isInt, intOf); // chỉ số lựa chọn: "1" → 1; không đọc được thì thẻ ấy hỏi lại
-  rec('cardv', (x): x is 'base' => x === 'base');
+  rec('cardv', (x): x is 'base' | 'pre' => x === 'base' || x === 'pre');
   rec('quiz', (x): x is boolean[] => Array.isArray(x) && x.every(b => typeof b === 'boolean'), x => (Array.isArray(x) ? x.map(b => b === true) : undefined));
   s.res = has('res') ? pool(raw.res, RES0, 'res') : { ...RES0 };
   s.rel = has('rel') ? pool(raw.rel, REL0, 'rel') : { ...REL0 };
@@ -264,7 +268,11 @@ export function readSave(txt: string | null, mode: 'read' | 'play'): Loaded {
   // nhất làng đã quyết thẻ năm 1955 nay đọc theo bộ "trước khi đội về": "bị quy địa chủ" là giữ ruộng chờ đội, "bần nông"
   // là giảm tô, thoái tô (cards.ts VARIANT). Chạy mỗi lần mở: bộ thay thế mới có thể thêm vào mà không đổi phiên bản.
   for (const id of Object.keys(VARIANT)) if (!s.cvk.includes(id) && id in s.cards) s.cardv[id] = 'base';
-  s.cvk = Object.keys(VARIANT);
+  // Nhà chọn Ra đi ở điểm rẽ 6 nay sống ở xứ người từ sau năm 1979 và đọc các thẻ sau đó bằng bộ nói từ xứ người (play.ts
+  // abroad, variantIx). Thẻ đã quyết trước khi có luật này giữ bộ đã thấy lúc quyết ('pre'): chỉ số, cờ rời nước trên thẻ
+  // năm 1980 ("Cả nhà vượt biên") không đổi nghĩa.
+  if (!s.cvk.includes(RADI_V)) for (const v of EV) if (v.y > 1979 && v.id in s.cards && VARIANT[v.id] && s.cardv[v.id] !== 'base' && s.picks[ERAS[ERAS.length - 1].id] === 'radi') s.cardv[v.id] = 'pre';
+  s.cvk = CVK();
   s.mode = mode;
   // không bao giờ hạ số phiên bản: bản ứng dụng mới hơn mở lại bản lưu này thì không chạy lại các bước đã chạy
   s.v = Math.max(from, SAVE_V);
@@ -465,7 +473,7 @@ export function viewRun<T>(run: ArcRun, fn: () => T): T | undefined {
 /** Start over, keeping device preferences. */
 export function resetState(): void {
   forgetLive(S.mode);
-  S = Object.assign({}, def, { picks: {}, quiz: {}, seen: [], shown: [], srcSeen: [], pvSeen: [], figSeen: [], badges: [], cards: {}, cardv: {}, cvk: Object.keys(VARIANT), tourAt: null, harvests: [], snap: {}, surname: '', names: [], xs: {}, xFrom: 0, movedFrom: 0, res: { ...RES0 }, rel: { ...REL0 }, mode: S.mode, home: S.home, sound: S.sound, music: S.music, theme: S.theme, pal: S.pal, mstyle: S.mstyle, grain: S.grain, modern: S.modern, grat: S.grat, haptic: S.haptic, fx: S.fx, narr: S.narr, rate: S.rate });
+  S = Object.assign({}, def, { picks: {}, quiz: {}, seen: [], shown: [], srcSeen: [], pvSeen: [], figSeen: [], badges: [], cards: {}, cardv: {}, cvk: CVK(), tourAt: null, harvests: [], snap: {}, surname: '', names: [], xs: {}, xFrom: 0, movedFrom: 0, res: { ...RES0 }, rel: { ...REL0 }, mode: S.mode, home: S.home, sound: S.sound, music: S.music, theme: S.theme, pal: S.pal, mstyle: S.mstyle, grain: S.grain, modern: S.modern, grat: S.grat, haptic: S.haptic, fx: S.fx, narr: S.narr, rate: S.rate });
   rt.focusEv = null;
   rt.gate = null;
   rt.card = null;

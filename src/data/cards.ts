@@ -291,7 +291,7 @@ export const CARDS: Card[] = [
   ]],
   ['hcm69', 'all', [
     ['Để tang', 'Treo cờ rủ, lập bàn thờ.', { vm: 8, qg: -5 }, 'Bàn thờ nhỏ trong góc nhà, giữ đến nay.'],
-    ['Không bày tỏ', 'Nhà ở miền Nam hoặc khác chính kiến.', {}, 'Nghe tin trên BBC.'],
+    ['Không bày tỏ', 'Việc nước là việc nước; nhà lo việc nhà.', {}, 'Nghe tin trên BBC.'],
   ]],
   ['lk71', 'QT', [
     ['Đi lính Sư đoàn 1 VNCH', 'Người con bị động viên.', { d: -2, qg: 5, vm: -10 }, 'Trở về từ Nam Lào với một chân.'],
@@ -336,7 +336,7 @@ export const CARDS: Card[] = [
     ['Xin ở lại thành phố', 'Lo lót để không phải đi.', { b: -10, nn: -5 }, 'Ở lại, nhưng sổ gạo cắt một nửa.'],
   ]],
   ['ct78', 'NE', [
-    ['Bị kiểm kê, mất cửa hàng', 'Dòng họ buôn bán ở Chợ Lớn.', { b: -25, g: -5, u: -5, nn: -15 }, 'Cửa hàng ba đời thành cửa hàng mậu dịch.'],
+    ['Bị kiểm kê, mất cửa hàng', 'Dòng họ buôn bán ở Chợ Lớn.', { b: -25, g: -5, u: -5, nn: -15 }, 'Cửa hàng của nhà thành cửa hàng mậu dịch.'],
     ['Giao nộp sớm, xin việc nhà nước', 'Chủ động hợp tác.', { b: -6, nn: 8 }, 'Làm công nhân viên trong chính tiệm của mình.'],
     ['Giấu vàng, chuẩn bị đi', 'Chôn vàng, tìm đường.', { b: -5, nn: -10 }, 'Vàng này mua được chỗ trên ghe năm 1980.'],
   ]],
@@ -347,7 +347,7 @@ export const CARDS: Card[] = [
   ]],
   ['bb79', 'B', [
     ['Đi dân quân biên giới', 'Người của họ lên Lạng Sơn.', { d: -2, nn: 5 }, 'Một tháng chiến tranh, cả đời mang vết sẹo.'],
-    ['Sơ tán về xuôi', 'Rời tỉnh biên giới.', { g: -8, b: -4 }, 'Thị xã Lạng Sơn bị san phẳng. Nhà không còn.'],
+    ['Đón bà con biên giới sơ tán về', 'Nhường gian nhà ngoài cho người Lạng Sơn chạy xuống.', { g: -8, b: -4 }, 'Thị xã Lạng Sơn bị san phẳng. Bà con ở lại nhà mình đến hết mùa gặt mới về dựng lại.'],
   ]],
   ['tn80', 'all', [
     // cả nhà đi (endings.ts GONE: từ năm sau, các thẻ nói từ xứ người); gửi một người đi thì cả nhà còn ở lại (guiDi)
@@ -673,6 +673,15 @@ export const VARIANT: Record<string, Variant[]> = {
       ['Nhận chức ở toà tỉnh', 'Vào làm công chức Quốc gia Việt Nam.', { b: 10, u: 1, qg: 20, ph: 8, vm: -15 }, 'Lương tháng đều, nhưng trong họ bắt đầu chia hai lối.'],
       ['Cho con vào trường sĩ quan', 'Một người con theo học trường võ bị của Quân đội Quốc gia.', { d: -1, b: 4, u: 3, qg: 18, vm: -12 }, 'Người con ra trường với cấp hiệu thiếu uý. Quân phục vẫn may theo kiểu Pháp.'],
       ['Làm việc ở công sở, giữ thư với họ hàng bên kia', 'Không bỏ việc, cũng không cắt đứt với người trong họ ở chiến khu.', { b: 4, qg: 8, vm: 2, lg: 3 }, 'Thư đi qua người buôn chuyến. Mỗi lần có tin, cả nhà đọc rồi đốt.'],
+    ] },
+  ],
+  // 1978 ngoài Sài Gòn – Chợ Lớn (thẻ tới nhà này vì một biến cố riêng gắn vào, vd. tờ khai lý lịch): không nói nhà có
+  // cửa hàng ở Chợ Lớn. Cải tạo công thương ở chợ tỉnh, cùng thứ tự và cùng giá với bộ gốc.
+  ct78: [
+    { regions: ['T2', 'NW'], choices: [
+      ['Bị kiểm kê, mất sạp hàng', 'Nhà có sạp hàng ở chợ tỉnh.', { b: -25, g: -5, u: -5, nn: -15 }, 'Sạp hàng thành quầy mậu dịch.'],
+      ['Giao nộp sớm, xin việc nhà nước', 'Chủ động hợp tác.', { b: -6, nn: 8 }, 'Làm nhân viên ở cửa hàng mậu dịch.'],
+      ['Giấu vàng, chuẩn bị đi', 'Chôn vàng, tìm đường.', { b: -5, nn: -10 }, 'Vàng này mua được chỗ trên ghe năm 1980.'],
     ] },
   ],
   dm86: [

@@ -18,6 +18,10 @@ export function outText(o: Option, h: Home): string {
     : `Bạn ở lại ${q}, dưới chính quyền ở Sài Gòn. Hai nền cộng hoà, nhiều cuộc đảo chính, một cuộc chiến ngày càng lớn.`;
   if (o.id === 'thuba') return north(reg) ? 'Bạn theo dòng người di cư vào Nam năm 1954; ở Sài Gòn, bạn đứng cùng những người đòi hoà bình. Cả hai phía đều nghi ngờ bạn.'
     : reg === 'T2' ? 'Bạn xuống đường đòi hoà bình ở Huế, rồi ở Sài Gòn. Cả hai phía đều nghi ngờ bạn.' : o.out;
+  // Theo Việt Minh, nhà phía nam vĩ tuyến 17: kháng chiến ở chiến khu gần quê (như endings.ts doi), không lên Việt Bắc
+  if (o.id === 'vm' && !north(reg)) return reg === 'NW' ? 'Bạn vào rừng U Minh theo Việt Minh. Chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.'
+    : reg === 'NE' ? 'Bạn vào chiến khu Đ theo Việt Minh. Chín năm kháng chiến ở Nam Bộ, từ du kích đến những trận đánh lớn.'
+    : 'Bạn theo Việt Minh lên chiến khu vùng núi phía tây. Chín năm kháng chiến, từ du kích đến những trận đánh lớn.';
   return o.out;
 }
 /** Kết cục của hướng vừa chọn như dòng họ này thấy (Đọc sử: câu chung). */
