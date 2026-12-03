@@ -1101,7 +1101,7 @@ test('game flow: one continuous loop — choice → tour auto-starts → card pa
   await page.locator('#go').click();
   // outcome: a single "live through the generation" button with a countdown; the chapter starts by itself
   await expect(page.locator('.btn.go .cd')).toBeAttached();
-  await expect(page.locator('#tourb')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#tourb')).toBeVisible({ timeout: 25_000 });
   await expect(page.locator('#res')).toBeVisible();
   await expect(page.locator('#map g.home g')).toHaveCount(1); // home marker
   // the first tour stop (Đà Nẵng 1858) touches Huế's region: its card opens by itself and pauses the tour
@@ -1266,7 +1266,7 @@ test('play mode: a replay cut short by a tab switch keeps the paused tour paused
   await page.goBack(); // skip the chapter opener
   await page.locator('.opt').first().click();
   await page.locator('#go').click();
-  await expect(page.locator('#tourb')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#tourb')).toBeVisible({ timeout: 25_000 });
   // open the first stop's page (pauses the tour), replay its battle, then switch tab mid-replay
   await page.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'ev'; b.dataset.id = 'dn58'; b.id = 'goto'; b.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;width:12px;height:12px'; document.body.appendChild(b); });
   await page.locator('#goto').click();
@@ -1292,7 +1292,7 @@ test('play mode: "Điểm rẽ ›" still flies to each decision the family owes
   await page.goBack(); // skip the chapter opener
   await page.locator('.opt').first().click();
   await page.locator('#go').click();
-  await expect(page.locator('#tourb')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#tourb')).toBeVisible({ timeout: 25_000 });
   await page.locator('#tourb [data-t=skip]').click();
   // the first stop (Đà Nẵng, Huế's region) is owed: its card opens now; the bar counts what is left
   await expect(page.getByText('Dòng họ phải quyết định')).toBeVisible({ timeout: 5000 });

@@ -45,7 +45,7 @@ test('version 0 saves: each field added over time is inferred as the old loader 
   expect(r[1].s.xFrom).toBe(1858);
   expect(r.slice(2, 6).map(x => x.s.movedFrom)).toEqual([1966, 2026, 0, 0]);
   expect(r[6].s.cardv).toEqual({ tn80: 'base', dm86: 'base' });
-  expect(r[6].s.cvk).toEqual(VARIANT);
+  expect(r[6].s.cvk).toEqual([...VARIANT, '~radi']); // every option set known now, and the Ra đi rule (state.ts RADI_V)
   expect(r[7].s.cardv).toEqual({ nt62: 'base' });
   expect(r[8].s.cardv).toEqual({});
   expect(r.slice(9, 12).map(x => x.s.endSaid)).toEqual([true, false, false]);
@@ -69,7 +69,9 @@ test('the real 6f464aa saves read back unchanged, apart from the version; number
     expect(r[i].fixed).toEqual([]);
     const { v, ...rest } = r[i].s;
     expect(v).toBe(2);
-    expect(JSON.stringify(rest)).toBe(raw); // same keys, same order, same values
+    // same keys, same order, same values; cvk alone grows as option sets are added (the save then knows them all)
+    expect(JSON.stringify({ ...rest, cvk: JSON.parse(raw).cvk })).toBe(raw);
+    expect(rest.cvk).toEqual(expect.arrayContaining(JSON.parse(raw).cvk));
   });
   // a numbered save without `shown` or `cvk` is not taken for a save from before those fields: no family moved back to
   // its old region, no decided card read under an older option set

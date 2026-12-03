@@ -103,7 +103,7 @@ function variantIx(v: HistEvent): number | undefined {
   const picked = Object.values(S.picks), g = regionAt(chYear(v)), g0 = home()[3];
   return VARIANT[v.id].findIndex(x => (!x.regions || x.regions.includes(g)) && (!x.from || x.from.includes(g0)) && (!x.homes || x.homes.includes(S.home)) &&
     (!x.picks || x.picks.some(p => picked.includes(p))) && !x.notPicks?.some(p => picked.includes(p)) &&
-    (!x.after || x.after.some(a => { const [k, i] = a.split('='); return S.cards[k] === +i; })) && (!x.flags || hasFlag(x.flags, v.y) || (S.cardv[v.id] !== 'pre' && x.flags.some(f => GONE.includes(f)) && abroad(v.y))) &&
+    (!x.after || x.after.some(a => { const [k, i] = a.split('='); return S.cards[k] === +i; })) && (!x.flags || hasFlag(x.flags, v.y) || (S.cardv[v.id] !== 'pre' && x.flags.some(f => GONE.includes(f)) && abroad(v.y) && !hasFlag(GONE, v.y))) &&
     (!x.special || specialsFor(v).some(c => c.id === x.special)));
 }
 /** Sự kiện và biến cố riêng có thể mang mỗi cờ (bộ gốc và mọi bộ thay thế): hasFlag chỉ xét chúng, không dựng lại cả

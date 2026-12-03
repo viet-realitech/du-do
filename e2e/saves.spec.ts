@@ -275,7 +275,8 @@ test.describe('saves written before versions (6f464aa)', () => {
       expect(await kept(page)).toEqual([]); // nothing to repair, nothing copied
       const after = await savedAgain(page, key);
       delete after.v;
-      expect(after).toEqual(before);
+      expect(after.cvk).toEqual(expect.arrayContaining(before.cvk)); // cvk grows as option sets are added
+      expect({ ...after, cvk: before.cvk }).toEqual(before);
       await page.reload();
       await alive(page);
       await expect(page.locator('#yr')).toHaveText(String(before.year));
