@@ -160,6 +160,9 @@ D.FIG={
  pvk:['Phan Văn Khải','1933–2018','Thủ tướng','Chủ tịch UBND TP.HCM 1985–1989, Thủ tướng 1997–2006. Thủ tướng Việt Nam đầu tiên thăm chính thức Mỹ sau năm 1975 (tháng 6.2005). Mất tại Củ Chi ngày 17.3.2018.'],
  vcc:['Võ Chí Công','1912–2011','Chủ tịch HĐNN','Phó Bí thư Trung ương Cục miền Nam 1961–1975, Bộ trưởng Nông nghiệp 1977–1979. Chủ tịch Hội đồng Nhà nước 1987–1992. Mất tại TP.HCM ngày 8.9.2011.'],
  tvk2:['Trần Văn Khê','1921–2015','Nhà nghiên cứu âm nhạc','Sang Pháp năm 1949, tiến sĩ âm nhạc học Đại học Sorbonne (1958), nghiên cứu tại CNRS. Về sống ở TP.HCM năm 2006, mất tại đây ngày 24.6.2015.'],
+ sna:['Sương Nguyệt Anh','1864–1921','Nhà thơ, chủ bút Nữ giới chung','Con gái Nguyễn Đình Chiểu, tên thật Nguyễn Thị Khuê. Năm 1918 làm chủ bút Nữ giới chung ở Sài Gòn, tờ báo đầu tiên của phụ nữ Việt Nam; báo ra được nửa năm thì đình bản.'],
+ ntk:['Nguyễn Thị Kiêm (Manh Manh)','1914–2005','Nhà báo, nhà thơ','Viết cho Phụ nữ tân văn từ tuổi mười tám. Năm 1933 diễn thuyết ở Sài Gòn bênh vực Thơ mới, rồi đi nhiều nơi nói chuyện về nữ quyền.'],
+ ntth:['Nguyễn Thị Thập','1908–1996','Chủ tịch Hội Liên hiệp Phụ nữ Việt Nam','Quê Mỹ Tho, tham gia khởi nghĩa Nam Kỳ năm 1940, tập kết ra Bắc năm 1954. Chủ tịch Hội Liên hiệp Phụ nữ Việt Nam 1956 – 1974, thời phong trào “Ba đảm đang”.'],
 };
 /* Câu đố cuối chương: bốn câu mỗi chương, mỗi câu gắn một sự kiện của chương (phần tử cuối). Chỉ hỏi câu mà sự kiện đã
    hiện trong tour hay đã mở trang, hai câu mỗi lần, câu chưa hỏi trên máy này trước (gate.ts quizFor): đọc rồi chơi không

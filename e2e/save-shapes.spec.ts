@@ -45,7 +45,9 @@ test('version 0 saves: each field added over time is inferred as the old loader 
   expect(r[1].s.xFrom).toBe(1858);
   expect(r.slice(2, 6).map(x => x.s.movedFrom)).toEqual([1966, 2026, 0, 0]);
   expect(r[6].s.cardv).toEqual({ tn80: 'base', dm86: 'base' });
-  expect(r[6].s.cvk).toEqual([...VARIANT, '~radi']); // every option set known now, and the Ra đi rule (state.ts RADI_V)
+  expect(r[6].s.cvk.filter(x => !x.startsWith('-'))).toEqual([...VARIANT, '~radi', '~c13']);
+  // cards added to the game for years this family already lived through are not asked again (state.ts isLate)
+  expect(r[6].s.cvk.filter(x => x.startsWith('-'))).toEqual(['-gd65', '-th19', '-pct26', '-kh31', '-pn32', '-bd46', '-bdd65', '-k100', '-gl85']); // every option set known now, and the Ra đi rule (state.ts RADI_V)
   expect(r[7].s.cardv).toEqual({ nt62: 'base' });
   expect(r[8].s.cardv).toEqual({});
   expect(r.slice(9, 12).map(x => x.s.endSaid)).toEqual([true, false, false]);

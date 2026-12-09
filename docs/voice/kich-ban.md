@@ -1,6 +1,6 @@
 # Dư Đồ · Kịch bản thu giọng thuyết minh
 
-284 đoạn, tổng khoảng 54 phút đọc. Người thật đã thu: 0/284; giọng máy VieNeu: 9.
+297 đoạn, tổng khoảng 59 phút đọc. Người thật đã thu: 0/297; giọng máy VieNeu: 22.
 
 ## Hướng dẫn thu
 
@@ -79,6 +79,12 @@
 *Trận đánh · 20.8.1864 · ~15 giây*
 
 > Năm 1864. Trương Định tử trận. Bị phản bội, nghĩa quân bị vây ở Gò Công. Trương Định tự sát để không bị bắt. Con trai ông là Trương Quyền tiếp tục chiến đấu, liên kết với người Khmer ở Tây Ninh.
+
+### `gd65` · giọng máy
+
+*Xã hội · 15.4.1865 · ~26 giây*
+
+> Năm 1865. Gia Định báo, tờ báo chữ Quốc ngữ đầu tiên. Chính quyền Pháp ở Nam Kỳ ra tờ công báo bằng chữ Quốc ngữ. Từ năm 1869, Trương Vĩnh Ký trông coi, thêm mục khảo cứu và truyện cổ. Năm 1878, một nghị định buộc giấy tờ công ở Nam Kỳ dùng chữ Quốc ngữ từ năm 1882. Thứ chữ của người cai trị dần thành chữ của báo chí và trường học người Việt.
 
 ### `vl67`
 
@@ -263,11 +269,23 @@
 
 > Năm 1916. Lính thợ Đông Dương sang Pháp. Gần 100.000 người Đông Dương được đưa sang Pháp làm lính chiến và lính thợ trong Thế chiến I. Họ trở về với những ý tưởng mới. Cũng năm 1916, vua Duy Tân mưu khởi nghĩa thất bại và bị đày sang Réunion.
 
+### `th19` · giọng máy
+
+*Xã hội · 1915 – 1919 · ~25 giây*
+
+> Năm 1919. Khoa thi cuối cùng. Thi Hương bỏ ở Bắc Kỳ sau khoa 1915, ở Trung Kỳ sau khoa 1918. Khoa thi Hội năm 1919 ở Huế là khoa cuối: hơn tám thế kỷ khoa cử chữ Hán khép lại. Trường Pháp – Việt dạy chữ Quốc ngữ và chữ Pháp thay vào. Năm 1918 ở Sài Gòn, Sương Nguyệt Anh làm chủ bút Nữ giới chung, tờ báo đầu tiên của phụ nữ.
+
 ### `tn25`
 
 *Chính trị · 6.1925 · ~15 giây*
 
 > Năm 1925. Hội Việt Nam Cách mạng Thanh niên. Nguyễn Ái Quốc lập hội, đào tạo cán bộ, ra báo Thanh Niên. Cùng năm, Phan Bội Châu bị bắt ở Thượng Hải; phong trào đòi ân xá ông lan khắp ba kỳ.
+
+### `pct26` · giọng máy
+
+*Xã hội · 4.4.1926 · ~20 giây*
+
+> Năm 1926. Đám tang Phan Châu Trinh. Phan Châu Trinh mất ngày 24.3.1926. Hàng vạn người đưa tang ở Sài Gòn; nhiều nơi trong nước làm lễ truy điệu. Học sinh nhiều trường bãi khoá để tang và bị đuổi học. Một lớp thanh niên từ đó bước vào các tổ chức cách mạng.
 
 ### `d-canvuong0`
 
@@ -349,6 +367,18 @@
 *Chính trị · 9.1930 – 1931 · ~14 giây*
 
 > Năm 1930. Xô viết Nghệ Tĩnh. Nông dân biểu tình, lập chính quyền ở nhiều làng, chia ruộng công, bỏ thuế thân. Pháp đàn áp bằng máy bay và quân đội; hàng nghìn người bị bắt, bị giết.
+
+### `kh31` · giọng máy
+
+*Xã hội · 1929 – 1934 · ~20 giây*
+
+> Năm 1931. Khủng hoảng kinh tế: lúa mất giá. Đại khủng hoảng lan tới Đông Dương: giá lúa gạo, cao su sụt hơn một nửa. Thuế thân vẫn thu đủ. Tá điền, tiểu chủ mất ruộng vì nợ; ruộng dồn về tay điền chủ lớn và ngân hàng. Phu đồn điền, thợ mỏ bị giãn việc, cắt lương.
+
+### `pn32` · giọng máy
+
+*Xã hội · 1929 – 1935 · ~25 giây*
+
+> Năm 1932. Phụ nữ tân văn và Thơ mới. Tuần báo Phụ nữ tân văn bàn chuyện nữ học, nghề nghiệp, hôn nhân tự do. Tháng 3.1932, báo đăng bài “Tình già” của Phan Khôi, mở đầu phong trào Thơ mới. Năm 1933, Nguyễn Thị Kiêm (Manh Manh) diễn thuyết cổ động Thơ mới và nữ quyền. Ở Hà Nội, Tự Lực văn đoàn viết về cá nhân chống lễ giáo.
 
 ### `mt36`
 
@@ -478,6 +508,12 @@
 *Chính trị · 9.1945 · ~19 giây*
 
 > Năm 1945. Quân Đồng minh vào giải giáp quân Nhật. Theo thoả thuận Potsdam, quân Trung Hoa Dân Quốc vào phía Bắc vĩ tuyến 16, quân Anh vào phía Nam. Quân Anh giúp Pháp tái chiếm Sài Gòn; quân Trung Hoa ở Bắc đến khi rút theo Hiệp ước Hoa – Pháp (2.1946).
+
+### `bd46` · giọng máy
+
+*Xã hội · 8.9.1945 – 6.1.1946 · ~21 giây*
+
+> Năm 1946. Diệt giặc dốt, Tổng tuyển cử. Chính phủ lập Nha Bình dân học vụ, mở lớp dạy chữ Quốc ngữ khắp nơi. Ngày 6.1.1946, lần đầu người dân, cả phụ nữ, đi bầu Quốc hội. Quốc hội khoá I có 333 đại biểu được bầu, trong đó 10 phụ nữ. Ở Nam Bộ, nhiều nơi bỏ phiếu dưới bom đạn.
 
 ### `tu46`
 
@@ -770,6 +806,12 @@
 
 > Năm 1964. Sự kiện Vịnh Bắc Bộ. Tàu khu trục Maddox đụng độ tàu phóng lôi VNDCCH. Mỹ báo cáo thêm một vụ tấn công thứ hai ngày 4.8. Quốc hội Mỹ thông qua Nghị quyết Vịnh Bắc Bộ. Tài liệu giải mật năm 2005 cho thấy vụ thứ hai gần như chắc chắn đã không xảy ra.
 
+### `bdd65` · giọng máy
+
+*Xã hội · 3.1965 · ~27 giây*
+
+> Năm 1965. Hậu phương thời chiến: “Ba đảm đang”. Đàn ông ra trận, Hội Liên hiệp Phụ nữ phát động phong trào “Ba đảm đang”: phụ nữ nhận việc đồng áng, việc nhà và trực chiến. Ở miền Bắc, phụ nữ thành lao động chính của hợp tác xã, làm đội trưởng, dân quân. Ở miền Nam, vợ lính, mẹ lính của cả hai bên buôn bán, làm ruộng nuôi con giữa vùng giành giật.
+
 ### `dn65`
 
 *Trận đánh · 8.3.1965 · ~14 giây*
@@ -971,11 +1013,23 @@
 
 > Năm 1980. Làn sóng thuyền nhân. Hàng trăm nghìn người vượt biển. Số người thiệt mạng trên biển đến nay chưa thống kê chính xác. Năm 1979 và 1989, hai hội nghị quốc tế ở Genève tìm giải pháp; Chương trình Ra đi Có trật tự (ODP) mở ra.
 
+### `k100` · giọng máy
+
+*Xã hội · 13.1.1981 · ~19 giây*
+
+> Năm 1981. Khoán 100. Chỉ thị 100 của Ban Bí thư cho hợp tác xã khoán sản phẩm tới nhóm và người lao động; phần vượt khoán người làm được giữ. Sản lượng lương thực tăng trong mấy năm đầu rồi chững lại. Năm 1988, Khoán 10 giao ruộng lâu dài cho hộ.
+
 ### `vx84`
 
 *Trận đánh · 1984–1989 · ~14 giây*
 
 > Năm 1984. Mặt trận Vị Xuyên. Giao tranh dai dẳng quanh các điểm cao biên giới, ác liệt nhất là tháng 7.1984. Hàng nghìn người lính hi sinh; nhiều hài cốt đến nay chưa tìm thấy.
+
+### `gl85` · giọng máy
+
+*Xã hội · 14.9.1985 · ~19 giây*
+
+> Năm 1985. Giá – lương – tiền. Nhà nước đổi tiền, mười đồng cũ lấy một đồng mới, cùng lúc bỏ tem phiếu và bù giá vào lương. Giá cả tăng vọt; năm 1986 lạm phát hơn 700%. Tem phiếu phải dùng lại ở nhiều nơi. Thất bại này thúc đẩy quyết định Đổi Mới.
 
 ### `dm86`
 
@@ -1007,11 +1061,23 @@
 
 > Năm 1995. Bình thường hoá với Mỹ, gia nhập ASEAN. Ngày 11.7 bình thường hoá quan hệ với Mỹ; ngày 28.7 gia nhập ASEAN. Năm 2007 Việt Nam gia nhập WTO.
 
+### `in97` · giọng máy
+
+*Xã hội · 19.11.1997 · ~22 giây*
+
+> Năm 1997. Việt Nam nối mạng Internet. Việt Nam chính thức kết nối Internet toàn cầu. Lúc đầu chỉ có vài nghìn thuê bao quay số, cước tính theo phút. Quán Internet, rồi điện thoại di động lan khắp nơi; hai mươi năm sau, phần lớn người Việt trực tuyến mỗi ngày. Nhà nước vừa mở vừa quản.
+
 ### `bg99`
 
 *Hiệp ước · 30.12.1999 · ~14 giây*
 
 > Năm 1999. Hiệp ước biên giới trên đất liền Việt – Trung. Phân định đường biên giới dài khoảng 1.400 km. Cắm mốc hoàn thành năm 2008. Năm 2000 ký tiếp hiệp định phân định Vịnh Bắc Bộ.
+
+### `dn00` · giọng máy
+
+*Xã hội · 1.1.2000 · ~27 giây*
+
+> Năm 2000. Luật Doanh nghiệp và sàn chứng khoán. Luật Doanh nghiệp có hiệu lực: người dân được kinh doanh những ngành luật không cấm, hàng loạt giấy phép con bị bỏ. Tháng 7.2000, sàn chứng khoán mở phiên đầu với hai mã cổ phiếu. Hàng chục nghìn doanh nghiệp tư nhân đăng ký trong mấy năm đầu. Kinh tế tư nhân dần được coi là một động lực của nền kinh tế.
 
 ### `vbb00`
 
@@ -1025,6 +1091,12 @@
 
 > Năm 2007. Gia nhập WTO. Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới. Xuất khẩu và đầu tư nước ngoài tăng mạnh trong thập niên tiếp theo.
 
+### `ld14` · giọng máy
+
+*Xã hội · 2000 – 2019 · ~23 giây*
+
+> Năm 2014. Người đi làm xa. Hàng triệu người rời làng vào các khu công nghiệp ở Bình Dương, Đồng Nai, Bắc Ninh. Từ năm 2014, mỗi năm hơn 100.000 người đi làm việc ở nước ngoài theo hợp đồng. Tiền gửi về xây nhà, nuôi con ăn học. Ở quê còn lại người già và trẻ nhỏ; ở nơi làm việc là phòng trọ và ca kíp.
+
 ### `hd14`
 
 *Chính trị · 5–7.2014 · ~14 giây*
@@ -1036,6 +1108,12 @@
 *Hiệp ước · 12.7.2016 · ~18 giây*
 
 > Năm 2016. Phán quyết Toà Trọng tài về Biển Đông. Toà Trọng tài theo UNCLOS bác yêu sách "đường chín đoạn" trong vụ Philippines kiện Trung Quốc. Trung Quốc không công nhận phán quyết. Việt Nam ủng hộ giải quyết tranh chấp theo luật quốc tế.
+
+### `cv21` · giọng máy
+
+*Xã hội · 2020 – 2022 · ~28 giây*
+
+> Năm 2021. Đại dịch COVID-19. Sau hơn một năm giữ được dịch, đợt dịch thứ tư bùng lên từ tháng 4.2021. TP. Hồ Chí Minh giãn cách từ ngày 9.7, phong toả chặt suốt mùa hè. Hơn 43.000 người chết trong cả nước, phần lớn ở TP. Hồ Chí Minh và các tỉnh quanh đó. Tháng 10.2021, hơn một triệu người lao động rời thành phố về quê; Nghị quyết 128 chuyển sang “thích ứng an toàn”.
 
 ### `st25`
 

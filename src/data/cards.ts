@@ -406,6 +406,73 @@ export const CARDS: Card[] = [
     ['Đón tên tỉnh mới', 'Quê nhập vào tỉnh khác.', { nn: 3, lg: 2 }, 'Địa chỉ trên căn cước đổi, mộ tổ vẫn ở chỗ cũ.'],
     ['Lưu giữ tên cũ trong gia phả', 'Ghi cả hai tên.', { u: 2, lg: 3 }, 'Gia phả dòng họ có thêm một trang.'],
   ]],
+  // ---- Đời thường (12.2026): báo chí, trường học, phụ nữ, kinh tế, dịch bệnh. Thẻ sau 1975 ghi đủ năm vùng thay vì
+  // 'all': nhà đã ra nước ngoài không bị hỏi việc trong nước (play.ts mustDecide). ----
+  ['gd65', 'NE', [
+    ['Cho con học chữ Quốc ngữ', 'Trường tổng dạy chữ mới; học xong có thể làm thông ngôn, thư ký.', { b: 4, u: -2, ph: 6, tr: -3 }, 'Đứa con đọc được tờ công báo cho cả xóm nghe. Các cụ đồ trong làng thôi không sang chơi nữa.'],
+    ['Giữ chữ thánh hiền', 'Chữ ấy là chữ của người Tây; con cháu học chữ Nho với thầy đồ.', { u: 3, ph: -4, lg: 3 }, 'Lớp thầy đồ còn dăm đứa trẻ. Giấy tờ quan mới gửi về, nhà phải nhờ người khác đọc.'],
+    ['Học cả hai thứ chữ', 'Sáng chữ Nho, chiều chữ Quốc ngữ.', { b: -3, g: -2, u: 1, lg: 2 }, 'Tốn gạo nuôi hai thầy. Đứa trẻ viết văn tế bằng chữ Nho, viết đơn bằng chữ Quốc ngữ.'],
+  ]],
+  ['th19', '', [
+    ['Cho con vào trường Pháp – Việt', 'Học chữ Quốc ngữ, chữ Pháp; thi lấy bằng Thành chung.', { b: -5, u: 2, ph: 5 }, 'Mười năm sau, người con làm giáo học ở tỉnh lỵ, mỗi tháng gửi lương về.'],
+    ['Giữ nếp nhà nho', 'Vẫn mời thầy đồ dạy chữ Hán tại nhà.', { b: -2, u: 2, lg: 3 }, 'Lứa học trò cuối cùng của thầy đồ. Câu đối Tết trong làng vẫn do nhà mình viết.'],
+    ['Cho con gái đi học', 'Trường nữ học mới mở ở tỉnh.', { b: -4, u: 1, lg: -2 }, 'Làng xì xào. Mười năm sau, cô là người đọc thư từ, khế ước cho cả họ.'],
+  ]],
+  ['pct26', '', [
+    ['Để tang cụ Phan', 'Lập bàn thờ, đeo băng tang.', { u: 3, ph: -5, lg: 3 }, 'Lý trưởng ghi tên nhà mình vào sổ. Trong làng, người ta chào hỏi nhà mình trọng hơn.'],
+    ['Cho con bãi khoá', 'Học sinh các trường nghỉ học để tang.', { b: -3, u: 2, ph: -8 }, 'Người con bị đuổi học, về quê dạy lớp vỡ lòng. Tên nằm trong sổ mật thám từ đó.'],
+    ['Không dính vào', 'Việc của người ta; nhà còn ruộng phải cày.', { u: -2, ph: 2 }, 'Đám tang đi qua. Mấy đứa trẻ trong họ hỏi cụ Phan là ai, không ai trả lời.'],
+  ]],
+  ['kh31', 'all', [
+    ['Bán bớt ruộng trả nợ', 'Lúa bán không đủ tiền thuế; bán mấy sào ở xa.', { g: -8, b: 4 }, 'Hết nợ, còn ít ruộng. Mấy sào ấy mười năm sau vẫn không chuộc lại được.'],
+    ['Vay lãi giữ ruộng', 'Cầm khế ruộng cho chủ nợ, chờ giá lúa lên.', { b: -10, u: -2 }, 'Lãi mẹ đẻ lãi con. Lúc giá lúa lên lại thì nhà vừa trả xong nợ.'],
+    ['Cho người đi làm phu', 'Một người vào đồn điền cao su lấy tiền công.', { d: -1, b: 5, ph: 2 }, 'Ba năm sau người ấy trở lại làng, gầy rộc vì sốt rét, ít nói hẳn đi.'],
+  ]],
+  ['pn32', '', [
+    ['Cho con gái lên tỉnh học', 'Học hết bậc tiểu học, rồi học nghề cô giáo, cô đỡ.', { b: -5, u: 2 }, 'Cô về làng mở lớp. Lần đầu trong họ có người đàn bà ký tên mình vào giấy tờ.'],
+    ['Để con tự chọn chồng', 'Thôi lệ cha mẹ đặt đâu con ngồi đấy.', { d: 1, u: -2, lg: -3 }, 'Đám cưới không môn đăng hộ đối, làng dị nghị một dạo. Rồi cháu nội ra đời, không ai nhắc nữa.'],
+    ['Giữ nếp nhà', 'Sách báo mới để ngoài cổng.', { u: 1, lg: 3 }, 'Con gái trong nhà vẫn lấy chồng theo lời cha mẹ. Tờ báo cũ thì có đứa giấu dưới gối.'],
+  ]],
+  ['bd46', 'all', [
+    ['Mở lớp bình dân tại nhà', 'Cho mượn gian giữa; người biết chữ dạy người chưa biết.', { b: -2, u: 4, vm: 6, lg: 4 }, 'Tối nào nhà cũng sáng đèn dầu. Bà cụ sáu mươi tuổi viết được tên mình trước ngày bầu cử.'],
+    ['Đi học, đi bầu', 'Cả nhà học chữ rồi đi bỏ phiếu.', { vm: 4, lg: 2 }, 'Lá phiếu đầu tiên trong đời. Người đàn bà trong nhà lần đầu được hỏi ý về việc nước.'],
+    ['Đứng ngoài', 'Thời buổi chưa biết ai lên ai xuống.', { u: -1, vm: -4 }, 'Qua cổng làng phải đọc được chữ trên bảng mới cho đi; người nhà mình vòng lối ruộng.'],
+  ]],
+  ['bdd65', 'all', [
+    ['Nhận phần ruộng của người đi xa', 'Vợ, mẹ, con dâu cày bừa thay đàn ông.', { g: 4, u: 3, nn: 5 }, 'Đàn bà trong nhà học cày, học bừa. Hợp tác xã bầu người con dâu làm đội trưởng.'],
+    ['Vào đội dân quân trực chiến', 'Ngày làm đồng, đêm trực ụ súng.', { g: -3, u: 3, nn: 8 }, 'Khẩu súng trường dựng ở bờ ruộng. Việc đồng chậm lại, nhưng làng có tên trên báo tỉnh.'],
+    ['Sơ tán con nhỏ, giữ nhà', 'Gửi trẻ về quê xa thành phố.', { g: -3, b: -3, d: 1 }, 'Lũ trẻ lớn lên ở nhà người. Hết ném bom mới đón về, đứa út không nhận ra mẹ.'],
+  ]],
+  ['k100', 'B,T1,T2,NE,NW', [
+    ['Nhận khoán, làm thêm giờ', 'Ruộng khoán theo đầu người; vượt mức thì được giữ.', { g: 8, nn: 3 }, 'Cả nhà ra đồng từ mờ sáng. Lần đầu sau nhiều năm, bồ thóc còn tới giáp hạt.'],
+    ['Làm đủ công điểm như cũ', 'Chưa tin chính sách bền.', { g: 1, nn: 2 }, 'Nhà bên vượt khoán, nhà mình đủ ăn. Sang vụ sau mới dám nhận thêm.'],
+    ['Bỏ ruộng ra chợ', 'Buôn chuyến, chạy chợ trời.', { g: -4, b: 8, u: -2, nn: -6 }, 'Mấy lần bị thu hàng ở trạm kiểm soát. Tiền có, nhưng mang tiếng con buôn.'],
+  ]],
+  ['gl85', 'B,T1,T2,NE,NW', [
+    ['Đổi hết ra tiền mới', 'Xếp hàng ở bàn đổi tiền; mỗi hộ đổi ngay được một mức nhất định.', { b: -8, nn: 3 }, 'Phần vượt mức phải gửi lại chờ xét. Lúc nhận được thì số tiền ấy mua chưa nổi một tạ gạo.'],
+    ['Mua vàng, mua gạo trước', 'Nghe tin đồn, đem tiền đổi ra thứ giữ được giá.', { g: 4, b: -2, nn: -4 }, 'Gạo, xà phòng, mấy chỉ vàng. Sang năm, cả xóm sang vay gạo nhà mình.'],
+    ['Mang hàng ra chợ đổi hàng', 'Tiền mất giá từng tuần; lấy gà đổi vải, lấy gạo đổi thuốc.', { g: -2, lg: 4 }, 'Chợ làng quay về thời đổi chác. Không ai giàu lên, cũng không ai mất trắng.'],
+  ]],
+  ['in97', '', [
+    ['Mở quán Internet', 'Mấy máy tính cũ, một đường dây điện thoại.', { g: -2, b: 8, u: 1 }, 'Học sinh cả phố tới “chat”. Ba năm sau quán có hai mươi máy.'],
+    ['Cho con học tin học', 'Mua trả góp một bộ máy tính.', { b: -6, u: 3 }, 'Người con thi đỗ ngành công nghệ, về sau làm cho một công ty phần mềm.'],
+    ['Chưa cần', 'Thư tay vẫn tới, điện thoại bàn vẫn gọi được.', {}, 'Mười năm sau, cháu nội dạy ông bà gọi video cho người thân ở xa.'],
+  ]],
+  ['dn00', '', [
+    ['Lập công ty gia đình', 'Đăng ký trong mấy ngày, không phải xin giấy phép như trước.', { g: -3, b: 12, nn: 3 }, 'Xưởng mộc sau nhà thành công ty có con dấu. Mười năm sau thuê ba chục thợ.'],
+    ['Mua cổ phiếu', 'Đem tiền tiết kiệm ra sàn.', { b: 5, u: -1 }, 'Lên rồi xuống. Giữ được tới sau thì có lãi; bán lúc hoảng thì mất một nửa.'],
+    ['Gửi tiết kiệm, giữ đất', 'Làm ăn lớn là việc của người khác.', { g: 2, b: 2 }, 'Sổ tiết kiệm lãi đều. Mảnh đất ven đường mười năm sau thành mặt phố.'],
+  ]],
+  ['ld14', '', [
+    ['Vào khu công nghiệp', 'Hai vợ chồng thuê trọ, gửi con cho ông bà.', { d: -1, b: 8, lg: -3 }, 'Mỗi tháng gửi tiền về. Tết mới gặp con; đứa nhỏ gọi bà nội là mẹ.'],
+    ['Vay tiền đi làm việc ở nước ngoài', 'Nhật Bản, Hàn Quốc, Đài Loan; phí môi giới bằng mấy năm làm ruộng.', { d: -1, b: 10 }, 'Ba năm trả xong nợ, hai năm sau có tiền xây nhà. Người đi về, trong giấc ngủ còn nói lẫn tiếng nước người.'],
+    ['Ở lại làm ruộng, giữ nhà', 'Ruộng ít nhưng nhà đủ người.', { g: 3, b: -2, lg: 3 }, 'Làng vắng thanh niên. Ruộng nhà hàng xóm bỏ hoang, mình mượn cấy thêm.'],
+  ]],
+  ['cv21', 'B,T1,T2,NE,NW', [
+    ['Ở yên trong nhà', 'Sống bằng gạo dự trữ và túi rau của tổ dân phố.', { g: -3, b: -6, nn: 3 }, 'Bốn tháng không ra khỏi ngõ. Hết giãn cách, tiệm của nhà phải làm lại từ đầu.'],
+    ['Nấu cơm cho khu cách ly', 'Góp gạo, góp công cho bếp ăn thiện nguyện.', { g: -5, b: -3, u: 5, lg: 5 }, 'Mỗi ngày mấy trăm suất cơm. Xóm giềng nhớ mãi nồi cơm mùa dịch của nhà mình.'],
+    ['Về quê', 'Hết việc, hết tiền trọ; chở cả nhà bằng xe máy về quê.', { b: -8, nn: -2, lg: 2 }, 'Hơn nghìn cây số trên xe máy, qua những chốt kiểm dịch. Về tới nơi, cả nhà cách ly thêm hai tuần ngoài bãi.'],
+  ]],
 ];
 
 export const CARD = Object.fromEntries(CARDS.map(c => [c[0], c])) as Record<string, Card>;
@@ -682,6 +749,15 @@ export const VARIANT: Record<string, Variant[]> = {
       ['Bị kiểm kê, mất sạp hàng', 'Nhà có sạp hàng ở chợ tỉnh.', { b: -25, g: -5, u: -5, nn: -15 }, 'Sạp hàng thành quầy mậu dịch.'],
       ['Giao nộp sớm, xin việc nhà nước', 'Chủ động hợp tác.', { b: -6, nn: 8 }, 'Làm nhân viên ở cửa hàng mậu dịch.'],
       ['Giấu vàng, chuẩn bị đi', 'Chôn vàng, tìm đường.', { b: -5, nn: -10 }, 'Vàng này mua được chỗ trên ghe năm 1980.'],
+    ] },
+  ],
+  // 1965, nhà sống ở phía nam vĩ tuyến 17: không có hợp tác xã, không có "Ba đảm đang"; đàn bà giữ sạp hàng, giữ ruộng giữa
+  // vùng giành giật, hay bỏ làng ra thành phố. Cùng thứ tự nghĩa với bộ gốc: gánh việc / chịu sức ép chiến sự / đưa con đi.
+  bdd65: [
+    { regions: ['T2', 'NE', 'NW'], choices: [
+      ['Giữ sạp hàng ngoài chợ', 'Chồng con đi lính; đàn bà trong nhà buôn bán nuôi cả họ.', { b: 6, u: 1 }, 'Sạp hàng nuôi được ba đứa cháu ăn học. Tin từ mặt trận về chợ nhanh hơn về nhà.'],
+      ['Giữ ruộng giữa hai làn đạn', 'Ngày quân bên này về, đêm quân bên kia về; ruộng vẫn phải cấy.', { g: 4, u: -1, lg: 3 }, 'Thuế đóng cho cả hai bên. Mùa nào gặt được thì gặt.'],
+      ['Bỏ làng ra thành phố', 'Làng thành vùng oanh kích tự do; gánh con ra tỉnh.', { g: -8, b: -2, d: 1, lg: -4 }, 'Căn chòi lợp tôn ở ven đô. Người mẹ đi giặt thuê, lũ trẻ bán báo.'],
     ] },
   ],
   dm86: [

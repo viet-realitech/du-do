@@ -2,7 +2,7 @@ import { surnameKey, asFamily } from './data/surnames';
 import { SPECIAL, type SpecialCard } from './data/cards2';
 import { ERAS, EV, regime2, type Era, type Faction, type HistEvent, type Option, type Region } from './data';
 import { CARD, VARIANT, type Card, type Choice, type Fx } from './data/cards';
-import { S, save, curPick, chYear, evEra, optView, type Res, type Rel, renameFamily, familyName, viewing } from './state';
+import { S, save, isLate, curPick, chYear, evEra, optView, type Res, type Rel, renameFamily, familyName, viewing } from './state';
 import { tiersOf, thOf, complete, endingOf, titleOf, ENDINGS, ABROAD6, GONE, GONE_AT, type Ending, type Facts, type Flag } from './data/endings';
 
 /* Chế độ Chơi: gia sản dòng họ (4 tài nguyên), quan hệ với các thế lực, thẻ ứng xử ở mỗi sự kiện
@@ -148,6 +148,7 @@ const abroadSet = (k: number, id: string) => k >= 0 && !!VARIANT[id][k].flags?.s
 export function mustDecide(v: HistEvent): boolean {
   const c = cardOf(v);
   if (!c) return false;
+  if (isLate(v.id)) return false; // thẻ thêm sau khi nhà đã sống qua năm ấy
   if (c[1] === 'all') return true;
   if (abroad(chYear(v))) return false; // đã ra nước ngoài: chiến tranh biên giới, kiểm kê Chợ Lớn… không chạm tới nhà
   const g = regionAt(chYear(v));
@@ -158,7 +159,7 @@ export const decided = (id: string) => id in S.cards;
     vùng khác (vd. giữ thành Hà Nội 1882 với nhà ở Nghệ An) không mời. Nhà đã ra nước ngoài: thẻ tuỳ chọn viết cho người
     trong nước (góp tiền qua báo Tuổi Trẻ, nhận ruộng tái định cư…) không mời, trừ thẻ có bộ lựa chọn nói từ xứ người. */
 export const localCard = (v: HistEvent): boolean => {
-  if (closed() && !decided(v.id)) return false;
+  if ((closed() || isLate(v.id)) && !decided(v.id)) return false;
   const c = cardOf(v), k = variantIx(v);
   return !!c && ((c[1] === '' && (!abroad(chYear(v)) || (k !== undefined && abroadSet(k, v.id)))) || mustDecide(v));
 };

@@ -56,6 +56,25 @@
     "ct78"
    ],
    "note": "bb79 bộ gốc: lựa chọn 1 đổi chữ cho đúng nhà ở đồng bằng (cùng hệ quả, cùng chỉ số); ct78: thêm bộ T2,NW cùng thứ tự, cùng giá với bộ gốc (bản lưu cũ giữ bộ gốc qua S.cardv/cvk)"
+  },
+  {
+   "date": "2026-12-09",
+   "ids": [
+    "bd46",
+    "bdd65",
+    "cv21",
+    "dn00",
+    "gd65",
+    "gl85",
+    "in97",
+    "k100",
+    "kh31",
+    "ld14",
+    "pct26",
+    "pn32",
+    "th19"
+   ],
+   "note": "13 thẻ đời thường mới (gd65, th19, pct26, kh31, pn32, bd46, bdd65 + bộ miền Nam, k100, gl85, in97, dn00, ld14, cv21): thẻ mới, không đổi chỉ số thẻ cũ"
   }
  ],
  "cards": {
@@ -79,9 +98,24 @@
    "Khai tên con theo lệnh tổng động viên",
    "Nghe tin qua đài"
   ],
+  "bd46": [
+   "Mở lớp bình dân tại nhà",
+   "Đi học, đi bầu",
+   "Đứng ngoài"
+  ],
   "bd86": [
    "Tiếp tế cho căn cứ Ba Đình",
    "Lánh sang phủ bên"
+  ],
+  "bdd65": [
+   "Nhận phần ruộng của người đi xa",
+   "Vào đội dân quân trực chiến",
+   "Sơ tán con nhỏ, giữ nhà"
+  ],
+  "bdd65 @0 regions=T2,NE,NW": [
+   "Giữ sạp hàng ngoài chợ",
+   "Giữ ruộng giữa hai làn đạn",
+   "Bỏ làng ra thành phố"
   ],
   "bg50": [
    "Đi dân công tiếp tế",
@@ -155,6 +189,11 @@
    "Bị kiểm kê, mất sạp hàng",
    "Giao nộp sớm, xin việc nhà nước",
    "Giấu vàng, chuẩn bị đi"
+  ],
+  "cv21": [
+   "Ở yên trong nhà",
+   "Nấu cơm cho khu cách ly",
+   "Về quê"
   ],
   "cv85": [
    "Hưởng ứng Chiếu Cần Vương",
@@ -243,6 +282,11 @@
    "Mở xưởng nhỏ",
    "Nhận khoán ruộng"
   ],
+  "dn00": [
+   "Lập công ty gia đình",
+   "Mua cổ phiếu",
+   "Gửi tiết kiệm, giữ đất"
+  ],
   "dn58": [
    "Góp lương cho đồn Liên Trì",
    "Đưa cả họ lên núi tránh pháo",
@@ -270,6 +314,16 @@
    "Chạy khỏi Gia Định",
    "Bán gạo cho quân Pháp",
    "Tiếp tế cho quân triều đình"
+  ],
+  "gd65": [
+   "Cho con học chữ Quốc ngữ",
+   "Giữ chữ thánh hiền",
+   "Học cả hai thứ chữ"
+  ],
+  "gl85": [
+   "Đổi hết ra tiền mới",
+   "Mua vàng, mua gạo trước",
+   "Mang hàng ra chợ đổi hàng"
   ],
   "gm88": [
    "Góp tiền cho Trường Sa",
@@ -350,6 +404,21 @@
    "Đón họ hàng từ Pleiku xuống",
    "Nghe tin qua đài, giữ ruộng"
   ],
+  "in97": [
+   "Mở quán Internet",
+   "Cho con học tin học",
+   "Chưa cần"
+  ],
+  "k100": [
+   "Nhận khoán, làm thêm giờ",
+   "Làm đủ công điểm như cũ",
+   "Bỏ ruộng ra chợ"
+  ],
+  "kh31": [
+   "Bán bớt ruộng trả nợ",
+   "Vay lãi giữ ruộng",
+   "Cho người đi làm phu"
+  ],
   "kh63": [
    "Mở đường buôn lên Nam Vang",
    "Không quan tâm"
@@ -381,6 +450,11 @@
   "lb72 @1 regions=B from=T2,NE,NW": [
    "Sơ tán về nông thôn",
    "Ở lại trực chiến"
+  ],
+  "ld14": [
+   "Vào khu công nghiệp",
+   "Vay tiền đi làm việc ở nước ngoài",
+   "Ở lại làm ruộng, giữ nhà"
   ],
   "ld87": [
    "Cho con học trường Pháp – Việt",
@@ -467,6 +541,16 @@
    "Theo dõi và chia sẻ",
    "Không quan tâm"
   ],
+  "pct26": [
+   "Để tang cụ Phan",
+   "Cho con bãi khoá",
+   "Không dính vào"
+  ],
+  "pn32": [
+   "Cho con gái lên tỉnh học",
+   "Để con tự chọn chồng",
+   "Giữ nếp nhà"
+  ],
   "pr73": [
    "Tin hoà bình, sửa nhà",
    "Không tin, giữ của"
@@ -536,6 +620,11 @@
    "Che giấu nghĩa quân tan rã",
    "Giao nộp để yên thân",
    "Đóng cửa, không biết gì"
+  ],
+  "th19": [
+   "Cho con vào trường Pháp – Việt",
+   "Giữ nếp nhà nho",
+   "Cho con gái đi học"
   ],
   "tk46": [
    "Tản cư theo kháng chiến",

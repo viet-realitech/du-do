@@ -4,7 +4,7 @@ Sinh tự động bằng `npm run review:export` từ mã nguồn (chạy lại 
 
 ## Ngoài chữ: màu cờ, nhãn bản đồ
 
-- Màu phe mặc định là màu cờ lịch sử (`pal: 'flag'`, src/state.ts:61): vùng của Quốc gia Việt Nam / VNCH tô nền vàng ba sọc đỏ (src/ui/bits.ts:30). Người chơi đổi được sang "mực nâu" trong Hồ sơ → Giao diện.
+- Màu phe mặc định là màu cờ lịch sử (`pal: 'flag'`, src/state.ts:71): vùng của Quốc gia Việt Nam / VNCH tô nền vàng ba sọc đỏ (src/ui/bits.ts:30). Người chơi đổi được sang "mực nâu" trong Hồ sơ → Giao diện.
 - Nhãn chủ quyền trên bản đồ chính: Biển Đông, Vịnh Bắc Bộ, Q.đ. Hoàng Sa, Q.đ. Trường Sa (src/map.ts:174); trên tấm bản đồ nhỏ ở màn chào (src/ui/plate.ts:90).
 - Đường biên hiện nay lấy từ Natural Earth 1:50m (src/data/region-50m.json); không đa giác quốc gia nào của Natural Earth phủ lên Hoàng Sa hay Trường Sa.
 
@@ -328,7 +328,7 @@ Cần để ý: Tên gọi, ngày, số người chết; lập trường chủ q
 | `card:gm88:0` | C | Trò chơi · thẻ "Gạc Ma" · lựa chọn 1 | Góp tiền cho Trường Sa: Đóng góp qua báo. → Tên dòng họ trên danh sách báo Tuổi Trẻ. |
 | `card:gm88:1` | C | Trò chơi · thẻ "Gạc Ma" · lựa chọn 2 | Theo dõi: Tin tức ít ỏi. → Gạc Ma thành một cái tên mãi sau này mới được nhắc. |
 
-## Quốc gia Việt Nam, VNCH và người Việt hải ngoại · 109 câu
+## Quốc gia Việt Nam, VNCH và người Việt hải ngoại · 111 câu
 
 Cần để ý: Cách gọi chính thể, quân đội, người ra đi; công bằng với cả hai miền.
 
@@ -339,6 +339,7 @@ Cần để ý: Cách gọi chính thể, quân đội, người ra đi; công b
 | `ev:yb30:v:vnch` | A | Chương 3 · trang sự kiện › Góc nhìn · Sử quan VNCH & hải ngoại | Biểu tượng của chủ nghĩa dân tộc không cộng sản. |
 | `ev:vm41:v:vnch` | A | Chương 3 · trang sự kiện › Góc nhìn · Sử quan VNCH & hải ngoại | Mặt trận rộng nhưng hạt nhân lãnh đạo là cộng sản. |
 | `ev:ng45:v:vnch` | A | Chương 4 · trang sự kiện › Góc nhìn · Sử quan VNCH & hải ngoại | Việt Minh nắm khoảng trống quyền lực, sau đó loại bỏ các đảng phái quốc gia. |
+| `ev:bd46:v:vnch` | A | Chương 4 · trang sự kiện › Góc nhìn · Sử quan VNCH & hải ngoại | Các đảng đối lập cho rằng Việt Minh kiểm soát cuộc bầu cử; 70 ghế dành cho Việt Quốc, Việt Cách không qua bầu. |
 | `ev:el49:t` | B | Chương 4 · trang sự kiện · tiêu đề, ngày, nơi chốn | Hiệp ước Élysée — Quốc gia Việt Nam · 8.3.1949 · Sài Gòn |
 | `ev:el49:s` | B | Chương 4 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Pháp công nhận một Việt Nam thống nhất do Bảo Đại làm Quốc trưởng, trong khối Liên hiệp Pháp. |
 | `ev:el49:x` | B | Chương 4 · trang sự kiện › Diễn biến · đoạn thêm | Nam Kỳ được trả về cho Việt Nam. Quân đội, ngoại giao, tài chính vẫn chịu nhiều ràng buộc. |
@@ -419,6 +420,7 @@ Cần để ý: Cách gọi chính thể, quân đội, người ra đi; công b
 | `src:elysee` | B | Sử liệu · hồ sơ "Hiệp ước Élysée" | Hiệp ước Élysée · Hiệp ước · Bảo Đại – Vincent Auriol · 8.3.1949 · ANOM · Trung tâm Lưu trữ Quốc gia II · Thành lập Quốc gia Việt Nam trong khối Liên hiệp Pháp. |
 | `src:vnch` | B | Sử liệu · hồ sơ "Hồ sơ Phủ Tổng thống Đệ nhất & Đệ nhị Cộng hoà" | Hồ sơ Phủ Tổng thống Đệ nhất & Đệ nhị Cộng hoà · Lưu trữ · Chính quyền VNCH · 1955–1975 · Trung tâm Lưu trữ Quốc gia II (TP.HCM) · Phông lưu trữ hành chính của chính quyền Sài Gòn, mở cho nghiên cứu. |
 | `src:paris` | B | Sử liệu · hồ sơ "Hiệp định Paris về Việt Nam" | Hiệp định Paris về Việt Nam · Hiệp ước · VNDCCH – Hoa Kỳ – VNCH – CHMNVN · 27.1.1973 · Trung tâm Lưu trữ Quốc gia III · Lưu trữ Liên Hợp Quốc · Chấm dứt chiến tranh, lập lại hoà bình; Mỹ rút quân. |
+| `src:pntv` | B | Sử liệu · hồ sơ "Phụ nữ tân văn" | Phụ nữ tân văn · Báo chí · Bà Nguyễn Đức Nhuận (Cao Thị Khanh) sáng lập · 1929–1935 · Thư viện Quốc gia Việt Nam (bản số hoá) · Tuần báo ở Sài Gòn bàn về nữ học, nghề nghiệp, hôn nhân; nơi đăng bài “Tình già” của Phan Khôi năm 1932. |
 | `scene:bx55:0` | B | Cảnh trận "Đánh Bình Xuyên tại Sài Gòn" · mũi tên 1 (Quân đội Quốc gia) | Quân đội Quốc gia tiến từ Sài Gòn vào Chợ Lớn |
 | `scene:hs74:2` | B | Cảnh trận "Hải chiến Hoàng Sa" · mũi tên 3 (Quân Trung Quốc) | Tàu 271, 274 từ Phú Lâm xuống, cùng 389, 396 chặn tàu VNCH |
 | `move:dc63:0` | B | Bản đồ "Đảo chính lật đổ Ngô Đình Diệm" · đường 1 (Quân đội VNCH) | Hai tiểu đoàn Sư đoàn 5 (Đại tá Nguyễn Văn Thiệu) từ Biên Hoà tiến về Dinh Gia Long |
@@ -444,7 +446,7 @@ Cần để ý: Cách gọi chính thể, quân đội, người ra đi; công b
 | `lore:duong` | B | Trò chơi · gia phả mở đầu, họ Dương | Ước tính khoảng 1% dân số. Dương Đình Nghệ làm Tiết độ sứ Tĩnh Hải quân trước Ngô Quyền ở thế kỷ X; thế kỷ XX, tướng Dương Văn Minh, quê Mỹ Tho, là tổng thống cuối cùng của Việt Nam Cộng hoà. |
 | `hook:ngo-1963` | B | Trò chơi · gia phả mở đầu · biến cố riêng sắp tới của họ | Sau đảo chính tháng 11.1963, một gia đình họ Ngô sẽ bị dò hỏi có bà con với nhà Ngô Đình hay không. |
 
-## Hồ Chí Minh và Đảng Cộng sản · 54 câu
+## Hồ Chí Minh và Đảng Cộng sản · 59 câu
 
 Cần để ý: Đúng sử liệu, giọng trung tính; các chi tiết còn tranh luận (vd. vụ Phan Bội Châu bị bắt năm 1925) ghi rõ là còn tranh luận.
 
@@ -476,6 +478,10 @@ Cần để ý: Đúng sử liệu, giọng trung tính; các chi tiết còn tr
 | `ev:hcm69:v:us` | B | Chương 5 · trang sự kiện › Góc nhìn · Sử liệu Hoa Kỳ | Rút quân dần, giữ cam kết với đồng minh. |
 | `ev:tn76:s` | A | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Quốc hội khoá VI đặt tên nước mới. Sài Gòn đổi tên thành TP. Hồ Chí Minh. |
 | `ev:ct78:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Cải tạo công thương nghiệp · nạn kiều · 3.1978 · TP. Hồ Chí Minh |
+| `ev:dn00:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Luật Doanh nghiệp và sàn chứng khoán · 1.1.2000 · TP. Hồ Chí Minh |
+| `ev:cv21:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Đại dịch COVID-19 · 2020 – 2022 · TP. Hồ Chí Minh |
+| `ev:cv21:s` | B | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Sau hơn một năm giữ được dịch, đợt dịch thứ tư bùng lên từ tháng 4.2021. TP. Hồ Chí Minh giãn cách từ ngày 9.7, phong toả chặt suốt mùa hè. |
+| `ev:cv21:x` | A | Chương 6 · trang sự kiện › Diễn biến · đoạn thêm | Hơn 43.000 người chết trong cả nước, phần lớn ở TP. Hồ Chí Minh và các tỉnh quanh đó. Tháng 10.2021, hơn một triệu người lao động rời thành phố về quê; Nghị quyết 128 chuyển sang “thích ứng an toàn”. |
 | `opt:cs` | B | Điểm rẽ 3 (1930) · lựa chọn "Cộng sản" | Cộng sản (Nguyễn Ái Quốc · Trần Phú): Giải phóng dân tộc gắn với đấu tranh giai cấp, theo Quốc tế Cộng sản. |
 | `opt:vm` | B | Điểm rẽ 4 (1945) · lựa chọn "Theo Việt Minh" | Theo Việt Minh (Hồ Chí Minh · Võ Nguyên Giáp): Kháng chiến toàn dân giành độc lập trọn vẹn. |
 | `ctx:gate:dong-ho-di-qua-nhung-nam-1919-1925` | C | Điểm rẽ · "Gia đình bạn", bản theo quê hay theo biến cố đã quyết (Trò chơi) | )}, dòng họ đi qua những năm 1919–1925 mà không ai hỏi tới những tờ giấy ký tên Nguyễn Ái Quốc.`);
@@ -496,6 +502,7 @@ Cần để ý: Đúng sử liệu, giọng trung tính; các chi tiết còn tr
 | `src:tuyenngon` | B | Sử liệu · hồ sơ "Tuyên ngôn Độc lập" | Tuyên ngôn Độc lập · Văn kiện · Hồ Chí Minh · 2.9.1945 · Trung tâm Lưu trữ Quốc gia III · Văn bản khai sinh nước Việt Nam Dân chủ Cộng hoà. |
 | `src:sobo` | B | Sử liệu · hồ sơ "Hiệp định Sơ bộ Việt – Pháp" | Hiệp định Sơ bộ Việt – Pháp · Hiệp ước · Hồ Chí Minh – Sainteny · 6.3.1946 · Trung tâm Lưu trữ Quốc gia III · ANOM · Pháp công nhận VNDCCH là "quốc gia tự do" trong Liên hiệp Pháp; quân Pháp ra Bắc thay quân Tưởng. |
 | `src:vkd` | B | Sử liệu · hồ sơ "Văn kiện Đảng toàn tập" | Văn kiện Đảng toàn tập · Văn kiện · Đảng Cộng sản Việt Nam · 1930 – nay · NXB Chính trị quốc gia Sự thật · Bộ sưu tập nghị quyết, chỉ thị, văn kiện đại hội. |
+| `src:gdb` | B | Sử liệu · hồ sơ "Gia Định báo" | Gia Định báo · Báo chí · Soái phủ Nam Kỳ; Trương Vĩnh Ký trông coi từ 1869 · 1865–1910 · Thư viện Quốc gia Pháp (BnF) · Thư viện Khoa học Tổng hợp TP. Hồ Chí Minh · Tờ báo đầu tiên in bằng chữ Quốc ngữ: phần công vụ đăng nghị định, phần tạp vụ đăng tin tức, khảo cứu, truyện. |
 | `card:tn25:0` | C | Trò chơi · thẻ "Hội Việt Nam Cách mạng Thanh niên" · lựa chọn 1 | Gửi con sang Quảng Châu: Theo lớp huấn luyện của Nguyễn Ái Quốc. → Người ấy về nước năm 1928, mang theo tờ báo Thanh Niên và một cái tên khác. |
 | `x:x-nguyen25` | C | Trò chơi · biến cố riêng "Cái tên Nguyễn Ái Quốc" (gắn vào "Hội Việt Nam Cách mạng Thanh niên") | Cái tên Nguyễn Ái Quốc. Từ năm 1919, tên Nguyễn Ái Quốc đứng dưới bản Yêu sách của nhân dân An Nam gửi Hội nghị Versailles; năm 1925 người mang tên ấy lập Hội Việt Nam Cách mạng Thanh niên ở Quảng Châu. Mật thám lùng tìm, còn ở làng, các nhà họ Nguyễn nghe cái tên ấy với đủ thứ cảm xúc. |
 | `chr:cs` | C | Kết luận · phim hành trình và gia phả · dòng của hướng "Cộng sản" | Thế hệ 3 theo Đảng Cộng sản, hoạt động bí mật qua Xô viết Nghệ Tĩnh và nhà tù Côn Đảo, rồi về Pác Bó dựng Việt Minh. |
@@ -506,7 +513,7 @@ Cần để ý: Đúng sử liệu, giọng trung tính; các chi tiết còn tr
 | `epi:ho` | B | Kết luận · lời khép theo họ Hồ | Hồ chiếm khoảng 1% dân số. Người mang họ này nổi tiếng nhất, Hồ Chí Minh, sinh ra là Nguyễn Sinh Cung và đổi tên nhiều lần trong đời. |
 | `hook:nguyen-1925` | B | Trò chơi · gia phả mở đầu · biến cố riêng sắp tới của họ | Khi cái tên Nguyễn Ái Quốc lan về làng (1919–1925), dòng họ Nguyễn sẽ phải chọn giữ hay đốt những tờ giấy mang tên ấy. |
 
-## Bao cấp, cải tạo công thương nghiệp, Đổi Mới · 63 câu
+## Bao cấp, cải tạo công thương nghiệp, Đổi Mới · 75 câu
 
 Cần để ý: Số liệu kinh tế (lạm phát, đổi tiền), cách tả đời sống; không bôi đen, không tô hồng.
 
@@ -518,12 +525,20 @@ Cần để ý: Số liệu kinh tế (lạm phát, đổi tiền), cách tả �
 | `ev:ct78:x` | A | Chương 6 · trang sự kiện › Diễn biến · đoạn thêm | Nhiều người Hoa rời Việt Nam. Quan hệ Việt – Trung xấu đi nhanh chóng. |
 | `ev:ct78:v:vn` | A | Chương 6 · trang sự kiện › Góc nhìn · Sử học chính thống Việt Nam | Sau này thừa nhận là nóng vội, đã điều chỉnh. |
 | `ev:ct78:v:cn` | A | Chương 6 · trang sự kiện › Góc nhìn · Quan điểm Trung Quốc | Cáo buộc Việt Nam ‘bài Hoa’. |
+| `ev:k100:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Khoán 100 · 13.1.1981 · Hải Phòng |
+| `ev:k100:s` | B | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Chỉ thị 100 của Ban Bí thư cho hợp tác xã khoán sản phẩm tới nhóm và người lao động; phần vượt khoán người làm được giữ. |
+| `ev:k100:x` | B | Chương 6 · trang sự kiện › Diễn biến · đoạn thêm | Sản lượng lương thực tăng trong mấy năm đầu rồi chững lại. Năm 1988, Khoán 10 giao ruộng lâu dài cho hộ. |
+| `ev:k100:v:intl` | B | Chương 6 · trang sự kiện › Góc nhìn · Sử gia quốc tế | Hợp thức hoá việc “khoán chui” nông dân đã tự làm; Kim Ngọc từng phải kiểm điểm vì khoán hộ ở Vĩnh Phúc từ năm 1966. |
+| `ev:gl85:s` | B | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Nhà nước đổi tiền, mười đồng cũ lấy một đồng mới, cùng lúc bỏ tem phiếu và bù giá vào lương. |
+| `ev:gl85:x` | A | Chương 6 · trang sự kiện › Diễn biến · đoạn thêm | Giá cả tăng vọt; năm 1986 lạm phát hơn 700%. Tem phiếu phải dùng lại ở nhiều nơi. Thất bại này thúc đẩy quyết định Đổi Mới. |
 | `ev:dm86:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Đổi Mới · 12.1986 · Hà Nội |
 | `ev:dm86:s` | B | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Đại hội VI chuyển sang kinh tế nhiều thành phần. |
 | `ev:dm86:x` | B | Chương 6 · trang sự kiện › Diễn biến · đoạn thêm | Khoán 10 (1988) giải phóng nông nghiệp; từ nước thiếu gạo, Việt Nam thành nước xuất khẩu gạo. |
 | `ev:dm86:v:vn` | B | Chương 6 · trang sự kiện › Góc nhìn · Sử học chính thống Việt Nam | Đổi mới tư duy, trước hết là tư duy kinh tế. |
 | `ev:dm86:v:intl` | B | Chương 6 · trang sự kiện › Góc nhìn · Sử gia quốc tế | Một trong những cuộc chuyển đổi kinh tế thành công nhất châu Á. |
 | `ev:dm86:qt` | A | Chương 6 · trang sự kiện › Diễn biến · khối trích dẫn | “Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật.” — Văn kiện Đại hội VI, 1986 |
+| `ev:dn00:t` | B | Chương 6 · trang sự kiện · tiêu đề, ngày, nơi chốn | Luật Doanh nghiệp và sàn chứng khoán · 1.1.2000 · TP. Hồ Chí Minh |
+| `ev:dn00:s` | B | Chương 6 · trang sự kiện › Diễn biến · câu đầu (cũng hiện ở thẻ dưới bản đồ, trong tour) | Luật Doanh nghiệp có hiệu lực: người dân được kinh doanh những ngành luật không cấm, hàng loạt giấy phép con bị bỏ. Tháng 7.2000, sàn chứng khoán mở phiên đầu với hai mã cổ phiếu. |
 | `era:e6:q` | B | Điểm rẽ 6 (1976) · câu đặt vấn đề | Sau tiếng súng. Đất nước thống nhất nhưng kiệt quệ: cấm vận, hai cuộc chiến biên giới, lạm phát. Bạn chọn con đường nào? |
 | `era:e6:hist` | B | Kết luận · "Lịch sử thật" của điểm rẽ 6 | Đổi Mới 1986 đưa Việt Nam hội nhập. Năm 2025, cả nước sắp xếp lại còn 34 tỉnh, thành. |
 | `opt:baocap` | B | Điểm rẽ 6 (1976) · lựa chọn "Giữ kế hoạch hoá" | Giữ kế hoạch hoá (Kinh tế tập trung): Hợp tác xã, tem phiếu, quốc doanh. |
@@ -541,6 +556,7 @@ Cần để ý: Số liệu kinh tế (lạm phát, đổi tiền), cách tả �
 | `fig:nvl` | B | Nhân vật · Nguyễn Văn Linh | Nguyễn Văn Linh (1915–1998), Tổng Bí thư. Tổng Bí thư 1986–1991, người gắn với đường lối Đổi Mới. |
 | `fig:kn` | B | Nhân vật · Kim Ngọc | Kim Ngọc (1917–1979), Bí thư Tỉnh uỷ. Bí thư Tỉnh uỷ Vĩnh Phúc 1959–1968, rồi Vĩnh Phú 1968–1977. Chủ trương khoán hộ trong nông nghiệp năm 1966, sau đó phải kiểm điểm. Mất năm 1979, trước Khoán 100 và Khoán 10. |
 | `quiz:e6:0` | B | Câu đố chương 6 (sau sự kiện dm86) | Đổi Mới được quyết định tại Đại hội nào? Đáp án: Đại hội VI. Đại hội VI, tháng 12.1986. |
+| `src:ct100` | B | Sử liệu · hồ sơ "Chỉ thị 100-CT/TW về khoán sản phẩm trong nông nghiệp" | Chỉ thị 100-CT/TW về khoán sản phẩm trong nông nghiệp · Văn kiện · Ban Bí thư Trung ương Đảng · 13.1.1981 · Văn kiện Đảng toàn tập, tập 42 · Cho hợp tác xã khoán sản phẩm tới nhóm và người lao động; người nhận khoán giữ phần vượt mức. |
 | `move:ct78:0` | B | Bản đồ "Cải tạo công thương nghiệp · nạn kiều" · đường 1 (Dân thường) | Người Hoa ở Hải Phòng, Quảng Ninh qua cửa khẩu Móng Cái sang Trung Quốc |
 | `move:ct78:1` | B | Bản đồ "Cải tạo công thương nghiệp · nạn kiều" · đường 2 (Dân thường) | Người Hoa ở Hà Nội và các tỉnh phía Bắc qua cửa khẩu Hữu Nghị |
 | `move:ct78:2` | B | Bản đồ "Cải tạo công thương nghiệp · nạn kiều" · đường 3 (Dân thường) | Người Hoa ở Chợ Lớn ra đi bằng thuyền (1978–79) |
@@ -553,6 +569,9 @@ Cần để ý: Số liệu kinh tế (lạm phát, đổi tiền), cách tả �
 | `card:dm86{flags=ditan+ly79Di+vuotbien+odp}:0` | C | Trò chơi · thẻ "Đổi Mới" khi dòng họ có cờ ditan, ly79Di, vuotbien, odp · lựa chọn 1 | Hùn vốn cho người nhà mở tiệm: Đổi Mới cho làm ăn tư nhân; gửi tiền về cho một người em họ ở quê mở cửa hàng, lời chia đôi. → Tiệm tạp hoá đứng tên người em họ, vốn từ bên này. Năm 1990, thư về kể tiệm có thêm cái tủ lạnh và chiếc xe máy đầu tiên trong xóm. |
 | `card:dm86{flags=ditan+ly79Di+vuotbien+odp}:2` | C | Trò chơi · thẻ "Đổi Mới" khi dòng họ có cờ ditan, ly79Di, vuotbien, odp · lựa chọn 3 | Chờ xem, chưa tin: Báo chí cộng đồng chia rẽ: đổi mới thật hay chỉ là đổi giọng. → Hội đồng hương họp mấy buổi, cãi nhau mấy buổi. Quà vẫn gửi về cho họ hàng, nhưng chưa ai dám về. |
 | `card:dm86{picks=doimoi}:2` | C | Trò chơi · thẻ "Đổi Mới" khi đã chọn doimoi · lựa chọn 3 | Nhận khoán ruộng: Từ khoán sản phẩm đến Khoán 10 (1988), ruộng giao cho từng hộ. → Vụ đầu tiên, nhà thừa thóc. Năm 1989 Việt Nam xuất khẩu gạo trở lại. |
+| `card:k100:0` | C | Trò chơi · thẻ "Khoán 100" · lựa chọn 1 | Nhận khoán, làm thêm giờ: Ruộng khoán theo đầu người; vượt mức thì được giữ. → Cả nhà ra đồng từ mờ sáng. Lần đầu sau nhiều năm, bồ thóc còn tới giáp hạt. |
+| `card:k100:1` | C | Trò chơi · thẻ "Khoán 100" · lựa chọn 2 | Làm đủ công điểm như cũ: Chưa tin chính sách bền. → Nhà bên vượt khoán, nhà mình đủ ăn. Sang vụ sau mới dám nhận thêm. |
+| `card:gl85:0` | C | Trò chơi · thẻ "Giá – lương – tiền" · lựa chọn 1 | Đổi hết ra tiền mới: Xếp hàng ở bàn đổi tiền; mỗi hộ đổi ngay được một mức nhất định. → Phần vượt mức phải gửi lại chờ xét. Lúc nhận được thì số tiền ấy mua chưa nổi một tạ gạo. |
 | `x:x-kieuhoi89` | C | Trò chơi · biến cố riêng "Thùng đồ và chuyến bay về" (gắn vào "Việt Nam rút quân khỏi Campuchia") | Thùng đồ và chuyến bay về. Đã mười năm ở xứ người; thư từ quê kể ruộng khoán được mùa nhưng mộ tổ sụt, và người ta bắt đầu nghe chuyện Việt kiều được về thăm. |
 | `x:x-ly79:2` | C | Trò chơi · biến cố riêng "Họ Lý, năm 1979" · lựa chọn 3 | Ở lại, chịu bị để ý: Không đi, không chứng minh; sống qua ngày. → Hai người bị cho thôi việc ở cơ quan 'vì lý do an ninh'. Sau 1986 mới có người được nhận lại; cửa hàng mở lại nhờ Đổi Mới. |
 | `abroad:baocap` | C | Điểm rẽ 6, nhà đã di tản · lựa chọn "Gửi quà nuôi người ở quê" (Những thùng quà thời bao cấp) | Gửi quà nuôi người ở quê: Đi làm hai ca; thuốc tây, vải, bột ngọt đóng thùng gửi qua bưu điện, chịu thuế để họ hàng ở quê được nhận. → Bạn lớn lên giữa những thùng quà đóng dở trong phòng khách. Ở quê, họ hàng bán dần từng lọ thuốc, từng xấp vải để đong gạo qua những năm tem phiếu. |

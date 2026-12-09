@@ -5,7 +5,13 @@ import { boot } from './boot';
 
 /** Dấu trong S.cvk: bản lưu đã biết luật "nhà chọn Ra đi sống ở xứ người từ sau 1979" (xem chỗ nạp bản lưu). */
 const RADI_V = '~radi';
-const CVK = (): string[] => [...Object.keys(VARIANT), RADI_V];
+/** Dấu trong S.cvk: bản lưu đã biết 13 thẻ đời thường thêm tháng 12.2026. Bản lưu chưa có dấu này mà đã đi qua năm của
+    một thẻ ấy thì ghi '-<id>' vào S.cvk: thẻ ấy không kéo dòng thời gian quay lại bắt quyết (isLate; play.ts). */
+const C13_V = '~c13';
+const C13 = ['gd65', 'th19', 'pct26', 'kh31', 'pn32', 'bd46', 'bdd65', 'k100', 'gl85', 'in97', 'dn00', 'ld14', 'cv21'];
+const CVK = (): string[] => [...Object.keys(VARIANT), RADI_V, C13_V];
+/** Thẻ thêm vào trò chơi sau khi dòng họ này đã sống qua năm của nó: không mời, không bắt quyết. */
+export const isLate = (id: string): boolean => S.cvk.includes('-' + id);
 
 export type Theme = 'archive' | 'night' | 'poster';
 export type Res = { g: number; d: number; b: number; u: number };
@@ -272,7 +278,9 @@ export function readSave(txt: string | null, mode: 'read' | 'play'): Loaded {
   // abroad, variantIx). Thẻ đã quyết trước khi có luật này giữ bộ đã thấy lúc quyết ('pre'): chỉ số, cờ rời nước trên thẻ
   // năm 1980 ("Cả nhà vượt biên") không đổi nghĩa.
   if (!s.cvk.includes(RADI_V)) for (const v of EV) if (v.y > 1979 && v.id in s.cards && VARIANT[v.id] && s.cardv[v.id] !== 'base' && s.picks[ERAS[ERAS.length - 1].id] === 'radi') s.cardv[v.id] = 'pre';
-  s.cvk = CVK();
+  const late = s.cvk.filter(x => x.startsWith('-'));
+  if (!s.cvk.includes(C13_V)) for (const id of C13) { const v = EV.find(x => x.id === id); if (v && v.y < s.year && !(id in s.cards) && !late.includes('-' + id)) late.push('-' + id); }
+  s.cvk = [...CVK(), ...late];
   s.mode = mode;
   // không bao giờ hạ số phiên bản: bản ứng dụng mới hơn mở lại bản lưu này thì không chạy lại các bước đã chạy
   s.v = Math.max(from, SAVE_V);

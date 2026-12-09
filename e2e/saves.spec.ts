@@ -276,7 +276,10 @@ test.describe('saves written before versions (6f464aa)', () => {
       const after = await savedAgain(page, key);
       delete after.v;
       expect(after.cvk).toEqual(expect.arrayContaining(before.cvk)); // cvk grows as option sets are added
-      expect({ ...after, cvk: before.cvk }).toEqual(before);
+      // cards added to the game since, for years already lived through, are closed unasked (xs: ''), nothing else moves
+      const extra = Object.keys(after.xs || {}).filter(k => !(k in (before.xs || {})));
+      for (const k of extra) expect(after.xs[k]).toBe('');
+      expect({ ...after, cvk: before.cvk, ...(before.xs ? { xs: Object.fromEntries(Object.entries(after.xs).filter(([k]) => k in before.xs)) } : {}) }).toEqual(before);
       await page.reload();
       await alive(page);
       await expect(page.locator('#yr')).toHaveText(String(before.year));

@@ -617,6 +617,16 @@ test('play mode: a family that chose Ra đi lives abroad from 1980 on — the bo
   expect(errors).toEqual([]);
 });
 
+test('play mode: the 1931 slump reaches every household as a card with three ways through', async ({ page }) => {
+  const st = { name: 'Họ Lê', surname: 'le', home: 'na', picks: { e1: 'chien', e2: 'canvuong', e3: 'cs' } };
+  const errors = await bootPlay(page, { ...st, year: 1931, xFrom: 1931, cards: {}, quiz: { e1: [true, true], e2: [true, true] }, harvests: ['e1', 'e2'], res: { g: 60, d: 45, b: 60, u: 40 } }, 'kh31');
+  await expect(page.locator('#tourb')).toBeVisible({ timeout: 8000 });
+  await page.locator('#tourb [data-t=skip]').click();
+  await expect(live(page, '.scrim h2')).toHaveText('Khủng hoảng kinh tế: lúa mất giá', { timeout: 8000 });
+  await expect(live(page, '.scrim .sheet > [role=radiogroup] .opt h3')).toHaveText(['Bán bớt ruộng trả nợ', 'Vay lãi giữ ruộng', 'Cho người đi làm phu']);
+  expect(errors).toEqual([]);
+});
+
 test('play mode: a Nam Định family that left by boat via Hồng Kông in 1980 — its 1995 diary page does not land at Tân Sơn Nhất "twenty years on"', async ({ page }) => {
   const nd = { name: 'Họ Trần', surname: 'tran', home: 'nd', picks: { e1: 'hoa', e2: 'duytan', e3: 'laphien', e4: 'vm', e5: 'bac', e6: 'radi' } };
   const errors = await bootGone(page, { ...nd, cards: { tn80: 0 } });

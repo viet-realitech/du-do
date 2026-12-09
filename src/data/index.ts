@@ -128,6 +128,7 @@ export const FIGERA: Record<string, string> = {
   tp: 'e3', lhp: 'e3', ntmk: 'e3', pdc: 'e3', nan: 'e3', ttt2: 'e3', bqc: 'e3', nl: 'e3', hps: 'e3',
   tc: 'e4', pvd: 'e4', nb: 'e4', tvg: 'e4', js: 'e4', lcl: 'e4', nvx: 'e4', bv: 'e4',
   ndn: 'e5', ndc2: 'e5', tlx: 'e5', nck: 'e5', nk: 'e5', tvh: 'e5', nht: 'e5', ntb: 'e5', ntd: 'e5', ldt: 'e5', nct: 'e5', vtd: 'e5', ttq: 'e5', tcs: 'e5', pxa: 'e5', lbj: 'e5', rn: 'e5', hk: 'e5', ww: 'e5',
+  sna: 'e2', ntk: 'e3', ntth: 'e5',
   vvk: 'e6', dm: 'e6', ph: 'e6', nct2: 'e6', kn: 'e6', pvk: 'e6', vcc: 'e6', tvk2: 'e6',
 };
 
@@ -143,6 +144,7 @@ export const FIGSIDE: Record<string, string> = {
   vng: 'vm', bd: 'qg', ttk: 'pt', tc: 'vm', pvd: 'vm', nb: 'vm', tvg: 'vm', js: 'ph', lcl: 'ph', nvx: 'qg', bv: 'pt',
   ndd: 'qg', dvm: 'qg', nvt: 'qg', tqd: 'tg', ndn: 'qg', ndc2: 'qg', tlx: 'qg', nck: 'qg', nk: 'qg', tvh: 'qg', nht: 'gp', ntb: 'gp', ntd: 'gp',
   ldt: 'vm', nct: 'vm', vtd: 'vm', pxa: 'vm', ttq: 'tg', tcs: 'vh', lbj: 'my', rn: 'my', hk: 'my', ww: 'my',
+  sna: 'vh', ntk: 'vh', ntth: 'vm',
   ld: 'nn', nvl: 'nn', pd: 'vh', vvk: 'nn', dm: 'nn', ph: 'nn', nct2: 'nn', kn: 'nn', pvk: 'nn', vcc: 'nn', tvk2: 'vh',
 };
 export const sideName = (id: string) => SIDES.find(x => x[0] === FIGSIDE[id])?.[1] || '';
@@ -150,6 +152,7 @@ export const sideName = (id: string) => SIDES.find(x => x[0] === FIGSIDE[id])?.[
 /** Nhân vật trực tiếp liên quan tới từng sự kiện (chỉ huy, người ký, người khởi xướng, người bị cuốn vào biến cố);
     màn chi tiết sự kiện và hồ sơ nhân vật nối qua lại bằng bảng này. Mỗi liên kết đã qua hai lượt phản biện (10.2026). */
 export const EVFIG: Record<string, string[]> = {
+  gd65: ['tvk'], th19: ['sna'], pct26: ['pct', 'htk'], pn32: ['ntk', 'nl'], bd46: ['hcm'], bdd65: ['ntth'], k100: ['kn'], dn00: ['pvk'],
   dn58: ['rdg', 'ntp'], gd59: ['rdg'], cd61: ['ntp', 'td'], nt61: ['ntr'], nt62: ['ptg', 'tduc'], td64: ['td'], vl67: ['ptg'], hn73: ['fg', 'ntp'],
   gt74: ['tduc'], hd82: ['hd'], ta83: ['ttt'], pt84: ['ttt'], cv85: ['ttt', 'hn'], bd86: ['dct'], hn88: ['hn'], hk96: ['pdp'], dm02: ['pdm'],
   dd05: ['pbc', 'cd'], dk07: ['lvc', 'nvv', 'pct'], ct08: ['pct', 'htk'], nq11: ['hcm'], yt13: ['hht'], tn25: ['hcm', 'lhp'], cs30: ['hcm', 'tp'],
@@ -170,6 +173,7 @@ export const figEvents = (id: string): HistEvent[] => EV.filter(v => EVFIG[v.id]
 /** Bài Wikipedia tiếng Việt về đúng sự kiện (đã kiểm chứng từng bài, tháng 10.2026): ảnh và phim tư liệu lấy từ bài này.
     Ba sự kiện không có bài riêng dùng bài gần nhất (kh63 → Campuchia thuộc Pháp, td64 → Trương Định, hn88 → Hàm Nghi). */
 export const WIKI: Record<string, string> = {
+  gd65: 'Gia Định báo', th19: 'Khoa bảng Việt Nam', pct26: 'Phan Châu Trinh', kh31: 'Đại khủng hoảng', pn32: 'Phụ nữ tân văn', bd46: 'Tổng tuyển cử Việt Nam 1946', bdd65: 'Phong trào Ba đảm đang', k100: 'Khoán 100', gl85: 'Đổi tiền ở Việt Nam', in97: 'Internet tại Việt Nam', dn00: 'Luật Doanh nghiệp (Việt Nam)', ld14: 'Xuất khẩu lao động Việt Nam', cv21: 'Đại dịch COVID-19 tại Việt Nam',
   dn58: 'Trận Đà Nẵng (1858–1859)', gd59: 'Trận thành Gia Định, 1859', cd61: 'Trận Đại đồn Chí Hòa', nt61: 'Trận Nhựt Tảo',
   nt62: 'Hòa ước Nhâm Tuất (1862)', kh63: 'Campuchia thuộc Pháp', td64: 'Trương Định', vl67: 'Trận Vĩnh Long',
   hn73: 'Trận thành Hà Nội (1873)', gt74: 'Hòa ước Giáp Tuất (1874)', hd82: 'Trận thành Hà Nội (1882)', ta83: 'Trận Cửa Thuận An',
