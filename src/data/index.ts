@@ -173,7 +173,7 @@ export const figEvents = (id: string): HistEvent[] => EV.filter(v => EVFIG[v.id]
 /** Bài Wikipedia tiếng Việt về đúng sự kiện (đã kiểm chứng từng bài, tháng 10.2026): ảnh và phim tư liệu lấy từ bài này.
     Ba sự kiện không có bài riêng dùng bài gần nhất (kh63 → Campuchia thuộc Pháp, td64 → Trương Định, hn88 → Hàm Nghi). */
 export const WIKI: Record<string, string> = {
-  gd65: 'Gia Định báo', th19: 'Khoa bảng Việt Nam', pct26: 'Phan Châu Trinh', kh31: 'Đại khủng hoảng', pn32: 'Phụ nữ tân văn', bd46: 'Tổng tuyển cử Việt Nam 1946', bdd65: 'Phong trào Ba đảm đang', k100: 'Khoán 100', gl85: 'Đổi tiền ở Việt Nam', in97: 'Internet tại Việt Nam', dn00: 'Luật Doanh nghiệp (Việt Nam)', ld14: 'Xuất khẩu lao động Việt Nam', cv21: 'Đại dịch COVID-19 tại Việt Nam',
+  gd65: 'Gia Định báo', th19: 'Khoa cử Việt Nam', pct26: 'Phan Châu Trinh', kh31: 'Đại khủng hoảng', pn32: 'Phụ nữ tân văn', bd46: 'Quốc hội Việt Nam khóa I', bdd65: 'Hội Liên hiệp Phụ nữ Việt Nam', k100: 'Kim Ngọc', gl85: 'Thời bao cấp', in97: 'Internet tại Việt Nam', dn00: 'Sở Giao dịch Chứng khoán Thành phố Hồ Chí Minh', ld14: 'Xuất khẩu lao động Việt Nam', cv21: 'Đại dịch COVID-19 tại Việt Nam',
   dn58: 'Trận Đà Nẵng (1858–1859)', gd59: 'Trận thành Gia Định, 1859', cd61: 'Trận Đại đồn Chí Hòa', nt61: 'Trận Nhựt Tảo',
   nt62: 'Hòa ước Nhâm Tuất (1862)', kh63: 'Campuchia thuộc Pháp', td64: 'Trương Định', vl67: 'Trận Vĩnh Long',
   hn73: 'Trận thành Hà Nội (1873)', gt74: 'Hòa ước Giáp Tuất (1874)', hd82: 'Trận thành Hà Nội (1882)', ta83: 'Trận Cửa Thuận An',
