@@ -29,9 +29,10 @@ export function splash(): void {
   <h1 class="sp-t">Dư Đồ</h1><p class="sp-sub">Cảm hứng bản đồ Việt Nam, từ thời Pháp thuộc tới nay</p></header>
   <figure class="sp-plate"><div class="sp-sheet">${plate()}<span class="stamp">Sử liệu công khai</span></div>
    <figcaption>${yearScale()}<div class="mono muted sp-meta">${ERAS.length} thế hệ · 168 năm · ${EV.length} sự kiện</div></figcaption></figure>
-  <div class="sp-go"><button class="btn" data-a="go-read">Mở hồ sơ · Đọc sử</button>
-  <button class="btn ghost" data-a="go-play">${icon('seal', 14)}Vào trò chơi dòng họ</button>
-  <p class="muted sp-note">Hai luồng riêng, tiến độ lưu riêng. Không có câu trả lời đúng.</p></div></div>`;
+  <div class="sp-go"><p class="sp-prom">Chọn quê, chọn họ. Sống qua sáu đời người, từ tiếng súng 1858 tới hôm nay.</p>
+  <button class="btn" data-a="go-play">${icon('seal', 14)}Vào trò chơi dòng họ</button>
+  <button class="btn ghost" data-a="go-read">Mở hồ sơ · Đọc sử</button>
+  <p class="muted sp-note">15 kết cục · không cần tài khoản · hai luồng lưu riêng. Không có câu trả lời đúng.</p></div></div>`;
 }
 
 /** Cách đọc / luật chơi: mục lục đánh số như trang đầu một tập hồ sơ (thay cho cột ký hiệu ◆ ⟷ ✎ ❝ ★). */

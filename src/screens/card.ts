@@ -3,7 +3,8 @@ import { closeReplay } from '../replay';
 import { SURNAMES, surnameKey } from '../data/surnames';
 import { ERAS, type HistEvent } from '../data';
 import type { Fx } from '../data/cards';
-import { S, rt, familyName, allEv, chYear } from '../state';
+import { S, rt, familyName, allEv, chYear, evEra } from '../state';
+import { head, ong, age } from '../family';
 import { on } from '../ui/actions';
 import { esc, sheet, toast, ghost, calm, radios, reveal } from '../ui/dom';
 import { flag } from '../ui/bits';
@@ -32,16 +33,24 @@ export function fxChipsPlay(fx: Fx, got?: Fx, plain = false): string {
   for (const [k, name, ic] of RES) {
     const n = got ? got[k] || fx[k] : fx[k]; if (!n) continue;
     if (got && capped(k, n)) { out.push(`<span class="fx full">${ic}${name} <em>${n > 0 ? 'đã đầy' : 'đã cạn'}</em></span>`); continue; }
-    out.push(`<span class="fx ${n > 0 ? 'up' : 'dn'}">${ic}${name} <b>${signed(n)}</b></span>`);
+    out.push(`<span class="fx ${n > 0 ? 'up' : 'dn'}">${ic}${name} <b>${signed(n)}</b>${arw(n)}</span>`);
   }
   for (const k of POW_KEYS) {
     const n = got ? got[k] || fx[k] : fx[k]; if (!n) continue;
     const [name, fac] = POWERS[k];
     if (capped(k, n)) { out.push(`<span class="fx rel full" title="Không đổi thêm được">${fac ? flag(fac) : ''}${name} <em>${n > 0 ? 'đã tin cậy tối đa' : 'đã thù địch tột độ'}</em></span>`); continue; }
-    out.push(`<span class="fx rel ${n > 0 ? 'up' : 'dn'}">${fac ? flag(fac) : ''}${name} <b>${signed(n)}</b></span>`);
+    out.push(`<span class="fx rel ${n > 0 ? 'up' : 'dn'}">${fac ? flag(fac) : ''}${name} <b>${signed(n)}</b>${arw(n)}</span>`);
   }
   return out.join('');
 }
+/** Trước khi chọn chỉ thấy chiều và độ lớn (▲ / ▲▲), con số hiện sau khi quyết: lựa chọn là chuyện của người trong nhà,
+    không phải phép tính (styles.css .fxs.pre; người chơi bật lại con số bằng nút "Hiện con số" trên thẻ). */
+const arw = (n: number) => `<i class="arw" aria-hidden="true">${(n > 0 ? '▲' : '▼').repeat(Math.abs(n) >= 10 ? 2 : 1)}</i>`;
+const NUMS = 'dudo-nums';
+const numsOn = () => { try { return localStorage.getItem(NUMS) === '1'; } catch { return false; } };
+export const applyNums = () => document.documentElement.classList.toggle('nums', numsOn());
+on('nums', () => { try { localStorage.setItem(NUMS, numsOn() ? '0' : '1'); } catch { /* chế độ riêng tư */ } applyNums(); });
+applyNums();
 /** Số có dấu như trong sổ: +14, −20 (dấu trừ thật, không phải gạch nối). */
 export const signed = (n: number) => (n > 0 ? '+' : '−') + Math.abs(n);
 
@@ -61,6 +70,7 @@ export function openCard(v: HistEvent, inTour = false): void {
   ${spPending ? `<div class="steps" aria-hidden="true">${stepSpans(sps)}</div>` : ''}
   <h2 style="margin:8px 0 6px">${esc(v.t)}</h2>
   <p class="muted" style="margin-bottom:6px">${esc(v.s)}</p>
+  ${(() => { const k = head(evEra(v).n); return `<p class="kinp sm">Người quyết việc nhà: ${esc(ong(k))}, ${age(k, v.y)} tuổi.</p>`; })()}
   ${near ? `<div class="mono near">${icon('home', 14)}${pl.moved ? `Chạm tới nơi dòng họ đang sống (${esc(pl.name)})` : `Chạm tới quê nhà ${esc(pl.name)}`}</div>` : '<div style="height:6px"></div>'}
   <div class="resrow">${RES.map(([k, n, ic]) => `<span><i>${ic}</i>${n} <b>${S.res[k]}</b></span>`).join('')}</div>
   <div role="radiogroup">${c[2].map((ch, i) => {
@@ -68,10 +78,10 @@ export function openCard(v: HistEvent, inTour = false): void {
     const picked = done && S.cards[v.id] === i;
     return `<button class="opt${picked ? ' sel' : done ? ' skip' : ''}" data-i="${i}" role="radio" aria-checked="${picked}"${no || (done && !picked) ? ' disabled' : ''}>
       <h3>${esc(ch[0])}</h3>${no ? `<div class="alrow"><span class="al bad">${no}</span></div>` : al ? `<div class="alrow">${alTag(al)}</div>` : ''}
-      <p>${esc(ch[1])}</p><div class="fxs">${fxChipsPlay(ch[2], undefined, done)}${done || no ? '' : swapChip(ch[2])}</div>${picked ? `<p class="out">${esc(ch[3])}</p>` : ''}</button>`;
+      <p>${esc(ch[1])}</p><div class="fxs${done ? '' : ' pre'}">${fxChipsPlay(ch[2], undefined, done)}${done || no ? '' : swapChip(ch[2])}</div>${picked ? `<p class="out">${esc(ch[3])}</p>` : ''}</button>`;
   }).join('')}</div>
   ${done ? '' : '<div style="height:10px"></div><button class="btn" id="cgo" disabled>Chọn một cách ứng xử</button>'}
-  <p class="muted" style="font-size:calc(13px*var(--ts));margin-top:10px">Số liệu là ước lệ của trò chơi. Sự kiện lịch sử vẫn diễn ra như đã diễn ra.</p>
+  <p class="muted" style="font-size:calc(13px*var(--ts));margin-top:10px">Số liệu là ước lệ của trò chơi. Sự kiện lịch sử vẫn diễn ra như đã diễn ra.${done ? '' : ' <button class="lnk numsb" data-a="nums"><span class="n0">Hiện con số trước khi chọn</span><span class="n1">Ẩn con số trước khi chọn</span></button>'}</p>
   ${done ? '<div style="height:12px"></div><button class="btn ghost" data-a="close-card">Đóng</button>' : inTour && !must ? '<button class="lnk" data-a="close-card">Bỏ qua, đi tiếp ›</button>' : ''}`, done && !spPending);
   d.dataset.card = v.id;
   radios(d.querySelector('.sheet > [role=radiogroup]'), d.querySelector('h2'));
@@ -173,7 +183,7 @@ function mountSpecial(d: HTMLElement, v: HistEvent, sp: SpecialCard, inTour: boo
   sh.insertAdjacentHTML('beforeend', `<div class="xsp" data-x="${esc(sp.id)}"><div class="kick"><span class="mono">${icon('seal', 12)}${esc(why)}</span><span class="mono muted">Bước ${k + 2}/${n + 1}</span></div>
   <h3 style="margin:8px 0 4px">${esc(sp.title)}</h3><p class="muted" style="margin-bottom:8px">${esc(sp.s)}</p>
   <div role="radiogroup" class="xopts">${sp.choices.map((ch, i) => `<button class="opt" data-x="${i}" role="radio" aria-checked="false"${noList[i] ? ' disabled' : ''}>
-    <h3>${esc(ch[0])}</h3>${noList[i] ? `<div class="alrow"><span class="al bad">${noList[i]}</span></div>` : ch[4] ? '<div class="alrow"><span class="al">Đổi họ</span></div>' : als[i] ? `<div class="alrow">${alTag(als[i])}</div>` : ''}<p>${esc(ch[1])}</p><div class="fxs">${fxChipsPlay(ch[2])}${noList[i] ? '' : swapChip(ch[2])}</div></button>`).join('')}</div>
+    <h3>${esc(ch[0])}</h3>${noList[i] ? `<div class="alrow"><span class="al bad">${noList[i]}</span></div>` : ch[4] ? '<div class="alrow"><span class="al">Đổi họ</span></div>' : als[i] ? `<div class="alrow">${alTag(als[i])}</div>` : ''}<p>${esc(ch[1])}</p><div class="fxs pre">${fxChipsPlay(ch[2])}${noList[i] ? '' : swapChip(ch[2])}</div></button>`).join('')}</div>
   <div id="xmom" hidden style="margin-top:10px"><div class="mono muted">Lấy họ mẹ</div><div class="homes" style="margin-top:6px">${moms.map((s, i) => `<button class="chip${i === 0 ? ' on' : ''}" data-m="${esc(s.names[0])}" aria-pressed="${i === 0}">${esc(s.names[0])}</button>`).join('')}</div></div>
   <div style="height:10px"></div><button class="btn" id="xgo" disabled>Quyết định</button></div>`);
   const box = sh.lastElementChild as HTMLElement; // khung của riêng biến cố này (sự kiện có thể có hai)

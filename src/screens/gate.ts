@@ -6,7 +6,7 @@ import { ERAS, FIG, FIGERA, QUIZ, type Era, type Option, type QuizItem } from '.
 import { S, save, rt, familyName, quizAsked, markAsked } from '../state';
 import { on } from '../ui/actions';
 import { $, esc, sheet, clearLayer, ghost, announce, radios, reveal } from '../ui/dom';
-import { isPlay, applyFx, eraFx, harvest, home, RES, powersAt, continues, choicesIn, mustDecide, ruler, regionAt, hasFlag, type Harvest } from '../play';
+import { isPlay, applyFx, eraFx, harvest, rank, home, RES, powersAt, continues, choicesIn, mustDecide, ruler, regionAt, hasFlag, type Harvest } from '../play';
 import { outFor, localOpt } from '../regional';
 import { fxChipsPlay, relRows } from './card';
 import { av, flag, fxChips, TAG_LABEL } from '../ui/bits';
@@ -20,6 +20,7 @@ import { renderMain, invalidateTrack } from '../view';
 import { opener } from './cinema';
 import { fxOn } from '../scene';
 import { loreOf, surnameKey, bornLine } from '../data/surnames';
+import { youAre, handOver } from '../family';
 
 /** Nhân vật cùng họ với dòng họ người chơi trong một hướng (người đồng hành trước, rồi những người được nêu tên);
     chỉ nói cùng họ, không nhận họ hàng. `birth`: cùng họ khai sinh (Lê Đức Thọ vốn họ Phan…). */
@@ -112,11 +113,14 @@ export function openHarvest(e: Era, h: Harvest, y: number, go: string, next: () 
   const d = sheet(`<div class="kick"><span class="mono">Mùa màng · Thế hệ ${e.n} khép lại</span><span class="mono muted">${esc(familyName())} · ${esc(home()[1])}</span></div>
   <h2 style="margin:10px 0 6px">Gia sản sau một đời người</h2>
   <p class="muted" style="margin-bottom:12px">${e.title}, ${e.cy}–${ERAS[e.n]?.cy ?? 2026}. Ruộng đất, người trong họ và các mối quan hệ quyết định mùa màng.</p>
+  ${(() => { const k = handOver(e.n, y, S.picks[e.id]); return `<div class="kd"><div class="mono muted">Khép một đời</div><b>${esc(k.name)} · ${esc(k.years)}</b><p>${esc(k.line)}</p>${k.dan ? `<p class="dan">Lời dặn lại: “${esc(k.dan)}”</p>` : ''}</div>`; })()}
   ${h.top ? `<div class="hv-top"><span class="mono muted">Việc lớn của đời này</span> ${esc(h.top)}</div>` : ''}
   ${h.lines.map(([n, fx]) => `<div class="row sb hl"><span>${esc(n)}</span><span class="fxs">${fxChipsPlay(fx) || '<span class="muted">—</span>'}</span></div>`).join('')}
   <div class="row sb hl" style="margin-top:6px;font-weight:700"><span>Gia sản đổi thực</span><span class="fxs">${fxChipsPlay(h.total) || '<span class="muted">Không đổi</span>'}</span></div>
   <div class="rule"></div>
   <div class="resrow">${RES.map(([k, n, ic]) => `<span><i>${ic}</i>${n} <b>${S.res[k]}</b></span>`).join('')}</div>
+  ${(() => { const LAD = ['Còn lại tên họ', 'Nhà sa sút', 'Thường dân', 'Gia đình khá giả', 'Vọng tộc'], r = rank(), at = LAD.indexOf(r[0]);
+    return `<div class="lad"><div class="mono muted">Vị thế dòng họ so với các nhà cùng quê</div><ol>${LAD.map((n, i) => `<li${i === at ? ' class="on" aria-current="true"' : ''}>${n}</li>`).join('')}</ol>${at < 0 ? `<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>` : `<p>${esc(r[1])}</p>`}${S.res.d < 24 ? `<p class="warn">Họ còn ${S.res.d} người. Dưới 15 người, gia phả dừng lại.</p>` : ''}</div>`; })()}
   <div class="mono muted" style="margin-top:12px">Quan hệ</div>
   ${relRows([...new Set([...(ruler(h.ry) ? [ruler(h.ry)!] : []), ...powersAt(y)])], h.ry)}
   <div class="sfoot"><button class="btn" id="hv-go">${esc(go)} ${icon('next', 16)}</button></div>`);
@@ -204,6 +208,7 @@ function choice(e: Era, quiet: boolean): void {
   };
   const d = sheet(`<div class="kick must"><span class="mono">${icon('seal', 12)}Điểm rẽ ${e.n}/6 · ${e.cy}</span><span class="mono muted">${esc(familyName())} · thế hệ ${e.n}</span></div>
   <h2 style="margin:10px 0 8px">${e.title}</h2>
+  ${isPlay() ? `<p class="kinp">${esc(youAre(e.n, e.cy))}</p>` : ''}
   <div class="gq">${ctx || did.length ? `<div class="pv mine" style="margin-bottom:10px"><div class="mono muted">Gia đình bạn</div>${ctx ? `<p style="font-size:calc(16px*var(--ts));font-style:italic;margin-top:3px">${ctx}</p>` : ''}${did.length ? `<ul class="did">${did.map(x => `<li><span class="mono muted">${x.v.y}</span> ${esc(x.ch[0])}</li>`).join('')}</ul>` : ''}</div>` : ''}
   <p class="muted" style="margin-bottom:14px">${e.q}</p></div>
   <div class="listen" id="lst"><i class="pulse"></i><span>Đang kể lời dẫn…</span><button class="lnk" id="lskip">Chọn ngay ›</button></div>

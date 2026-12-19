@@ -19,6 +19,7 @@ import { renderMain, invalidateTrack } from '../view';
 import { compass } from './profile';
 // bản đồ dòng họ ở cột bên của hồ sơ kết cục (homePlate)
 import { placeAt, livesAbroad } from '../play';
+import { kin, head, span, doiThu, DAN } from '../family';
 import { Y0 } from '../state';
 import { goneOf, GONE_AT } from '../data/endings';
 import { plate, type Mark } from '../ui/plate';
@@ -55,7 +56,7 @@ function giaPha(f: Facts): string {
   for (const e of ERAS) {
     const o = optOf(e);
     if (!o) continue;
-    rows.push([e.cy, `<li class="chron gen"><span class="y">${e.cy}</span><div><span class="mono">Đời ${e.n} · ${esc(o.label)}</span><p>${esc(chronLine(o.id, f, CHRONICLE))}</p></div></li>`]);
+    rows.push([e.cy, `<li class="chron gen"><span class="y">${e.cy}</span><div><span class="mono">Đời ${e.n} · ${esc(o.label)}</span>${isPlay() ? `<span class="gp-who">${esc(head(e.n).full)} · ${esc(span(head(e.n)))}</span>` : ''}<p>${esc(chronLine(o.id, f, CHRONICLE))}</p></div></li>`]);
     if (isPlay()) for (const c of bigChoices(e)) rows.push([c.y + 0.1, `<li class="chron gp-dec"><span class="y">${c.y}</span><p><i>${esc(c.label)}.</i> ${esc(c.out)}</p></li>`]);
   }
   for (const n of S.names) rows.push([n.y + 0.5, `<li class="chron nm"><span class="y">${n.y}</span><p><b>${esc(n.from)}</b> đổi thành <b>${esc(n.to)}</b> · ${esc(n.why)}</p></li>`]);
@@ -63,6 +64,17 @@ function giaPha(f: Facts): string {
   if (!rows.length) return '';
   return `<section class="end-sec end-gp" aria-labelledby="gph">${sh('Sáu thế hệ · 1858 – 2026', `Gia phả ${esc(nameChain())}`, 'gph')}
   <ol class="gp">${rows.map(r => r[1]).join('')}</ol>${epi ? `<p class="gp-epi">${esc(epi)}</p>` : ''}</section>`;
+}
+
+/** Trò chơi: cảnh khép của ván, ngày giỗ tổ năm 2026, và bàn thờ sáu đời người có tên (family.ts). */
+function gioTo(): string {
+  const K = kin(), g1 = K[0], g6 = K[5], g7 = K[6], away = livesAbroad(2026), q = home()[1];
+  const scene = away
+    ? `Ngày ${g1.gio} âm lịch năm 2026, ${g7.full}, ${doiThu(7)}, bay về ${q} dự giỗ cụ ${g1.given}. Trên bàn thờ nhà thờ họ có sáu bài vị. ${g7.given} đọc được tên từng người, vì ông ${g6.given} đã chép lại gia phả mang theo ngày ra đi.`
+    : `Ngày ${g1.gio} âm lịch năm 2026, ${g7.full}, ${doiThu(7)}, thắp hương trước bài vị cụ ${g1.given}. Đứa con nhỏ đứng cạnh hỏi: “Cụ là ai hả bố?” ${g7.given} mở cuốn gia phả, bắt đầu từ năm 1858.`;
+  return `<section class="end-sec end-gio" aria-labelledby="gioh">${sh('Ngày giỗ tổ · 2026', 'Bàn thờ sáu đời', 'gioh')}
+  <p class="gio-s">${esc(scene)}</p>
+  <ol class="bv">${K.slice(0, 6).map(k => `<li><span class="mono">Đời ${k.gen}</span><b>${esc(k.full)}</b><span>${esc(span(k))}${k.died !== undefined ? ` · giỗ ${esc(k.gio)}` : ''}</span><span class="muted">Bà ${esc(k.wife)}</span>${S.picks[ERAS[k.gen - 1].id] && DAN[S.picks[ERAS[k.gen - 1].id]] ? `<i>“${esc(DAN[S.picks[ERAS[k.gen - 1].id]])}”</i>` : ''}</li>`).join('')}</ol></section>`;
 }
 
 /** Thẻ "Nếu…": giả định ở điểm rẽ đầu tiên con đường rời hướng chiếm ưu thế, ghi rõ là giả định, kèm ước lượng của trò
@@ -190,7 +202,7 @@ export function openEnd(ro?: ArcRun): void {
   <div class="row sb"><button class="back" data-a="close" aria-label="${ro ? 'Về Hồ sơ' : 'Đóng'}">‹</button><span class="row end-tr"><span class="mono muted">${ro ? 'Sổ kết cục · chỉ xem' : 'Kết luận · 1858 – 2026'}</span>${end ? `<button class="chip nbtn" data-a="listen-end" title="Nghe tên kết cục">${LISTEN}</button>` : ''}</span></div>
   ${ro ? roNote(ro) : ''}${head}
   <div class="end-body">
-   <div class="end-main">${giaPha(f)}
+   <div class="end-main">${play ? gioTo() : ''}${giaPha(f)}
     <section class="end-sec end-cmp" aria-labelledby="vlh">${sh('Theo các hướng đã chọn', 'La bàn giá trị', 'vlh')}${compass()}</section></div>
    <div class="end-side">${reg}${end ? cfCard(f) : ''}${play ? wealth(f) + homePlate(f) : ''}</div>
   </div>

@@ -719,6 +719,29 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
 .hl .fxs { justify-content: flex-end; flex: 0 1 auto; margin-left: auto; gap: 0 12px } /* nhãn cần chỗ thì các số xuống dòng riêng, canh phải */
 .hl > span:first-child { min-width: 0; flex: 1 1 9em }
 /* mùa màng: việc lớn nhất thế hệ vừa quyết, mở đầu bảng (mỗi đời một khác) */
+/* người trong nhà (family.ts): ai là "bạn" ở điểm rẽ, ai vừa khép một đời */
+.kinp { font-size: calc(16px * var(--ts)); margin: 0 0 12px; padding-left: 10px; border-left: 2px solid var(--acc) }
+.kinp.sm { font-size: calc(14px * var(--ts)); margin: 0 0 8px; color: var(--ink2) }
+.kd { margin: 0 0 14px; padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--paper2) }
+.kd b { display: block; font: 700 calc(19px * var(--ts))/1.25 var(--disp); margin: 4px 0 6px }
+.kd p { font-size: calc(15px * var(--ts)); margin: 0 }
+.kd .dan { font-style: italic; margin-top: 6px }
+/* kết cục: ngày giỗ tổ và sáu bài vị */
+.gio-s { font: italic calc(18px * var(--ts))/1.5 var(--serif); margin: 0 0 14px }
+.bv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.bv li { display: flex; flex-direction: column; gap: 3px; padding: 10px 10px 9px; border: 1.5px solid var(--red); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red); background: var(--paper); font-size: calc(13.5px * var(--ts)) }
+.bv li b { font: 700 calc(16px * var(--ts))/1.2 var(--disp) }
+.bv li i { margin-top: 4px; color: var(--ink2) }
+.gp-who { display: block; font: 600 calc(15px * var(--ts))/1.3 var(--disp); margin-top: 2px }
+/* thẻ: trước khi chọn chỉ thấy chiều tăng giảm (card.ts arw); html.nums = người chơi muốn thấy con số */
+.fx .arw { display: none; font-style: normal; font-size: .72em; letter-spacing: -.08em; margin-left: 2px }
+html:not(.nums) .fxs.pre .fx b { display: none }
+html:not(.nums) .fxs.pre .fx .arw { display: inline }
+.numsb .n1, html.nums .numsb .n0 { display: none } html.nums .numsb .n1 { display: inline }
+.lad { margin-top: 12px } .lad ol { list-style: none; display: flex; gap: 4px; margin: 6px 0; padding: 0 }
+.lad li { flex: 1; padding: 6px 4px; border: 1px solid var(--rule); text-align: center; font: 500 calc(11.5px * var(--ts))/1.2 var(--serif); color: var(--ink3); text-wrap: balance }
+.lad li.on { border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700 }
+.lad p { font-size: calc(14px * var(--ts)); margin: 0 } .lad .warn { color: var(--red); margin-top: 4px }
 .hv-top { padding: 0 0 10px; font-size: calc(15px * var(--ts)); font-style: italic }
 .hv-top .mono { font-style: normal; display: block; margin-bottom: 2px }
 .fxs { display: flex; flex-wrap: wrap; gap: 2px 14px }
@@ -755,6 +778,7 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
 .ov.intro > *, .ov.splash > * { flex-shrink: 0 }
 /* Màn chào: tờ bìa hồ sơ. Tên, rồi một tấm bản đồ in (đường bờ một nét, lưới độ, Hoàng Sa, Trường Sa) với con dấu, thước
    sáu điểm rẽ bên dưới như thước tỉ lệ; máy tính bảng ngang: chữ bên trái, tấm bản đồ bên phải */
+.sp-prom { font: italic calc(17px * var(--ts))/1.4 var(--serif); text-align: center; margin: 0 0 4px; text-wrap: balance }
 .sp-t { font-size: 68px; line-height: .9; color: var(--acc); margin-top: .22em } /* dấu huyền của “Đồ” không chọc qua nét kẻ đôi */
 .sp-sub { font: italic 400 calc(21px * var(--ts))/1.25 var(--serif); margin-top: 10px; color: var(--ink2) } /* nghiêng thật của Garamond, không xiên chữ tít */
 .sp-plate { flex: 1 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px }
@@ -1250,7 +1274,7 @@ input.f:focus { outline: 2px solid var(--red); outline-offset: 1px }
 /* thân hồ sơ */
 .end-body { display: flex; flex-direction: column }
 .end-main, .end-side { display: contents }
-.end-reg { order: 1 } .end-gp { order: 2 } .end-body .cf-card { order: 3 } .end-res, .end-plate { order: 4 } .end-cmp { order: 5 } .end-path { order: 6 }
+.end-reg { order: 1 } .end-gio, .end-gp { order: 2 } .end-body .cf-card { order: 3 } .end-res, .end-plate { order: 4 } .end-cmp { order: 5 } .end-path { order: 6 }
 .end-sec { margin-top: 32px }
 .end-sh { border-top: 3px double var(--ink); padding-top: 12px; margin-bottom: 16px }
 .end-sh .mono { color: var(--ink3) }
