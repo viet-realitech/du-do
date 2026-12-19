@@ -142,7 +142,7 @@ const GIRL = ['Hạnh', 'Nhài', 'Sen', 'Lụa', 'Tơ', 'Mơ', 'Thơm', 'Bé', '
 export function lostOn(id: string, y: number, gen: number, d: number | undefined, out: string): { name: string; age: number; rel: string }[] {
   if (!d || d >= 0 || !LOSS.test(out)) return [];
   const n = /ba người/i.test(out) ? 3 : /hai (người|đứa|anh em)/i.test(out) ? 2 : 1, k = head(gen), h = hash(`${id}|${k.full}`), ho = k.full.split(' ')[0];
-  const RELS = age(k, y) > 42 ? ['con trai thứ', 'cháu gọi bằng bác', 'con rể'] : ['em trai', 'em họ', 'cháu gọi bằng chú'];
+  const RELS = age(k, y) > 42 ? ['con trai thứ', 'cháu gọi bằng bác', 'con trai út'] : ['em trai', 'em họ', 'cháu gọi bằng chú'];
   return Array.from({ length: n }, (_, i) => {
     const girl = /con gái|đứa nhỏ|bé gái/i.test(out) && i === n - 1, pool = girl ? GIRL : YOUNG;
     return { name: `${ho} ${girl ? 'Thị ' : ''}${pool[(h + i * 7) % pool.length]}`, age: 16 + ((h >>> (i * 3 + 2)) % 14), rel: girl ? `con gái ${ong(k)}` : `${RELS[(h >>> i) % RELS.length]} ${ong(k)}` };
