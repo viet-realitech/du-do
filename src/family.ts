@@ -105,6 +105,15 @@ export const DAN: Record<string, string> = {
   bac: 'Nước rồi sẽ liền một dải.', nam: 'Ở đâu cũng được, miễn là được sống theo ý mình.', thuba: 'Đừng để anh em trong nhà bắn nhau.',
   baocap: 'Khó thì cùng khó, đừng bỏ nhau.', doimoi: 'Phải làm ăn khác đi thì con cháu mới ngẩng đầu lên được.', radi: 'Đi để các con có ngày mai; đừng quên mình họ gì.',
 };
+/** Lời người vợ nói với các con lúc khép một đời, theo hướng đời ấy đã chọn: thường là mặt bên kia của lời dặn. */
+export const BA: Record<string, string> = {
+  chien: 'Ông giữ đất, còn tôi giữ các con; đừng ai bảo các con chỉ được chọn một.', canhtan: 'Sách ông để lại thì đọc, nhưng bữa cơm vẫn phải có người cấy.', hoa: 'Người ta chê nhà mình nhún; nhà mình thì còn đủ mặt quanh mâm.',
+  canvuong: 'Ông lên núi mấy năm, tôi đếm từng vụ lúa ở nhà.', dongdu: 'Đi xa thì nhớ viết thư; mẹ không biết chữ thì nhờ người đọc.', duytan: 'Con gái cũng cho đi học, kẻo sau này lại phải nhờ người đọc thư.',
+  cs: 'Đêm nào có người gõ cửa, tôi cũng dậy nấu cơm, không hỏi tên.', qdd: 'Áo ông tôi vẫn giặt phơi, dù không biết ông còn mặc được nữa không.', laphien: 'Lương ông nuôi được cả nhà; lời ra tiếng vào thì tôi nghe thay.',
+  vm: 'Ông đi chín năm, tôi đếm từng vụ.', qg: 'Ở với ai thì cũng phải có gạo trong vại.', tl: 'Làng còn thì chợ còn; chợ còn thì các con không đói.',
+  bac: 'Nhà chia hai miền thì tôi nhớ cả hai; ngày nào hết giới tuyến, ngày ấy tôi làm cơm.', nam: 'Bỏ lại cái gì cũng tiếc, chỉ có các con là mang theo đủ.', thuba: 'Tôi chỉ xin một điều: đừng đứa nào chĩa súng vào đứa nào.',
+  baocap: 'Gạo ít thì nấu loãng, chứ đừng nấu riêng.', doimoi: 'Làm ăn được thì nhớ những năm ăn bo bo.', radi: 'Mang theo bát hương, còn nhà thì để lại.',
+};
 const DOI = ['nhất', 'hai', 'ba', 'tư', 'năm', 'sáu', 'bảy'];
 /** "đời thứ hai" */
 export const doiThu = (n: number): string => `đời thứ ${DOI[n - 1] || n}`;
@@ -114,11 +123,11 @@ export function youAre(n: number, y: number): string {
   return `Năm ${y}, bạn là ${k.full}, ${age(k, y)} tuổi${p ? `, con ${ong(p)}` : ''}: người gánh việc nhà ${doiThu(n)}. Vợ là bà ${k.wife}.`;
 }
 /** Khép đời thứ n vào năm y (năm đời sau nhận việc): người ấy mất hay giao việc, ai nối. */
-export function handOver(n: number, y: number, pick?: string): { name: string; years: string; line: string; dan: string } {
+export function handOver(n: number, y: number, pick?: string): { name: string; years: string; line: string; dan: string; ba: string; wife: string } {
   const k = head(n), nx = head(n + 1), gone = k.died !== undefined && k.died <= y;
   const line = gone
     ? `${cap(ong(k))} mất năm ${k.died}, thọ ${k.died! - k.born} tuổi; giỗ ngày ${k.gio} âm lịch. Con trai là ${nx.full}, ${age(nx, y)} tuổi, nối việc nhà.`
     : `${cap(ong(k))}, ${age(k, y)} tuổi, giao việc nhà cho con trai là ${nx.full}, ${age(nx, y)} tuổi.`;
-  return { name: k.full, years: gone ? span(k) : `sinh ${k.born}`, line, dan: (pick && DAN[pick]) || '' };
+  return { name: k.full, years: gone ? span(k) : `sinh ${k.born}`, line, dan: (pick && DAN[pick]) || '', ba: (pick && BA[pick]) || '', wife: k.wife };
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);

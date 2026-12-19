@@ -542,8 +542,10 @@ export function setFocus(): void {
 export function archetype(): [string, string] | null {
   const c: Record<string, number> = { vutrang: 0, caicach: 0, thuongthuyet: 0 };
   picked().forEach(o => { if (o.tag in c) c[o.tag]++; }); // 'giunep' (giữ kế hoạch hoá) không nghiêng về kiểu nào
-  const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  const [top, next] = Object.entries(c).sort((a, b) => b[1] - a[1]);
   if (!top[1]) return null;
+  // hai kiểu ngang nhau: không gọi nhà cải cách là "người cầm súng" chỉ vì thứ tự trong bảng
+  if (top[1] === next[1]) return ['Nhà nhiều ngả', 'Mỗi đời một cách: khi cầm súng, khi cải cách, khi thương thuyết.'];
   return ({
     vutrang: ['Người cầm súng', 'Bạn tin rằng độc lập phải giành bằng đấu tranh trực diện.'],
     caicach: ['Nhà canh tân', 'Bạn tin vào giáo dục, cải cách và thay đổi từ bên trong.'],

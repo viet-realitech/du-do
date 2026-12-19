@@ -6,7 +6,7 @@ import { ERAS, FIG, FIGERA, QUIZ, type Era, type Option, type QuizItem } from '.
 import { S, save, rt, familyName, quizAsked, markAsked } from '../state';
 import { on } from '../ui/actions';
 import { $, esc, sheet, clearLayer, ghost, announce, radios, reveal } from '../ui/dom';
-import { isPlay, applyFx, eraFx, harvest, rank, home, RES, powersAt, continues, choicesIn, mustDecide, ruler, regionAt, hasFlag, type Harvest } from '../play';
+import { isPlay, applyFx, eraFx, harvest, rank, endingNow, home, RES, powersAt, continues, choicesIn, mustDecide, ruler, regionAt, hasFlag, type Harvest } from '../play';
 import { outFor, localOpt } from '../regional';
 import { fxChipsPlay, relRows } from './card';
 import { av, flag, fxChips, TAG_LABEL } from '../ui/bits';
@@ -21,6 +21,7 @@ import { opener } from './cinema';
 import { fxOn } from '../scene';
 import { loreOf, surnameKey, bornLine } from '../data/surnames';
 import { youAre, handOver } from '../family';
+import { endingOf, titleOf } from '../data/endings';
 
 /** Nhân vật cùng họ với dòng họ người chơi trong một hướng (người đồng hành trước, rồi những người được nêu tên);
     chỉ nói cùng họ, không nhận họ hàng. `birth`: cùng họ khai sinh (Lê Đức Thọ vốn họ Phan…). */
@@ -113,7 +114,7 @@ export function openHarvest(e: Era, h: Harvest, y: number, go: string, next: () 
   const d = sheet(`<div class="kick"><span class="mono">Mùa màng · Thế hệ ${e.n} khép lại</span><span class="mono muted">${esc(familyName())} · ${esc(home()[1])}</span></div>
   <h2 style="margin:10px 0 6px">Gia sản sau một đời người</h2>
   <p class="muted" style="margin-bottom:12px">${e.title}, ${e.cy}–${ERAS[e.n]?.cy ?? 2026}. Ruộng đất, người trong họ và các mối quan hệ quyết định mùa màng.</p>
-  ${(() => { const k = handOver(e.n, y, S.picks[e.id]); return `<div class="kd"><div class="mono muted">Khép một đời</div><b>${esc(k.name)} · ${esc(k.years)}</b><p>${esc(k.line)}</p>${k.dan ? `<p class="dan">Lời dặn lại: “${esc(k.dan)}”</p>` : ''}</div>`; })()}
+  ${(() => { const k = handOver(e.n, y, S.picks[e.id]); return `<div class="kd"><div class="mono muted">Khép một đời</div><b>${esc(k.name)} · ${esc(k.years)}</b><p>${esc(k.line)}</p>${k.dan ? `<p class="dan">Lời dặn lại: “${esc(k.dan)}”</p>` : ''}${k.ba ? `<p class="ba">Bà ${esc(k.wife)} nói với các con: “${esc(k.ba)}”</p>` : ''}</div>`; })()}
   ${h.top ? `<div class="hv-top"><span class="mono muted">Việc lớn của đời này</span> ${esc(h.top)}</div>` : ''}
   ${h.lines.map(([n, fx]) => `<div class="row sb hl"><span>${esc(n)}</span><span class="fxs">${fxChipsPlay(fx) || '<span class="muted">—</span>'}</span></div>`).join('')}
   <div class="row sb hl" style="margin-top:6px;font-weight:700"><span>Gia sản đổi thực</span><span class="fxs">${fxChipsPlay(h.total) || '<span class="muted">Không đổi</span>'}</span></div>
@@ -206,13 +207,32 @@ function choice(e: Era, quiet: boolean): void {
       (k ? `<span class="al akin" title="${esc(FIG[k.id][0] + (bornLine(k.id) ? ', ' + bornLine(k.id) : ''))}">${esc(kinLabel(k))}</span>` : '');
     return t ? `<div class="alrow">${t}</div>` : '';
   };
+  // la bàn kết cục: mỗi hướng còn mở ra những dấu nào trong Sổ kết cục (xét mọi cách đi tiếp các điểm rẽ sau, theo gia sản
+  // và các thẻ đã quyết tới lúc này); chỉ nêu những dấu không phải hướng nào cũng tới, để thấy lựa chọn này đổi được gì
+  const leads = (() => {
+    const f = endingNow().f, i = ERAS.indexOf(e), rest = ERAS.slice(i + 1);
+    const per = opts.map(o => {
+      const got = new Map<string, string>();
+      const walk = (k: number, acc: string[]) => {
+        if (k === rest.length) { const ff = { ...f, picks: [...f.picks.slice(0, i), o.id, ...acc] }, en = endingOf(ff); got.set(en.id, titleOf(en, ff)); return; }
+        for (const x of rest[k].opts) walk(k + 1, [...acc, x.id]);
+      };
+      walk(0, []);
+      return got;
+    });
+    return new Map(opts.map((o, j) => {
+      const own = [...per[j]].filter(([id]) => !per.every(m => m.has(id))).map(x => x[1]);
+      return [o.id, own.slice(0, 3)] as [string, string[]];
+    }));
+  })();
+  const lead = (o: Option) => { const l = leads.get(o.id) || []; return l.length ? `<div class="leads"><span class="mono">Có thể dẫn tới</span> ${l.map(esc).join(' · ')}</div>` : ''; };
   const d = sheet(`<div class="kick must"><span class="mono">${icon('seal', 12)}Điểm rẽ ${e.n}/6 · ${e.cy}</span><span class="mono muted">${esc(familyName())} · thế hệ ${e.n}</span></div>
   <h2 style="margin:10px 0 8px">${e.title}</h2>
   ${isPlay() ? `<p class="kinp">${esc(youAre(e.n, e.cy))}</p>` : ''}
   <div class="gq">${ctx || did.length ? `<div class="pv mine" style="margin-bottom:10px"><div class="mono muted">Gia đình bạn</div>${ctx ? `<p style="font-size:calc(16px*var(--ts));font-style:italic;margin-top:3px">${ctx}</p>` : ''}${did.length ? `<ul class="did">${did.map(x => `<li><span class="mono muted">${x.v.y}</span> ${esc(x.ch[0])}</li>`).join('')}</ul>` : ''}</div>` : ''}
   <p class="muted" style="margin-bottom:14px">${e.q}</p></div>
   <div class="listen" id="lst"><i class="pulse"></i><span>Đang kể lời dẫn…</span><button class="lnk" id="lskip">Chọn ngay ›</button></div>
-  <div role="radiogroup">${opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-o="${o.id}" disabled><div class="tt"><h3>${o.label}</h3><span class="tag">${TAG_LABEL[o.tag]}</span></div>${tag(o)}<div class="who">${o.who}</div><p>${o.d}</p><div class="fxs">${fxChips(o.fx)}${isPlay() ? fxChipsPlay(eraFx(o.id)) : ''}</div></button>`).join('')}</div>
+  <div role="radiogroup">${opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-o="${o.id}" disabled><div class="tt"><h3>${o.label}</h3><span class="tag">${TAG_LABEL[o.tag]}</span></div>${tag(o)}<div class="who">${o.who}</div><p>${o.d}</p>${lead(o)}<div class="fxs">${fxChips(o.fx)}${isPlay() ? fxChipsPlay(eraFx(o.id)) : ''}</div></button>`).join('')}</div>
   <p class="muted" style="font-size:calc(13px*var(--ts));margin-top:10px">Điểm giá trị phản ánh điều mỗi lực lượng tự tuyên bố theo đuổi, không phải đánh giá đúng sai.</p>
   <div class="sfoot"><button class="btn" id="go" disabled>Đi theo hướng này</button>${isPlay() ? '' : '<button class="lnk" data-a="gate-later">Đọc chương trước, chọn sau ›</button>'}</div>`, false, 'wide');
   // Đọc sử: điểm rẽ không bắt buộc (Back / Escape = "chọn sau"); Trò chơi: phải chọn

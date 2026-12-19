@@ -101,7 +101,7 @@ export function openCard(v: HistEvent, inTour = false): void {
   }));
   cgo.onclick = () => {
     if (sel < 0 || decided(v.id)) return; // một thẻ chỉ quyết một lần: chạm lại không áp hiệu ứng thêm
-    const i = sel, ch = c[2][i], b = d.querySelector<HTMLButtonElement>(`.opt[data-i="${i}"]`)!, before = { ...S.res };
+    const i = sel, ch = c[2][i], b = d.querySelector<HTMLButtonElement>(`.opt[data-i="${i}"]`)!, before = { ...S.res }, relB = { ...S.rel };
     const got = decide(v, i);
     SND.stamp();
     buzz([10, 30, 40]);
@@ -110,9 +110,10 @@ export function openCard(v: HistEvent, inTour = false): void {
     d.querySelector('.lnk[data-a="close-card"]')?.remove();
     b.insertAdjacentHTML('beforeend', `<p class="out">${esc(ch[3])}</p>`);
     d.querySelector('.resrow')!.innerHTML = RES.map(([k, n, ic]) => `<span><i>${ic}</i>${n} <b>${S.res[k]}</b></span>`).join('');
+    countTo(d.querySelector<HTMLElement>('.resrow')!, before);
     const warn = lowNow(before);
     d.querySelector('.sheet')!.insertAdjacentHTML('beforeend', `<div class="rule"></div><div class="mono muted">Thay đổi</div><div class="fxs" style="margin-top:6px">${fxChipsPlay(ch[2], got) || '<span class="muted">Không đổi</span>'}</div>
-      ${warn.length ? `<p style="color:var(--red);margin-top:8px">Cạn ${warn.join(', ')}: mùa màng thế hệ tới sẽ khó khăn.</p>` : ''}`);
+      ${relShift(relB, v.y)}${warn.length ? `<p style="color:var(--red);margin-top:8px">Cạn ${warn.join(', ')}: mùa màng thế hệ tới sẽ khó khăn.</p>` : ''}`);
     // các biến cố chốt lại theo lựa chọn vừa rồi (biến cố hệ quả notAfter: nhà vừa theo nghĩa quân không bị hỏi có cho
     // người nhà theo không): dòng các bước kể đúng những việc còn lại, hay biến mất nếu không còn việc nào
     const sps1 = specialsFor(v), steps = d.querySelector<HTMLElement>('.steps');
@@ -142,6 +143,30 @@ function swapChip(fx: Fx): string {
   return sw ? `<span class="fx swap">⇄ ${sw[0] === 'g' ? `Bỏ ${sw[1]} bạc đong gạo` : `Bán ${sw[1]} lúa gạo lấy bạc`}</span>` : '';
 }
 /** Tài nguyên vừa tụt xuống mức cạn (≤ 10) sau quyết định này: báo một lần lúc vượt ngưỡng, không lặp lại sau mỗi thẻ. */
+/** Gia sản trên thẻ đếm từ số cũ tới số mới, ô đổi nháy màu (thêm: xanh, bớt: son): cái giá của lựa chọn thấy ngay chỗ
+    người chơi đang nhìn. Giảm chuyển động: đặt thẳng số mới, vẫn nháy màu. */
+function countTo(row: HTMLElement, before: Record<string, number>): void {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  RES.forEach(([k], i) => {
+    const cell = row.children[i] as HTMLElement | undefined, b = cell?.querySelector('b'), from = before[k], to = S.res[k];
+    if (!cell || !b || from === to) return;
+    cell.classList.add(to > from ? 'up' : 'dn');
+    setTimeout(() => cell.classList.remove('up', 'dn'), 1400);
+    if (calm) return;
+    const t0 = performance.now(), ms = Math.min(900, 250 + Math.abs(to - from) * 40);
+    const step = (t: number) => { const q = Math.min(1, (t - t0) / ms); b.textContent = String(Math.round(from + (to - from) * q)); if (q < 1 && b.isConnected) requestAnimationFrame(step); };
+    b.textContent = String(from);
+    requestAnimationFrame(step);
+  });
+}
+/** Quan hệ với một thế lực vừa đổi bậc (Nghi ngờ → Thù địch): nói ra thành một dòng, không để nhãn lặng lẽ đổi. */
+function relShift(was: Record<string, number>, y: number): string {
+  const r = ruler(y);
+  return POW_KEYS.filter(k => relLabel(was[k]) !== relLabel(S.rel[k])).map(k => {
+    const down = S.rel[k] < was[k];
+    return `<p class="relx ${down ? 'dn' : 'up'}">${POWERS[k][1] ? flag(POWERS[k][1]!) : ''}<b>${POWERS[k][0]}</b>: ${relLabel(was[k])} → <b>${relLabel(S.rel[k])}</b>${r === k ? ` · bên đang cai quản nơi nhà ở, mùa màng đời này sẽ ${down ? 'khó hơn' : 'dễ hơn'}` : ''}</p>`;
+  }).join('');
+}
 const lowNow = (before: Record<string, number>) => RES.filter(([k]) => before[k] > 10 && S.res[k] <= 10).map(([, n]) => n.toLowerCase());
 
 /** Mọi quyết định trên thẻ đã xong: nút tiếp tục, mở khoá đóng thẻ, vẽ lại màn chính. */
@@ -181,6 +206,7 @@ function mountSpecial(d: HTMLElement, v: HistEvent, sp: SpecialCard, inTour: boo
   if (n < 2) steps?.classList.add('two');
   else steps?.querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', i === k + 1));
   sh.insertAdjacentHTML('beforeend', `<div class="xsp" data-x="${esc(sp.id)}"><div class="kick"><span class="mono">${icon('seal', 12)}${esc(why)}</span><span class="mono muted">Bước ${k + 2}/${n + 1}</span></div>
+  ${(() => { const was = cause && cardOf(cause)?.[2][S.cards[cause.id]]?.[0]; return was ? `<p class="echo"><span class="mono">Chuyện cũ trở lại</span>Năm ${cause!.y}, nhà bạn đã chọn: “${esc(was)}”. ${v.y - cause!.y} năm sau, việc ấy tìm về.</p>` : ''; })()}
   <h3 style="margin:8px 0 4px">${esc(sp.title)}</h3><p class="muted" style="margin-bottom:8px">${esc(sp.s)}</p>
   <div role="radiogroup" class="xopts">${sp.choices.map((ch, i) => `<button class="opt" data-x="${i}" role="radio" aria-checked="false"${noList[i] ? ' disabled' : ''}>
     <h3>${esc(ch[0])}</h3>${noList[i] ? `<div class="alrow"><span class="al bad">${noList[i]}</span></div>` : ch[4] ? '<div class="alrow"><span class="al">Đổi họ</span></div>' : als[i] ? `<div class="alrow">${alTag(als[i])}</div>` : ''}<p>${esc(ch[1])}</p><div class="fxs pre">${fxChipsPlay(ch[2])}${noList[i] ? '' : swapChip(ch[2])}</div></button>`).join('')}</div>

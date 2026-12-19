@@ -21,7 +21,7 @@ import { compass } from './profile';
 import { placeAt, livesAbroad } from '../play';
 import { kin, head, span, doiThu, DAN } from '../family';
 import { Y0 } from '../state';
-import { goneOf, GONE_AT } from '../data/endings';
+import { goneOf, GONE, GONE_AT, doi } from '../data/endings';
 import { plate, type Mark } from '../ui/plate';
 import { openQuiz, openHarvest, quizFor } from './gate';
 import { splash, gameIntro } from './onboarding';
@@ -66,15 +66,41 @@ function giaPha(f: Facts): string {
   <ol class="gp">${rows.map(r => r[1]).join('')}</ol>${epi ? `<p class="gp-epi">${esc(epi)}</p>` : ''}</section>`;
 }
 
+/** "Đời thứ bảy là bạn": ba câu để hỏi ông bà, cha mẹ, chọn theo con đường của ván này (hướng, cờ, quê). Trò chơi dừng ở
+    chỗ gia sử thật của người chơi bắt đầu. */
+function askKin(f: Facts): string {
+  const p = f.picks, fl = f.flags, nth = f.home ? f.home.region === 'B' || f.home.region === 'T1' : undefined, Q: string[] = [];
+  const add = (ok: unknown, q: string) => { if (ok && !Q.includes(q)) Q.push(q); };
+  add(p[5] === 'radi' || GONE.some(x => fl.has(x)), 'Trong họ có ai ra đi sau năm 1975 không? Giờ họ ở đâu, nhà mình còn liên lạc không?');
+  add(f.renames.length, 'Họ của nhà mình có từng đổi không? Đổi khi nào, vì sao?');
+  add((p[4] === 'nam' && nth) || fl.has('dicu'), 'Nhà mình có ai di cư vào Nam năm 1954 không? Đi từ đâu, bằng gì?');
+  add(p[4] === 'bac' && nth === false, 'Trong họ có ai đi tập kết ra Bắc không? Bao nhiêu năm mới gặp lại?');
+  add(p[5] === 'baocap', 'Nhà mình còn giữ sổ gạo, tem phiếu nào không? Hồi ấy ông bà xếp hàng mua gì?');
+  add(p[5] === 'doimoi', 'Sau Đổi Mới, việc làm ăn đầu tiên của nhà mình là gì?');
+  add(p[3] === 'vm' || p[2] === 'cs' || p[4] === 'bac', 'Trong nhà có ai đi kháng chiến, đi bộ đội không? Còn giữ kỷ vật, lá thư nào không?');
+  add(p[3] === 'qg' || p[4] === 'nam', 'Trong nhà có ai từng làm việc hay đi lính cho chính quyền Sài Gòn không? Sau năm 1975 thì sao?');
+  add(nth, 'Năm đói Ất Dậu 1945, làng mình thế nào? Ông bà có kể lại không?');
+  add(p[2] === 'laphien' || p[0] === 'hoa', 'Thời Pháp thuộc, ông bà cố nhà mình làm gì để sống?');
+  add(p[1] === 'duytan' || p[1] === 'dongdu' || p[0] === 'canhtan', 'Người đầu tiên trong họ được đi học xa là ai? Học gì, ở đâu?');
+  for (const q of ['Ngày giỗ tổ nhà mình là ngày nào? Mộ tổ, từ đường ở đâu?', 'Ông bà cố nhà mình tên gì, quê ở đâu, làm nghề gì?', 'Nhà mình có cuốn gia phả nào không? Ai đang giữ?']) add(true, q);
+  const three = Q.slice(0, 3);
+  return `<section class="end-sec end-ask" aria-labelledby="askh">${sh('Đời thứ bảy là bạn', 'Ba câu để hỏi ông bà, cha mẹ', 'askh')}
+  <p class="muted">Dòng họ trong ván này là của trò chơi. Gia sử thật thì còn ở trong trí nhớ của người lớn tuổi nhất nhà bạn; hỏi được câu nào, chép lại câu ấy.</p>
+  <ol class="ask">${three.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+  <button class="btn ghost" data-a="ask-copy" data-t="${esc(three.map((q, i) => `${i + 1}. ${q}`).join('\n'))}">Chép ba câu hỏi</button></section>`;
+}
+on('ask-copy', el => { void navigator.clipboard?.writeText(`Ba câu hỏi về nhà mình (từ Dư Đồ):\n${el.dataset.t}`).then(() => toast('Đã chép. Dán vào tin nhắn gửi người nhà.'), () => toast('Không chép được trên trình duyệt này.')); });
+
 /** Trò chơi: cảnh khép của ván, ngày giỗ tổ năm 2026, và bàn thờ sáu đời người có tên (family.ts). */
-function gioTo(): string {
+function gioTo(f: Facts): string {
   const K = kin(), g1 = K[0], g6 = K[5], g7 = K[6], away = livesAbroad(2026), q = home()[1];
   const scene = away
     ? `Ngày ${g1.gio} âm lịch năm 2026, ${g7.full}, ${doiThu(7)}, bay về ${q} dự giỗ cụ ${g1.given}. Trên bàn thờ nhà thờ họ có sáu bài vị. ${g7.given} đọc được tên từng người, vì ông ${g6.given} đã chép lại gia phả mang theo ngày ra đi.`
     : `Ngày ${g1.gio} âm lịch năm 2026, ${g7.full}, ${doiThu(7)}, thắp hương trước bài vị cụ ${g1.given}. Đứa con nhỏ đứng cạnh hỏi: “Cụ là ai hả bố?” ${g7.given} mở cuốn gia phả, bắt đầu từ năm 1858.`;
   return `<section class="end-sec end-gio" aria-labelledby="gioh">${sh('Ngày giỗ tổ · 2026', 'Bàn thờ sáu đời', 'gioh')}
   <p class="gio-s">${esc(scene)}</p>
-  <ol class="bv">${K.slice(0, 6).map(k => `<li><span class="mono">Đời ${k.gen}</span><b>${esc(k.full)}</b><span>${esc(span(k))}${k.died !== undefined ? ` · giỗ ${esc(k.gio)}` : ''}</span><span class="muted">Bà ${esc(k.wife)}</span>${S.picks[ERAS[k.gen - 1].id] && DAN[S.picks[ERAS[k.gen - 1].id]] ? `<i>“${esc(DAN[S.picks[ERAS[k.gen - 1].id]])}”</i>` : ''}</li>`).join('')}</ol></section>`;
+  <ol class="bv">${K.slice(0, 6).map(k => `<li><span class="mono">Đời ${k.gen}</span><b>${esc(k.full)}</b><span>${esc(span(k))}${k.died !== undefined ? ` · giỗ ${esc(k.gio)}` : ''}</span><span class="muted">Bà ${esc(k.wife)}</span>${S.picks[ERAS[k.gen - 1].id] && DAN[S.picks[ERAS[k.gen - 1].id]] ? `<i>“${esc(DAN[S.picks[ERAS[k.gen - 1].id]])}”</i>` : ''}</li>`).join('')}</ol>
+  ${f.picks.every(Boolean) ? `<blockquote class="chep"><span class="mono">Lời người chép gia phả</span><p>Tôi là ${esc(g7.given)}, ${doiThu(7)}. Tôi không biết ông ${esc(K[0].given)} đúng hay sai khi ${esc(doi(f, 0))}, ông ${esc(K[4].given)} đúng hay sai khi ${esc(doi(f, 4))}, ông ${esc(g6.given)} đúng hay sai khi ${esc(doi(f, 5))}. Tôi chỉ biết: nếu một trong sáu người ấy chọn khác, người đang đọc cuốn gia phả này đã không phải là tôi.</p></blockquote>` : ''}</section>`;
 }
 
 /** Thẻ "Nếu…": giả định ở điểm rẽ đầu tiên con đường rời hướng chiếm ưu thế, ghi rõ là giả định, kèm ước lượng của trò
@@ -202,11 +228,12 @@ export function openEnd(ro?: ArcRun): void {
   <div class="row sb"><button class="back" data-a="close" aria-label="${ro ? 'Về Hồ sơ' : 'Đóng'}">‹</button><span class="row end-tr"><span class="mono muted">${ro ? 'Sổ kết cục · chỉ xem' : 'Kết luận · 1858 – 2026'}</span>${end ? `<button class="chip nbtn" data-a="listen-end" title="Nghe tên kết cục">${LISTEN}</button>` : ''}</span></div>
   ${ro ? roNote(ro) : ''}${head}
   <div class="end-body">
-   <div class="end-main">${play ? gioTo() : ''}${giaPha(f)}
+   <div class="end-main">${play ? gioTo(f) : ''}${giaPha(f)}
     <section class="end-sec end-cmp" aria-labelledby="vlh">${sh('Theo các hướng đã chọn', 'La bàn giá trị', 'vlh')}${compass()}</section></div>
    <div class="end-side">${reg}${end ? cfCard(f) : ''}${play ? wealth(f) + homePlate(f) : ''}</div>
   </div>
   ${pathTable(first?.i)}
+  ${end ? askKin(f) : ''}
   <section class="end-close"><h2>Mọi con đường đều dẫn về hôm nay</h2>
   <p>Dù dòng họ bạn chọn gì, bản đồ năm 2026 vẫn là một: một Việt Nam thống nhất từ Lũng Cú đến Cà Mau, cùng các quần đảo ngoài Biển Đông.</p>
   <blockquote class="end-q"><span class="mono">Điều đọng lại</span><p>Ở mỗi điểm rẽ, người Việt ở mọi phía đều tin mình đang làm điều đúng cho đất nước. Lịch sử ghi lại bên chiếm ưu thế, còn sử liệu giữ lại tiếng nói của tất cả.</p></blockquote></section>
