@@ -131,3 +131,20 @@ export function handOver(n: number, y: number, pick?: string): { name: string; y
   return { name: k.full, years: gone ? span(k) : `sinh ${k.born}`, line, dan: (pick && DAN[pick]) || '', ba: (pick && BA[pick]) || '', wife: k.wife };
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** Câu kết cục của một lựa chọn có kể người trong nhà không về (cùng những chữ scripts/lint-content.ts bắt). */
+const LOSS = /không về|không tới (bờ|nơi)|bỏ mạng|tử trận|hy sinh|hi sinh|thiệt mạng|mất tích|báo tử|bị chém|xử bắn|chết/i;
+const YOUNG = ['Cang', 'Tuệ', 'Mẫn', 'Thuần', 'Hậu', 'Toại', 'Chí', 'Lương', 'Nghĩa', 'Cần', 'Viên', 'Hạc', 'Đồng', 'Lễ', 'Chiến', 'Thông', 'Lợi', 'Bền', 'Hiệp', 'Thuận', 'Trường', 'Khải', 'Lực', 'Vũ', 'Tài'];
+const GIRL = ['Hạnh', 'Nhài', 'Sen', 'Lụa', 'Tơ', 'Mơ', 'Thơm', 'Bé', 'Út', 'Liên'];
+/** Người trong nhà không về sau một lựa chọn: tên, tuổi, là ai với người gánh vác đời ấy. Sinh từ khoá thẻ và dòng họ
+    (không lưu thêm): cùng ván thì cùng những cái tên, ở thẻ, ở mùa màng, trên bàn thờ. Rỗng nếu câu kết không kể mất người
+    hay lựa chọn không tốn nhân đinh. */
+export function lostOn(id: string, y: number, gen: number, d: number | undefined, out: string): { name: string; age: number; rel: string }[] {
+  if (!d || d >= 0 || !LOSS.test(out)) return [];
+  const n = /ba người/i.test(out) ? 3 : /hai (người|đứa|anh em)/i.test(out) ? 2 : 1, k = head(gen), h = hash(`${id}|${k.full}`), ho = k.full.split(' ')[0];
+  const RELS = age(k, y) > 42 ? ['con trai thứ', 'cháu gọi bằng bác', 'con rể'] : ['em trai', 'em họ', 'cháu gọi bằng chú'];
+  return Array.from({ length: n }, (_, i) => {
+    const girl = /con gái|đứa nhỏ|bé gái/i.test(out) && i === n - 1, pool = girl ? GIRL : YOUNG;
+    return { name: `${ho} ${girl ? 'Thị ' : ''}${pool[(h + i * 7) % pool.length]}`, age: 16 + ((h >>> (i * 3 + 2)) % 14), rel: girl ? `con gái ${ong(k)}` : `${RELS[(h >>> i) % RELS.length]} ${ong(k)}` };
+  });
+}

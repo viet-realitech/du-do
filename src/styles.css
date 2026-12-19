@@ -751,6 +751,8 @@ html:not(.nums) .fxs.pre .fx .arw { display: inline }
 .chep { margin: 18px 0 0; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--paper2) } .chep .mono { display: block; color: var(--red); margin-bottom: 6px }
 .chep p { font: italic calc(18px * var(--ts))/1.55 var(--serif); margin: 0 }
 .kd .ba { font-style: italic; margin-top: 4px; color: var(--ink2) }
+.lostp { margin-top: 6px; font: italic calc(14.5px * var(--ts))/1.4 var(--serif) } .lostp .mono { font-style: normal; color: var(--red); margin-right: 6px }
+.bv-lost { margin: 12px 0 0; font-size: calc(14.5px * var(--ts)) } .bv-lost .mono { display: block; margin-bottom: 4px } .bv-lost ul { margin: 0; padding-left: 1.2em }
 .hv-top { padding: 0 0 10px; font-size: calc(15px * var(--ts)); font-style: italic }
 .hv-top .mono { font-style: normal; display: block; margin-bottom: 2px }
 .fxs { display: flex; flex-wrap: wrap; gap: 2px 14px }

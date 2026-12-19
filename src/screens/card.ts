@@ -2,9 +2,9 @@ import { type SpecialCard } from '../data/cards2';
 import { closeReplay } from '../replay';
 import { SURNAMES, surnameKey } from '../data/surnames';
 import { ERAS, type HistEvent } from '../data';
-import type { Fx } from '../data/cards';
+import type { Fx, Choice } from '../data/cards';
 import { S, rt, familyName, allEv, chYear, evEra } from '../state';
-import { head, ong, age } from '../family';
+import { head, ong, age, lostOn } from '../family';
 import { on } from '../ui/actions';
 import { esc, sheet, toast, ghost, calm, radios, reveal } from '../ui/dom';
 import { flag } from '../ui/bits';
@@ -78,7 +78,7 @@ export function openCard(v: HistEvent, inTour = false): void {
     const picked = done && S.cards[v.id] === i;
     return `<button class="opt${picked ? ' sel' : done ? ' skip' : ''}" data-i="${i}" role="radio" aria-checked="${picked}"${no || (done && !picked) ? ' disabled' : ''}>
       <h3>${esc(ch[0])}</h3>${no ? `<div class="alrow"><span class="al bad">${no}</span></div>` : al ? `<div class="alrow">${alTag(al)}</div>` : ''}
-      <p>${esc(ch[1])}</p><div class="fxs${done ? '' : ' pre'}">${fxChipsPlay(ch[2], undefined, done)}${done || no ? '' : swapChip(ch[2])}</div>${picked ? `<p class="out">${esc(ch[3])}</p>` : ''}</button>`;
+      <p>${esc(ch[1])}</p><div class="fxs${done ? '' : ' pre'}">${fxChipsPlay(ch[2], undefined, done)}${done || no ? '' : swapChip(ch[2])}</div>${picked ? `<p class="out">${esc(ch[3])}</p>${lostLine(v, ch)}` : ''}</button>`;
   }).join('')}</div>
   ${done ? '' : '<div style="height:10px"></div><button class="btn" id="cgo" disabled>Chọn một cách ứng xử</button>'}
   <p class="muted" style="font-size:calc(13px*var(--ts));margin-top:10px">Số liệu là ước lệ của trò chơi. Sự kiện lịch sử vẫn diễn ra như đã diễn ra.${done ? '' : ' <button class="lnk numsb" data-a="nums"><span class="n0">Hiện con số trước khi chọn</span><span class="n1">Ẩn con số trước khi chọn</span></button>'}</p>
@@ -108,7 +108,7 @@ export function openCard(v: HistEvent, inTour = false): void {
     cgo.remove();
     d.querySelectorAll<HTMLButtonElement>('.opt').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); x.classList.toggle('skip', x !== b); x.setAttribute('aria-checked', String(x === b)); });
     d.querySelector('.lnk[data-a="close-card"]')?.remove();
-    b.insertAdjacentHTML('beforeend', `<p class="out">${esc(ch[3])}</p>`);
+    b.insertAdjacentHTML('beforeend', `<p class="out">${esc(ch[3])}</p>${lostLine(v, ch)}`);
     d.querySelector('.resrow')!.innerHTML = RES.map(([k, n, ic]) => `<span><i>${ic}</i>${n} <b>${S.res[k]}</b></span>`).join('');
     countTo(d.querySelector<HTMLElement>('.resrow')!, before);
     const warn = lowNow(before);
@@ -167,6 +167,11 @@ function relShift(was: Record<string, number>, y: number): string {
     return `<p class="relx ${down ? 'dn' : 'up'}">${POWERS[k][1] ? flag(POWERS[k][1]!) : ''}<b>${POWERS[k][0]}</b>: ${relLabel(was[k])} → <b>${relLabel(S.rel[k])}</b>${r === k ? ` · bên đang cai quản nơi nhà ở, mùa màng đời này sẽ ${down ? 'khó hơn' : 'dễ hơn'}` : ''}</p>`;
   }).join('');
 }
+/** Người không về sau lựa chọn này, gọi bằng tên (family.ts lostOn). */
+const lostLine = (v: HistEvent, ch: Choice): string => {
+  const L = lostOn(v.id, v.y, evEra(v).n, ch[2].d, ch[3]);
+  return L.length ? `<p class="lostp"><span class="mono">Không về</span>${L.map(x => `${esc(x.name)}, ${x.age} tuổi, ${esc(x.rel)}`).join('; ')}.</p>` : '';
+};
 const lowNow = (before: Record<string, number>) => RES.filter(([k]) => before[k] > 10 && S.res[k] <= 10).map(([, n]) => n.toLowerCase());
 
 /** Mọi quyết định trên thẻ đã xong: nút tiếp tục, mở khoá đóng thẻ, vẽ lại màn chính. */

@@ -1,8 +1,8 @@
 import { CHRONICLE, EPILOGUES, surnameKey } from '../data/surnames';
 import { isPlay, home, rank, decidedCount, RES, harvest, endingNow, bigChoices, keepEnding, tiersNow } from '../play';
 import { mood, finaleFor, moodNow } from '../music';
-import { ERAS, VAL, type Era } from '../data';
-import { S, save, rt, optOf, archetype, matchStats, values, resetState, familyName, nameChain, Y1, archive, archiveRun, viewRun, readOnly, type ArcRun } from '../state';
+import { ERAS, EV, VAL, type Era } from '../data';
+import { S, save, rt, optOf, archetype, matchStats, values, resetState, familyName, nameChain, Y1, archive, archiveRun, viewRun, readOnly, evEra, type ArcRun } from '../state';
 import { chronLine, epilogue, whyText, rarityLine, firstDivergence, cfOf, exitNote, LEVEL, CF_METHOD, estimate, matchLine, genDelta, genName, PREV, type Facts, type Ending } from '../data/endings';
 import { endSpeech, epiKey } from '../speech';
 import { chronKey, endVoiceKey } from '../voiced';
@@ -19,7 +19,8 @@ import { renderMain, invalidateTrack } from '../view';
 import { compass } from './profile';
 // bản đồ dòng họ ở cột bên của hồ sơ kết cục (homePlate)
 import { placeAt, livesAbroad } from '../play';
-import { kin, head, span, doiThu, DAN } from '../family';
+import { kin, head, span, doiThu, DAN, lostOn } from '../family';
+import { cardOf } from '../play';
 import { Y0 } from '../state';
 import { goneOf, GONE, GONE_AT, doi } from '../data/endings';
 import { plate, type Mark } from '../ui/plate';
@@ -100,6 +101,8 @@ function gioTo(f: Facts): string {
   return `<section class="end-sec end-gio" aria-labelledby="gioh">${sh('Ngày giỗ tổ · 2026', 'Bàn thờ sáu đời', 'gioh')}
   <p class="gio-s">${esc(scene)}</p>
   <ol class="bv">${K.slice(0, 6).map(k => `<li><span class="mono">Đời ${k.gen}</span><b>${esc(k.full)}</b><span>${esc(span(k))}${k.died !== undefined ? ` · giỗ ${esc(k.gio)}` : ''}</span><span class="muted">Bà ${esc(k.wife)}</span>${S.picks[ERAS[k.gen - 1].id] && DAN[S.picks[ERAS[k.gen - 1].id]] ? `<i>“${esc(DAN[S.picks[ERAS[k.gen - 1].id]])}”</i>` : ''}</li>`).join('')}</ol>
+  ${(() => { const L = EV.filter(v => !v.diary && v.id in S.cards).flatMap(v => { const ch = cardOf(v)?.[2][S.cards[v.id]]; return ch ? lostOn(v.id, v.y, evEra(v).n, ch[2].d, ch[3]).map(x => `<li>${v.y} · ${esc(x.name)}, ${x.age} tuổi, ${esc(x.rel)} <span class="muted">(${esc(v.t)})</span></li>`) : []; });
+    return L.length ? `<div class="bv-lost"><span class="mono">Những người không có bài vị riêng</span><ul>${L.join('')}</ul></div>` : ''; })()}
   ${f.picks.every(Boolean) ? `<blockquote class="chep"><span class="mono">Lời người chép gia phả</span><p>Tôi là ${esc(g7.given)}, ${doiThu(7)}. Tôi không biết ông ${esc(K[0].given)} đúng hay sai khi ${esc(doi(f, 0))}, ông ${esc(K[4].given)} đúng hay sai khi ${esc(doi(f, 4))}, ông ${esc(g6.given)} đúng hay sai khi ${esc(doi(f, 5))}. Tôi chỉ biết: nếu một trong sáu người ấy chọn khác, người đang đọc cuốn gia phả này đã không phải là tôi.</p></blockquote>` : ''}</section>`;
 }
 
