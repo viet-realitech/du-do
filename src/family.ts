@@ -75,7 +75,7 @@ export function kin(): Kin[] {
     if (ho.split(' ').pop() === given) given = GIVEN[g][(off + g * 3 + 1) % GIVEN[g].length];
     const who = WHO.filter(w => w !== ho.split(' ')[0]);
     out.push({
-      gen: g + 1, given, full: `${ho} ${two ? '' : mids[g] + ' '}${given}`, born, ...(died < 2026 ? { died } : {}),
+      gen: g + 1, given, full: `${ho} ${two ? '' : mids[g] + ' '}${given}`, born, ...(g < 5 && died < 2026 ? { died } : {}), // đời 6, đời 7 còn sống năm 2026
       wife: `${who[(seed >>> (g + 9)) % who.length]} Thị ${WIFE[g][(seed >>> (g * 2 + 1)) % WIFE[g].length]}`,
       second: SECOND[g][(seed >>> (g + 13)) % SECOND[g].length],
       gio: `${1 + ((seed >>> (g + 4)) % 28)} tháng ${THANG[(seed >>> (g * 2 + 6)) % 12]}`,
